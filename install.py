@@ -56,6 +56,6 @@ def main():
         from datetime import datetime
         launcher=dst/('code-insight' if 'code-insight' in NAMES else NAMES[0])/'scripts/run.py'
         report=root/'docs'/'reverse-design'/datetime.now().strftime('%Y%m%d-%H%M%S-%f')
-        raise SystemExit(subprocess.call([sys.executable,'-I','-B',str(launcher),'--root',str(root),'--out',str(report)]))
+        raise SystemExit(subprocess.call([sys.executable,'-I','-B',str(launcher),'--root',str(root),'--out',str(report),'--strategy','serial']))
     print('安装入口',', '.join(NAMES))
 if __name__=='__main__': main()

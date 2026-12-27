@@ -1,4 +1,22 @@
-# Code Insight 2.0 数据契约
+# Code Insight 数据契约
+
+发布版本由 `skills/_reverse_core/VERSION` 决定。原始报告仍为 `2.0.0`，协作契约独立为 `1.0`。旧报告不需要协作文件。六个静态分析模块和各自的缓存摘要继续单独校验。
+
+## 语义复核与证据绑定
+
+取证时 `run.json.review` 记录策略、并发、宿主额度和热点解释意图。单仓纯榜单保留原来的文件集合。多仓根目录统一排队。完成后在报告的 `swarm/` 中读取以下文件。
+
+| 文件 | 含义 |
+| --- | --- |
+| [plan.json](examples/swarm/swarm/plan.json) | 按仓库记录运行编号、机器清单摘要。任务含问题、范围、证据索引、必要规则和依赖。批次是预计顺序，实际批次受回包和限流影响 |
+| [batch-000001.json](examples/swarm/swarm/batch-000001.json) | 每一批只写一次。按 task_id 记录已核验的 results 和未接收的错误代码。保留实际派发数、限流标记、可选耗时和 Token |
+| [merged.json](examples/swarm/swarm/merged.json) | 稳定排序、按仓库和证据去重的发现、未知项、分歧、未覆盖范围与执行统计。未观测的值为 unknown。结论仍须主助手复核 |
+
+主助手按 [协作说明](docs/swarm.md) 传入报告和授权根目录。`next` 按安装位置返回任务包，绝对路径只在本地交接时解析。worker 原样返回 `repo / run_id / task_id / scope_id / attempt`。声明 `status`、`reviewed_paths`、`findings`、`unknowns`。每项发现含非空 `claim / limits / evidence`。状态 `ok / partial / blocked` 仅指任务覆盖程度。无发现时须提供 `coverage` 证据或标为 blocked 并列出缺项。
+
+每条引用复制任务中的 `module / id / path / line / symbol / side / version`，增加 `role=support|counter`。历史按提交和父版本，静态按 target、base、release，工作区及暂存区按 WORKTREE 或 INDEX 与快照摘要识别。没有行号时保留 null。拒绝虚构证据、越界路径、外仓或旧轮回包。工作区和暂存区在交接及合并时重新核对，发生变化需换新目录取证。离线 `check` 核验归档本身，不能证明工程仍未变化。
+
+回包信封按任务编号映射。遗漏、坏格式、可恢复工具错误（值为 `{"error":"tool"}`）只重试一次。身份或引用不符记 invalid_reference，不采纳也不重派。业务证据不足保留未知。相同仓库相同 `topic` 出现相反 `stance=yes|no` 时，把有分歧的命题和双方证据合为一次中性反证复核。主助手需对齐表达不同但含义相同的命题。保留双方意见，不按票数决定事实。模型结论不进入静态缓存。
 
 UTF-8 JSON 或 JSONL。以一次报告目录为最小交付单元。读取 `run.json` 的版本、仓库、模块状态及实际文件，再按模块取数据。没有运行的模块不给零分或通过结论。接入前运行 `python3 -I -B run.py check REPORT`。返回 0 表示已通过脚本覆盖的结构检查。此命令不执行模型、业务服务或部署验证。
 

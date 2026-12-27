@@ -15,6 +15,15 @@ DIMENSIONS={'security':'安全性|隐私|鉴权|权限|安全编码|参数校验
             'ipv6':'ipv6|双栈','reliability':'可靠性|可用性','performance':'性能|大规格','evolution':'扩展性|演进性','operations':'可运维|可测试|可观测'}
 def infer(a):
     s=(a.ask or '').lower().strip()
+    if not a.strategy:
+        a.strategy=('serial' if re.search('串行|不并行|不要并行|serial|单代理',s) else
+                    'swarm' if re.search('强制并行|swarm|多代理',s) else
+                    'auto' if re.search('自动|auto',s) else 'swarm')
+    width=re.search(r'(?:并发(?:数|上限)?|每批|并行)[为设到最多至 ：:=]*(\d+)|(\d+)\s*(?:个)?(?:子\s*)?(?:agent|并发|并行)',s)
+    if a.concurrency is None:
+        a.concurrency=int(width.group(1) or width.group(2)) if width else 3
+    if not 1<=a.concurrency<=5:raise ValueError('并发数应在 1 到 5 之间。')
+    a.explain=a.explain or bool(re.search('原因|成因|解释|为什么|根因',s))
     if s:
         if re.search('只.*(?:老化|留存)',s) and not re.search('dfx|热点',s):mode='logs'
         elif re.search('完整|一键全|全套|综合分析',s) and not re.search('只查|只分析|完整设计|只生成|完整详细设计',s):mode='full'
@@ -64,6 +73,10 @@ def parse(default,available):
     p=argparse.ArgumentParser(description='code-insight '+PACKAGE_VERSION+' · Java/Python 离线只读分析')
     p.add_argument('mode',nargs='?',choices=sorted(available))
     p.add_argument('--ask',help='中文任务，可搭配显式范围参数')
+    p.add_argument('--strategy', choices=['swarm','auto','serial'],help='语义复核策略，默认 swarm')
+    p.add_argument('--concurrency',type=int,help='每批 1 至 5 项，默认 3')
+    p.add_argument('--host-slots',type=int,default=0,choices=range(6),help='宿主可用原生子 Agent 数，未声明时仅提供主助手串行计划')
+    p.add_argument('--explain',action='store_true',help='需要语义解释热点原因')
     p.add_argument('--root',action='append',type=Path,help='工程根目录，可重复')
     p.add_argument('--out',type=Path,help='指定新的报告目录')
     p.add_argument('--scope',choices=['auto','changes','all'],default='auto')

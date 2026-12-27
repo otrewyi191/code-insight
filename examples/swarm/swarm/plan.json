@@ -1,0 +1,454 @@
+{
+  "batches": [
+    [
+      "R-5954a599e4-001",
+      "R-5954a599e4-002",
+      "R-5954a599e4-003"
+    ]
+  ],
+  "options": {
+    "concurrency": 3,
+    "explain": false,
+    "host_slots": 3,
+    "strategy": "swarm"
+  },
+  "reason": "独立任务由宿主原生派发",
+  "records": {
+    "R-5954a599e4": {
+      "digest": "76470f1562042a8728e72fa5fcb829ae2293e9239e8d208307c03ffec7e00cf4",
+      "mode": "dfx",
+      "run_id": "20261227T031010Z-53c91ddd"
+    }
+  },
+  "schema": "1.0",
+  "selected": "swarm",
+  "tasks": [
+    {
+      "depends": [],
+      "evidence_ids": [
+        "R-5954a599e4-E-141973504d7b",
+        "R-5954a599e4-E-1d195c5b98ed",
+        "R-5954a599e4-E-1e4f4fdbf660",
+        "R-5954a599e4-E-22df512fbd6f",
+        "R-5954a599e4-E-322ee789f893",
+        "R-5954a599e4-E-410536157f1c",
+        "R-5954a599e4-E-53d4c5e17768",
+        "R-5954a599e4-E-69fed3c4015c",
+        "R-5954a599e4-E-6ba28afa6a24",
+        "R-5954a599e4-E-700d1b34be34",
+        "R-5954a599e4-E-7df226870bf6",
+        "R-5954a599e4-E-7fbda18863be",
+        "R-5954a599e4-E-82e753a40c09",
+        "R-5954a599e4-E-8cc4045a33d5",
+        "R-5954a599e4-E-954c85cc8128",
+        "R-5954a599e4-E-9d00bc42635c",
+        "R-5954a599e4-E-b27701185618",
+        "R-5954a599e4-E-ce29d8f842f2",
+        "R-5954a599e4-E-d8bc55a654a3",
+        "R-5954a599e4-E-da090212e041",
+        "R-5954a599e4-E-e2e1b65dbb8c",
+        "R-5954a599e4-E-e4a170fa4dda",
+        "R-5954a599e4-E-f428d4619ebe",
+        "R-5954a599e4-E-f736f97195fa",
+        "R-5954a599e4-EX-69c46ea28325",
+        "R-5954a599e4-EX-80e955e93b37",
+        "R-5954a599e4-EX-b6fd59b5f00c",
+        "R-5954a599e4-EX-f139f2e95b2b",
+        "R-5954a599e4-EX-f5a71b24e3ce"
+      ],
+      "module": "dfx",
+      "question": "追踪入口、触发条件、调用链和实际绑定，区分异步发起和终态。",
+      "repo": "R-5954a599e4",
+      "rules": [
+        {
+          "attribution": "本次新增缺口",
+          "id": "R-5954a599e4-D-a7e481e35ee2",
+          "rule_id": "DFX-AUD-001",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-4a43ea5ad227",
+          "rule_id": "DFX-AUD-002",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-6858e633903d",
+          "rule_id": "DFX-IP-001",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-263200d662b3",
+          "rule_id": "DFX-IP-002",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-ba0286bce334",
+          "rule_id": "DFX-IP-003",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-63c80289c979",
+          "rule_id": "DFX-SEC-001",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-78b30abbe91d",
+          "rule_id": "DFX-SEC-002",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-38292b42cf60",
+          "rule_id": "DFX-SEC-003",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-7b3475a7b8ce",
+          "rule_id": "DFX-SEC-004",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-78a759bb738a",
+          "rule_id": "DFX-SEC-005",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-6782713d220d",
+          "rule_id": "DFX-SEC-007",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-c979b905e882",
+          "rule_id": "DFX-TIME-003",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-2ff281055787",
+          "rule_id": "DFX-AUD-002",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-3e39da1102e3",
+          "rule_id": "DFX-IP-001",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-2caf7e21913b",
+          "rule_id": "DFX-IP-002",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-cc9b8c662f56",
+          "rule_id": "DFX-IP-003",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-25c987b887db",
+          "rule_id": "DFX-SEC-001",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-e0cd2f81035b",
+          "rule_id": "DFX-SEC-002",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-9508ef7b9e1d",
+          "rule_id": "DFX-SEC-003",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-8511e8b897f5",
+          "rule_id": "DFX-SEC-004",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-a0f15c5199db",
+          "rule_id": "DFX-SEC-005",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-68a0c415d447",
+          "rule_id": "DFX-SEC-006",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-dea9a2a29830",
+          "rule_id": "DFX-SEC-007",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-645063984aca",
+          "rule_id": "DFX-TIME-003",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-e4169426b6df",
+          "rule_id": "DFX-I18N-002",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-6043590e4b92",
+          "rule_id": "DFX-I18N-002",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "本次新增覆盖",
+          "id": "R-5954a599e4-D-6df460f2e4ec",
+          "rule_id": "DFX-AUD-001",
+          "rule_version": "1.0.0"
+        }
+      ],
+      "run_id": "20261227T031010Z-53c91ddd",
+      "scope_id": "ec18ab58b8da075e",
+      "subjects": [
+        "R-5954a599e4-S-2ece94033fb0",
+        "R-5954a599e4-S-568eadb5674f"
+      ],
+      "task_id": "R-5954a599e4-001"
+    },
+    {
+      "depends": [],
+      "evidence_ids": [
+        "R-5954a599e4-E-141973504d7b",
+        "R-5954a599e4-E-1d195c5b98ed",
+        "R-5954a599e4-E-1e4f4fdbf660",
+        "R-5954a599e4-E-22df512fbd6f",
+        "R-5954a599e4-E-322ee789f893",
+        "R-5954a599e4-E-410536157f1c",
+        "R-5954a599e4-E-53d4c5e17768",
+        "R-5954a599e4-E-69fed3c4015c",
+        "R-5954a599e4-E-6ba28afa6a24",
+        "R-5954a599e4-E-700d1b34be34",
+        "R-5954a599e4-E-7df226870bf6",
+        "R-5954a599e4-E-7fbda18863be",
+        "R-5954a599e4-E-82e753a40c09",
+        "R-5954a599e4-E-8cc4045a33d5",
+        "R-5954a599e4-E-954c85cc8128",
+        "R-5954a599e4-E-9d00bc42635c",
+        "R-5954a599e4-E-b27701185618",
+        "R-5954a599e4-E-ce29d8f842f2",
+        "R-5954a599e4-E-d8bc55a654a3",
+        "R-5954a599e4-E-da090212e041",
+        "R-5954a599e4-E-e2e1b65dbb8c",
+        "R-5954a599e4-E-e4a170fa4dda",
+        "R-5954a599e4-E-f428d4619ebe",
+        "R-5954a599e4-E-f736f97195fa",
+        "R-5954a599e4-EX-69c46ea28325",
+        "R-5954a599e4-EX-80e955e93b37",
+        "R-5954a599e4-EX-b6fd59b5f00c",
+        "R-5954a599e4-EX-f139f2e95b2b",
+        "R-5954a599e4-EX-f5a71b24e3ce"
+      ],
+      "module": "dfx",
+      "question": "回读实际业务动作、提前返回、持久化与事务边界，寻找成功语义的反例。",
+      "repo": "R-5954a599e4",
+      "rules": [
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-859477f8f8fd",
+          "rule_id": "DFX-PERF-001",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-076b96f6c98e",
+          "rule_id": "DFX-REL-001",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-c913272b9148",
+          "rule_id": "DFX-REL-002",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-5f0843f79f2d",
+          "rule_id": "DFX-PERF-001",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-b12f2119805d",
+          "rule_id": "DFX-REL-001",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-6d20c128a324",
+          "rule_id": "DFX-REL-002",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-76ff7710e903",
+          "rule_id": "DFX-REL-003",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-f13e7d62f837",
+          "rule_id": "DFX-UP-003",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-e2c210d10e57",
+          "rule_id": "DFX-PERF-002",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-94163ae68b77",
+          "rule_id": "DFX-EVO-003",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-229150492648",
+          "rule_id": "DFX-PERF-002",
+          "rule_version": "1.0.0"
+        }
+      ],
+      "run_id": "20261227T031010Z-53c91ddd",
+      "scope_id": "ca499e61cf922a02",
+      "subjects": [
+        "R-5954a599e4-S-2ece94033fb0",
+        "R-5954a599e4-S-568eadb5674f"
+      ],
+      "task_id": "R-5954a599e4-002"
+    },
+    {
+      "depends": [],
+      "evidence_ids": [
+        "R-5954a599e4-E-141973504d7b",
+        "R-5954a599e4-E-1d195c5b98ed",
+        "R-5954a599e4-E-1e4f4fdbf660",
+        "R-5954a599e4-E-22df512fbd6f",
+        "R-5954a599e4-E-322ee789f893",
+        "R-5954a599e4-E-410536157f1c",
+        "R-5954a599e4-E-53d4c5e17768",
+        "R-5954a599e4-E-69fed3c4015c",
+        "R-5954a599e4-E-6ba28afa6a24",
+        "R-5954a599e4-E-700d1b34be34",
+        "R-5954a599e4-E-7df226870bf6",
+        "R-5954a599e4-E-7fbda18863be",
+        "R-5954a599e4-E-82e753a40c09",
+        "R-5954a599e4-E-8cc4045a33d5",
+        "R-5954a599e4-E-954c85cc8128",
+        "R-5954a599e4-E-9d00bc42635c",
+        "R-5954a599e4-E-b27701185618",
+        "R-5954a599e4-E-ce29d8f842f2",
+        "R-5954a599e4-E-d8bc55a654a3",
+        "R-5954a599e4-E-da090212e041",
+        "R-5954a599e4-E-e2e1b65dbb8c",
+        "R-5954a599e4-E-e4a170fa4dda",
+        "R-5954a599e4-E-f428d4619ebe",
+        "R-5954a599e4-E-f736f97195fa",
+        "R-5954a599e4-EX-69c46ea28325",
+        "R-5954a599e4-EX-80e955e93b37",
+        "R-5954a599e4-EX-b6fd59b5f00c",
+        "R-5954a599e4-EX-f139f2e95b2b",
+        "R-5954a599e4-EX-f5a71b24e3ce"
+      ],
+      "module": "dfx",
+      "question": "追踪失败、异常与终态记录，核实默认日志级别、定位字段和不可见路径。",
+      "repo": "R-5954a599e4",
+      "rules": [
+        {
+          "attribution": "本次新增缺口",
+          "id": "R-5954a599e4-D-26380504e493",
+          "rule_id": "DFX-LOG-001",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "本次新增缺口",
+          "id": "R-5954a599e4-D-16a9b84b4f57",
+          "rule_id": "DFX-LOG-001",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-ed5b2c8f686d",
+          "rule_id": "DFX-LOG-002",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-df74d3bef768",
+          "rule_id": "DFX-LOG-002",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-d35da0124f39",
+          "rule_id": "DFX-LOG-003",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-6c84b0f4a45d",
+          "rule_id": "DFX-OPS-001",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-d5b34b22241f",
+          "rule_id": "DFX-RET-001",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-49f99eadfb9e",
+          "rule_id": "DFX-LOG-003",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-1c565b53e1cc",
+          "rule_id": "DFX-OPS-001",
+          "rule_version": "1.0.0"
+        },
+        {
+          "attribution": "无法归因",
+          "id": "R-5954a599e4-D-25c9fceeedaa",
+          "rule_id": "DFX-RET-001",
+          "rule_version": "1.0.0"
+        }
+      ],
+      "run_id": "20261227T031010Z-53c91ddd",
+      "scope_id": "4bf4551919c26818",
+      "subjects": [
+        "R-5954a599e4-S-2ece94033fb0",
+        "R-5954a599e4-S-568eadb5674f"
+      ],
+      "task_id": "R-5954a599e4-003"
+    }
+  ],
+  "width": 3
+}

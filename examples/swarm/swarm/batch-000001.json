@@ -1,0 +1,185 @@
+{
+  "batch": 1,
+  "elapsed_ms": "unknown",
+  "errors": {},
+  "limited": false,
+  "results": {
+    "R-5954a599e4-001": {
+      "attempt": 1,
+      "findings": [
+        {
+          "claim": "新增的定时入口 syncDaily 标有 @Audited，静态匹配 AuditAspect.trace。异步入口 background 仅标有 @Async，直接调用下载，未匹配该切点。",
+          "evidence": [
+            {
+              "id": "R-5954a599e4-E-954c85cc8128",
+              "line": 8,
+              "module": "dfx",
+              "path": "service/AuditAspect.java",
+              "role": "counter",
+              "side": "target",
+              "symbol": "AuditAspect.trace",
+              "version": "524170cae168cbdc14c90b2bfd044645a2c6a211"
+            },
+            {
+              "id": "R-5954a599e4-E-69fed3c4015c",
+              "line": 9,
+              "module": "dfx",
+              "path": "service/SiteJob.java",
+              "role": "support",
+              "side": "target",
+              "symbol": "SiteJob.syncDaily",
+              "version": "524170cae168cbdc14c90b2bfd044645a2c6a211"
+            },
+            {
+              "id": "R-5954a599e4-E-f736f97195fa",
+              "line": 26,
+              "module": "dfx",
+              "path": "service/SiteJob.java",
+              "role": "counter",
+              "side": "target",
+              "symbol": "SiteJob.background",
+              "version": "524170cae168cbdc14c90b2bfd044645a2c6a211"
+            }
+          ],
+          "limits": "仅确认该切点的绑定差异。异步提交成功不能证明下载成功或审计已落地。",
+          "stance": "no",
+          "topic": "SiteJob 的两个入口均匹配 AuditAspect.trace 的注解切点"
+        }
+      ],
+      "repo": "R-5954a599e4",
+      "reviewed_paths": [
+        "service/App.java",
+        "service/AuditAspect.java",
+        "service/Audited.java",
+        "service/SiteJob.java",
+        "service/application.properties"
+      ],
+      "run_id": "20261227T031010Z-53c91ddd",
+      "scope_id": "ec18ab58b8da075e",
+      "status": "partial",
+      "task_id": "R-5954a599e4-001",
+      "unknowns": [
+        "谁调用 background、是否经过异步代理，以及是否另有审计记录执行主体与下载终态？"
+      ]
+    },
+    "R-5954a599e4-002": {
+      "attempt": 1,
+      "findings": [
+        {
+          "claim": "若切面生效，站点禁用时 syncDaily 在下载和保存前正常返回，切面仍调用成功审计。",
+          "evidence": [
+            {
+              "id": "R-5954a599e4-E-1d195c5b98ed",
+              "line": 18,
+              "module": "dfx",
+              "path": "service/SiteJob.java",
+              "role": "counter",
+              "side": "target",
+              "symbol": "SiteJob.syncDaily",
+              "version": "524170cae168cbdc14c90b2bfd044645a2c6a211"
+            },
+            {
+              "id": "R-5954a599e4-E-1e4f4fdbf660",
+              "line": 12,
+              "module": "dfx",
+              "path": "service/SiteJob.java",
+              "role": "support",
+              "side": "target",
+              "symbol": "SiteJob.syncDaily",
+              "version": "524170cae168cbdc14c90b2bfd044645a2c6a211"
+            },
+            {
+              "id": "R-5954a599e4-E-f428d4619ebe",
+              "line": 12,
+              "module": "dfx",
+              "path": "service/AuditAspect.java",
+              "role": "support",
+              "side": "target",
+              "symbol": "AuditAspect.trace",
+              "version": "524170cae168cbdc14c90b2bfd044645a2c6a211"
+            }
+          ],
+          "limits": "启用路径会调用保存方法，现有证据无法确认事务提交时点或审计最终落地。",
+          "stance": "no",
+          "topic": "syncDaily 的成功审计必然表示本次导入已提交"
+        }
+      ],
+      "repo": "R-5954a599e4",
+      "reviewed_paths": [
+        "service/App.java",
+        "service/AuditAspect.java",
+        "service/Audited.java",
+        "service/SiteJob.java",
+        "service/application.properties"
+      ],
+      "run_id": "20261227T031010Z-53c91ddd",
+      "scope_id": "ca499e61cf922a02",
+      "status": "partial",
+      "task_id": "R-5954a599e4-002",
+      "unknowns": [
+        "仓储事务何时提交，审计写入是否与其保持一致？",
+        "运行时调度是否经过审计切面？"
+      ]
+    },
+    "R-5954a599e4-003": {
+      "attempt": 1,
+      "findings": [
+        {
+          "claim": "沿用基线 INFO 阈值时，新增的 syncDaily 仅以 DEBUG 记录 I/O 异常，未带任务标识。background 下载抛错会跳过唯一的 DEBUG 完成日志。两条路径均无法通过方法内日志定位失败任务。",
+          "evidence": [
+            {
+              "id": "R-5954a599e4-E-53d4c5e17768",
+              "line": 21,
+              "module": "dfx",
+              "path": "service/SiteJob.java",
+              "role": "support",
+              "side": "target",
+              "symbol": "SiteJob.syncDaily",
+              "version": "524170cae168cbdc14c90b2bfd044645a2c6a211"
+            },
+            {
+              "id": "R-5954a599e4-E-ce29d8f842f2",
+              "line": 1,
+              "module": "dfx",
+              "path": "service/application.properties",
+              "role": "support",
+              "side": "target",
+              "symbol": "<file>",
+              "version": "524170cae168cbdc14c90b2bfd044645a2c6a211"
+            },
+            {
+              "id": "R-5954a599e4-E-e2e1b65dbb8c",
+              "line": 29,
+              "module": "dfx",
+              "path": "service/SiteJob.java",
+              "role": "support",
+              "side": "target",
+              "symbol": "SiteJob.background",
+              "version": "524170cae168cbdc14c90b2bfd044645a2c6a211"
+            }
+          ],
+          "limits": "syncDaily 包装后重抛异常，审计切面生效时可记录失败及任务标识。background 未匹配该切点，外部异常记录待核。",
+          "stance": "no",
+          "topic": "按仓内默认级别，两条路径均可通过方法内日志定位失败任务"
+        }
+      ],
+      "repo": "R-5954a599e4",
+      "reviewed_paths": [
+        "service/App.java",
+        "service/AuditAspect.java",
+        "service/Audited.java",
+        "service/SiteJob.java",
+        "service/application.properties"
+      ],
+      "run_id": "20261227T031010Z-53c91ddd",
+      "scope_id": "4bf4551919c26818",
+      "status": "ok",
+      "task_id": "R-5954a599e4-003",
+      "unknowns": [
+        "生产环境是否覆盖日志级别，异步异常处理器、链路或集中平台能否按任务标识检索并留存失败终态？"
+      ]
+    }
+  },
+  "sent": 3,
+  "tokens": "unknown"
+}

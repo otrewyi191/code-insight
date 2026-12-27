@@ -124,7 +124,8 @@ def build():
     folder = f"code-insight-{version}"
     package = archive(folder, files)
     outputs = {folder + ".zip": package, "code-insight.zip": package}
-    DIST.mkdir(exist_ok=True)
+    outputs.update({k: v for k, v in files.items() if k.startswith("packages/")})
+    (DIST / "packages").mkdir(exist_ok=True, parents=True)
     for name, data in outputs.items():
         (DIST / name).write_bytes(data)
     checksums = manifest(outputs)

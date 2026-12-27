@@ -235,6 +235,9 @@ def execute(a,root,out,run_id):
         dump(out/'trace.json',dict(run_id=run_id,repo=repo,version=VERSION,
              scenarios=[dict(id=k,**{key:sorted(set(v)) for key,v in items.items()}) for k,items in rows.items()]))
     run['auxiliary']={f.name:sha_file(f) for f in (out/'trace.json',out/'changes.json') if f.is_file()}
+    run['index_hash']=ctx.get('index_hash')
+    run['review']=dict(strategy=a.strategy,concurrency=a.concurrency,host_slots=a.host_slots,explain=a.explain)
+    run['collection_member']=len(a.root)>1
     dump(out/'run.json',run)
     index(out,run)
     if a.cache:
@@ -248,6 +251,9 @@ def execute(a,root,out,run_id):
 def main(default=None):
     from validate import tools
     if len(sys.argv)>1 and sys.argv[1] in ('check','page','merge'):return tools(sys.argv[1:])
+    if len(sys.argv)>1 and sys.argv[1]=='swarm':
+        from swarm import cli
+        return cli(sys.argv[2:])
     available=list(PLANS) if BUNDLED else ({'code-insight':['design','views'],'dfx-review':['dfx','hot-dfx']}.get(PARENT.name,[NAMES[PARENT.name]]))
     a=parse(default or ('full' if BUNDLED else available[0]),available)
     run_id=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ-')+uuid.uuid4().hex[:8]
@@ -257,8 +263,11 @@ def main(default=None):
     if out.is_symlink() or (out.exists() and (not out.is_dir() or any(out.iterdir()))):raise ValueError('请指定新的空报告目录，保留已有内容。')
     out=out.resolve()
     for root in a.root:
-        if out==root or out in root.parents or (root in out.parents and '.git' in out.relative_to(root).parts):
-            raise ValueError('不能覆盖工程或版本库目录。')
+        # install.py --project --scan targets the assistant's own installation workspace.
+        installer_scan=(HERE.is_relative_to(root) and out.parent==root/'docs'/'reverse-design'
+                        and a.strategy=='serial' and not a.host_slots)
+        if out==root or out in root.parents or (root in out.parents and not installer_scan):
+            raise ValueError('报告目录必须在业务工程之外。')
         if a.cache and (a.cache.resolve()==root or root in a.cache.resolve().parents or a.cache.resolve()==out or out in a.cache.resolve().parents):
             raise ValueError('缓存目录须独立于工程和本次报告。')
     if a.cache and a.cache.is_symlink():raise ValueError('缓存目录不能为链接。')
@@ -274,4 +283,6 @@ def main(default=None):
             execute(a,root,d,run_id)
             runs.append(d)
         combine(runs,out,copy=False)
-    print(json.dumps(dict(run_id=run_id,out=str(out),mode=a.mode,repositories=len(a.root))))
+    from swarm import prepare
+    review=prepare(out)
+    print(json.dumps(dict(run_id=run_id,out=str(out),mode=a.mode,repositories=len(a.root),review=review),ensure_ascii=False))

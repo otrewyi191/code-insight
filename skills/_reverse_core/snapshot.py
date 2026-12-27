@@ -308,6 +308,7 @@ def collect(args,root,modules,run_id,repo,focus=None):
 
     else:image(dest)
     if base:image(base)
+    if 'INDEX' in (base,dest):ctx['index_hash']=digest(image('INDEX'))
     if release and 'dfx' in modules:image(release)
     objects=blobs(root,[oid for ref,d in cache.items() if ref in (dest,base,release) for oid in d.values()],limit,stats)
     def read(rev):

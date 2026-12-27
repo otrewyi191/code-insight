@@ -1,6 +1,8 @@
 # Code Insight {version} · {skill}
 
-本包可单独解压运行。仅需 Python 3.9+ 标准库，历史和版本差异需本地 Git。无需安装第三方库、运行目标项目或联网。目录用引号包围，Windows 可将 python3 换为 py -3。只读分析，选择全新的报告路径。
+本包可单独解压运行。仅需 Python 3.9+ 标准库，历史和版本差异需本地 Git。无需安装第三方库、运行目标项目或联网。目录用引号包围，Windows 可将 python3 换为 python。只读分析，选择工程外全新的报告路径。
+
+语义复核默认 Swarm。用 `python -I -B run.py swarm guide` 阅读宿主派发流程。只有主助手可以调用原生子 Agent，单独运行脚本只取证和准备计划。无工具时主助手串行回读。
 
 ```bash
 python3 -I -B run.py {mode} --root "../project" --out "../report"

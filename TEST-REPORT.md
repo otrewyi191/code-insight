@@ -1,4 +1,23 @@
-# code-insight 2.0.0 验收报告
+# Code Insight 2.1.0 验收报告
+
+2.0.0 的 Windows 基线为 43 项，42 项通过、1 项符号链接测试因权限跳过。2.1.0 增加 14 项，Linux Python 3.12 通过全部 57 项，Windows Python 3.13 通过 55 项，另 2 项符号链接测试由 Linux 覆盖。
+
+- 协议测试使用离线 JSON，覆盖 0、1、3、5、8 个任务，5+3 分批、依赖、降额、无工具回退、单次重试、缺损与重复回包、证据篡改、版本侧、跨仓隔离、串并行一致性和一轮反证复核。
+- 端到端测试复用虚构样例。旧版范围、缓存、只读及脱敏断言继续运行。新增工作区和暂存区变动失效、中文空格路径、回包重放、已安装技能模板寻址与独立 ZIP 验证。
+- [Codex 原生试验](examples/swarm/dfx-review.md) 实际派发三个独立子助手，观察到三个执行区间重叠。三份结果通过核验，其中两项受运行证据限制。公司 CodeAgent 未实测，见[单条验收指令](docs/swarm.md)。离线协议测试不用于证明真实并发。
+
+在 Git 克隆根目录复现本版测试和打包。
+
+```powershell
+python -B -m unittest discover -s tests -v
+python -I -B tools/build.py
+python -I -B tests/verify_packages.py
+python -I -B tests/verify_packages.py --archive dist/code-insight-2.1.0.zip
+python -I -B run.py check examples/submit examples/regression examples/benefit examples/site-review examples/swarm
+python -I -B skills/code-insight/scripts/evidence.py check examples/result --root examples/order-demo
+```
+
+## 历史验收记录 · 2.0.0
 
 > 本文和引用的测试输出保留了原始交付包的验收记录。当前提交的测试状态见 [GitHub Actions](https://github.com/otrewyi191/code-insight/actions/workflows/skills.yml)。从 Git 克隆目录复现时，请先按 [README](README.md) 构建，命令 C 的输入改为 `dist/code-insight.zip`。
 

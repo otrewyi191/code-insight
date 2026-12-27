@@ -26,7 +26,7 @@ jobs:
       - name: Run tests and check bundled Java and Python examples
         run: |
           python -B -m unittest discover -s tests -v
-          python -I -B run.py check examples/submit examples/regression examples/benefit examples/site-review
+          python -I -B run.py check examples/submit examples/regression examples/benefit examples/site-review examples/swarm
           python -I -B skills/code-insight/scripts/evidence.py check examples/result --root examples/order-demo
 
       - name: Build and verify the full ZIP and all six standalone skills
@@ -81,6 +81,7 @@ jobs:
           file="code-insight-$VERSION.zip"
           echo "$SHA256  $file" | sha256sum -c -
           cp "$file" code-insight.zip
-          sha256sum "$file" code-insight.zip > SHA256SUMS.txt
-          gh release create "$GITHUB_REF_NAME" "$file" code-insight.zip SHA256SUMS.txt \
+          unzip -j "$file" "code-insight-$VERSION/packages/*.zip"
+          sha256sum *.zip > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" ./*.zip SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes --title "Code Insight $VERSION"

@@ -5,12 +5,22 @@
 
 Code Insight 从 Java 和 Python 源码、配置及本地 Git 历史提取证据，生成中文设计初稿、4+1 架构视图、变更评审和重构建议。可以直接用 Python 运行，也可以把六个 Skill 安装给编程助手。
 
-例如，某个定时任务在站点停用时提前返回，审计切面仍然记录“成功”。[站点同步评审](examples/submit/dfx-review.md)展示了如何沿着入口、条件分支和切面追查这个问题，并区分静态证据与待确认的业务语义。
+## 默认用 Swarm 复核
+
+从 2.1.0 起，主助手先取证一次，再将独立的语义问题交给宿主原生子 Agent，收齐回包、核验证据并交付一份中文报告。用户只需描述任务。参见[三路复核实录](examples/swarm/dfx-review.md)，其中一个站点关闭时会跳过导入，切面仍可能记为成功。
+
+| 策略 | 可以直接发给助手的指令 |
+| --- | --- |
+| 自动选择 | 自动选择并行方式，解释最近 180 天订单模块的热点原因。 |
+| 默认 Swarm | 用 Swarm 并发 3 个 Agent 评审本次提交的 DFx，核对调用链、实际业务动作与失败日志。 |
+| 强制串行 | 串行逆向生成订单模块的详细设计和 4+1 视图，不派发子任务。 |
+
+默认每批 3 项，可选 1 至 5。单任务、并发 1 或无原生工具时由主助手串行回读。只看热点榜单时直接返回统计。单独运行 Python 只会取证并准备计划。公司 CodeAgent 需由主助手使用原生 Agent 工具同轮派发 Explore 子助手。参见 [CodeAgent 验收指令和命令行协议](docs/swarm.md)。
 
 ## 下载与安装
 
 - **最新构建**　登录 GitHub，打开 [Build Skill ZIP](https://github.com/otrewyi191/code-insight/actions/workflows/skills.yml?query=branch%3Amain)，选择最近一次成功的 `main` 推送，在 **Artifacts** 下载 `code-insight-<版本>.zip`。运行摘要包含下载链接和 SHA-256。
-- **正式版**　推送匹配版本的标签后，[Releases](https://github.com/otrewyi191/code-insight/releases) 会提供版本包、[最新稳定版 code-insight.zip](https://github.com/otrewyi191/code-insight/releases/latest/download/code-insight.zip) 和 `SHA256SUMS.txt`。固定下载地址在首次正式发布后生效。
+- **正式版**　[下载完整安装包 code-insight.zip](https://github.com/otrewyi191/code-insight/releases/latest/download/code-insight.zip)。[Releases](https://github.com/otrewyi191/code-insight/releases) 还提供版本包、六个独立专项包和 `SHA256SUMS.txt`。
 - **源码**　也可以直接克隆仓库。源码包含所有运行脚本。六个独立 ZIP 在构建时生成，随完整安装包放在 `packages/` 中。
 
 将工具解压或克隆到待分析项目之外，进入包含 `run.py` 和 `install.py` 的目录。需要 Python 3.9+，推荐 3.12。差异与热点分析还需要本地 Git。脚本只用标准库，无需 API Key、JDK 或业务依赖。
@@ -85,11 +95,11 @@ python3 -I -B tests/verify_packages.py --archive dist/code-insight.zip
 
 `dist/` 包含相同内容的版本包和 `code-insight.zip`，以及外部校验清单。每个 ZIP 内另有逐文件校验清单。生成物无需提交。
 
-正式发布时更新 [VERSION](skills/_reverse_core/VERSION) 和 [CHANGELOG.md](CHANGELOG.md)，提交并推送，再推送与版本号一致的标签。例如版本为 `2.0.0` 时执行以下命令。
+正式发布时更新 [VERSION](skills/_reverse_core/VERSION) 和 [CHANGELOG.md](CHANGELOG.md)，提交并推送，再推送与版本号一致的新标签。例如发布 `2.1.0` 时执行以下命令。
 
 ```bash
-git tag v2.0.0
-git push origin v2.0.0
+git tag -a v2.1.0 -m "Code Insight 2.1.0"
+git push origin v2.1.0
 ```
 
 仅版本标签触发发布。工作流会检查标签、复核 ZIP 摘要并生成发布说明。第三方材料的来源、校验值和许可见[来源与署名](third_party/README.md)。

@@ -72,11 +72,20 @@ def validate(root,project,work,item,skill,mode,file):
         if (root/'VERSION').exists():
             assert run(script,'--version').strip()==(root/'VERSION').read_bytes().strip(),script
         path=work/(item+' 报告 '+str(i))
-        run(script,*([mode] if i==0 else []),'--root',project,'--out',path)
+        is_swarm=(code/'_reverse_core/swarm.py').is_file() or (code/skill/'scripts/_reverse_core/swarm.py').is_file()
+        extra=['--host-slots','3','--explain'] if is_swarm else []
+        run(script,*([mode] if i==0 else []),'--root',project,'--out',path,*extra)
         assert (path/file).is_file(),item
         run(script,'check',path)
         report=json.loads((path/'run.json').read_text('utf8'))
         assert report['mode']==mode,report['mode']
+        if is_swarm:
+            assert run(script,'swarm','guide') and run(script,'swarm','guide','--role','worker')
+            batch=json.loads(run(script,'swarm','next',path,'--root',project))
+            assert batch['tasks'],(item,mode)
+            for t in batch['tasks']:
+                for ref in t['read_once']:
+                    assert Path(ref).is_file() and Path(ref).is_relative_to(installer if i else root),ref
     if item=='dfx-review':
         run(root/'run.py','hot-dfx','--root',project,'--out',work/'独立热点 DFx')
     print(f'{item} | {mode} | {file} | 解压调用及独立安装均通过',flush=True)
@@ -92,6 +101,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix='Code Insight 独立验收 ') as t:
         work=Path(t).resolve()
         project=site_demo.build(work/'业务 样例')
+        (project/'service/logback.xml').write_text('<configuration><appender name="A"><rollingPolicy class="TimeBasedRollingPolicy"><maxHistory>7</maxHistory></rollingPolicy></appender></configuration>',encoding='utf8')
         root=BASE
         if a.archive:
             root,links=unpack(a.archive,work/'总包 解压')

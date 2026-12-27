@@ -4,6 +4,10 @@
 
 Code Insight reads Java and Python source, configuration and local Git history. It produces Chinese design drafts, 4+1 views, change reviews, hotspot rankings, log retention checks and refactoring suggestions. The [site sync review](examples/submit/dfx-review.md) shows how a scheduled task can report success after skipping a download.
 
+## Swarm reviews
+
+Since 2.1.0, the default strategy is `swarm`. A capable host dispatches independent read-only agents in batches of three, with a shared limit of one to five. The main assistant verifies their evidence and writes one report. Use `--strategy auto` for lightweight work or `--strategy serial` to disable delegation. Rankings alone need no agent. Without a native tool the main assistant reviews sequentially. Python by itself prepares a plan and never launches an agent. See the [host protocol](docs/swarm.md) and [recorded Codex trial](examples/swarm/dfx-review.md).
+
 ## Quick start
 
 Use Python 3.9 or newer (3.12 recommended) and Git for history and diffs. The CLI runs offline with the Python standard library. It does not build or execute the target project. Review the evidence before drawing conclusions about runtime behavior.

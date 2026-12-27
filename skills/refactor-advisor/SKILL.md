@@ -5,7 +5,11 @@ description: 结合 Java、Python 的两类热点与结构证据提出可验证�
 
 # 重构建议
 
-将 S 替换为本技能目录，R 为授权工程，D 为新报告目录。使用现有 Python 3.9+ 和本地 Git，Windows 可用 `py -3`。独立包内置所需静态和历史分析模块，不依赖其他安装目录。
+## 默认使用 Swarm 复核
+
+收到 `role=worker` 时只按任务包的只读契约回传 JSON，不调度、不写文件。主助手在取证前执行一次 `python -I -B "<本技能绝对目录>/scripts/run.py" swarm guide`，按返回的共享规范操作。默认 `swarm`，每批 3 项。将实际原生子助手额度作为 `--host-slots 0..5` 追加到下方所选分析命令，未提供工具则填 0 并串行说明原因。工程外新建报告，取证一次。纯统计直接结束。有语义任务时用 `swarm next`，同轮派发、收齐后 `swarm submit`，循环至无任务再 `swarm merge`。主助手核对证据后统一交付。用户可以指定自动、串行或并发数。
+
+将 S 替换为本技能目录，R 为授权工程，D 为新报告目录。使用现有 Python 3.9+ 和本地 Git，Windows 可用 `python`。独立包内置所需静态和历史分析模块，不依赖其他安装目录。
 
 ```bash
 python -I -B "<S>/scripts/run.py" advise --root "<R>" --out "<D>" --days 90

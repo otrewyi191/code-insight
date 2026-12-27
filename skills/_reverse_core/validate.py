@@ -11,12 +11,15 @@ from route import VERSION
 def load(path):return json.loads(path.read_text('utf8'))
 def require(ok,msg):
     if not ok:raise ValueError(msg)
-def check(d):
+def check(d,review=True):
+    require(not d.is_symlink() and not any(p.is_symlink() for p in d.iterdir()),'报告中存在链接')
     if (d/'collection.json').is_file():
         col=load(d/'collection.json')
         for entry in col['reports']:
             require(re.fullmatch(r'R-[a-f0-9]+(?:-[0-9]+)?',entry['dir']) and not (d/entry['dir']).is_symlink(),'子报告目录异常')
             check(d/entry['dir'])
+        from swarm import verify
+        if review:verify(d, col.get('review',False))
         return {'reports':len(col['reports'])}
     r=load(d/'run.json')
     require(r['version']==VERSION,'报告版本不符')
@@ -90,6 +93,9 @@ def check(d):
             require(len(g)>1 and g[0].split()[0] in ('graph','flowchart','classDiagram','sequenceDiagram','erDiagram','stateDiagram-v2','stateDiagram','C4Context'),'图类型或结构异常')
             require(graph.count('[')==graph.count(']') and graph.count('{')==graph.count('}'),'图内括号不平衡')
             count+=1
+    from swarm import verify
+    if review:verify(d, 'review' in r and not r.get('collection_member') and
+           (r['mode']!='hotspots' or r['review']['explain']))
     return dict(status='ok',run_id=r['run_id'],diagrams=count,level='JSON、关联、摘要、相对链接、图形结构。未执行渲染或业务验证')
 def combine(dirs,out,copy=True):
     if copy:
@@ -111,10 +117,11 @@ def combine(dirs,out,copy=True):
             dest=out/key;dest.mkdir()
             for f in folder.iterdir():
                 if f.is_file() and not f.is_symlink() and (f.suffix in ('.md','.json','.jsonl') or f.name=='.code-to-design-output'):shutil.copyfile(f,dest/f.name)
+            if (folder/'swarm').is_dir():shutil.copytree(folder/'swarm',dest/'swarm')
         records.append(dict(repo=repo,run_id=r['run_id'],dir=key,summary=r['summary'],scope=r['parameters']))
         lines.append(f"|[{key}]({key}/index.md)|{r['mode']}|{r['base'] or '快照'}|{' '.join(r['summary']).replace('(dfx.md)','('+key+'/dfx.md)')}|")
     (out/'index.md').write_text('\n'.join(lines)+'\n',encoding='utf8')
-    (out/'collection.json').write_text(json.dumps(dict(version=VERSION,reports=records),ensure_ascii=False,indent=2),encoding='utf8')
+    (out/'collection.json').write_text(json.dumps(dict(version=VERSION,reports=records,review=not copy),ensure_ascii=False,indent=2),encoding='utf8')
 def tools(argv):
     p=argparse.ArgumentParser()
     p.add_argument('command',choices=['page','check','merge'])
