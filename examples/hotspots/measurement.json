@@ -1,0 +1,1 @@
+{"scope": "synthetic billing only", "before": {"rule_sites": 2, "duplicate_groups": 1}, "after": {"rule_sites": 1, "duplicate_groups": 0}, "equal_results": 96, "exceptions": 8}

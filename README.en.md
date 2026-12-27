@@ -1,0 +1,39 @@
+# Code Insight
+
+[中文说明](README.md) · [Builds](https://github.com/otrewyi191/code-insight/actions/workflows/skills.yml) · [Releases](https://github.com/otrewyi191/code-insight/releases)
+
+Code Insight reads Java and Python source, configuration and local Git history. It produces Chinese design drafts, 4+1 views, change reviews, hotspot rankings, log retention checks and refactoring suggestions. The [site sync review](examples/submit/dfx-review.md) shows how a scheduled task can report success after skipping a download.
+
+## Quick start
+
+Use Python 3.9 or newer (3.12 recommended) and Git for history and diffs. The CLI runs offline with the Python standard library. It does not build or execute the target project. Review the evidence before drawing conclusions about runtime behavior.
+
+Download the ZIP from a successful [workflow run](https://github.com/otrewyi191/code-insight/actions/workflows/skills.yml?query=branch%3Amain) under **Artifacts**, or clone the repository. Work outside the target project. In the directory containing `run.py`, create a synthetic repository and review its latest commit. Both paths should be new. On Windows, use `python` or `py -3` in place of `python3`.
+
+```bash
+python3 -I -B examples/site_demo.py "../ci-sample"
+python3 -I -B run.py dfx --root "../ci-sample" --commit HEAD --out "../ci-submit"
+python3 -I -B run.py check "../ci-submit"
+```
+
+Open `../ci-submit/index.md` and follow the evidence in `dfx.md`. Use `run.py --help` for other modes, including `design`, `views`, `quality`, `hotspots`, `advise`, `hot-dfx`, `logs` and `full`. See the [Chinese guide](docs/usage.md) and [report contract](CONTRACT.md).
+
+## Install the skills
+
+Choose the skills directory configured in your assistant. For example, run the following command for Codex.
+
+```bash
+python3 -I -B install.py --dest "$HOME/.agents/skills"
+```
+
+The installer copies all six skills and their shared runtime. Back up conflicting installations outside the skills directory before upgrading. To install one skill, unpack its archive under `packages/` in the built distribution and run that archive's installer. The standalone design skill and the full dispatcher share the same name.
+
+## Build from a Git checkout
+
+```bash
+python3 -B -m unittest discover -s tests -v
+python3 -I -B tools/build.py
+python3 -I -B tests/verify_packages.py --archive dist/code-insight.zip
+```
+
+Every push and pull request runs tests, builds the ZIP and verifies the installed entry points. The versioned ZIP includes all six standalone archives. A tag matching `v` plus [VERSION](skills/_reverse_core/VERSION) publishes the verified package, the stable filename `code-insight.zip` and checksums to GitHub Releases. See [third-party sources and licenses](third_party/README.md).

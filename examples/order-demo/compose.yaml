@@ -1,0 +1,25 @@
+# 静态分析样本，镜像均为占位名称，没有提供启动所需的构建与认证配置。
+services:
+  order-service:
+    image: demo/order-service:example
+    ports: ["8080:8080"]
+    depends_on: [quote-api, orders-db]
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://orders-db:5432/orders
+    volumes:
+      - order-logs:/var/log/orders
+  quote-api:
+    image: demo/quote-api:example
+    expose: ["8000"]
+    volumes:
+      - quote-logs:/var/log/quote
+  orders-db:
+    image: demo/postgresql:example
+    environment:
+      POSTGRES_DB: orders
+    volumes:
+      - orders-data:/var/lib/postgresql/data
+volumes:
+  order-logs: {}
+  quote-logs: {}
+  orders-data: {}

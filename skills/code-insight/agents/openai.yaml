@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code Insight · 代码洞察"
+  short_description: "逆向 Java 和 Python 设计，核查变更 DFx、热点和小步重构收益"
+  default_prompt: "用 $code-insight 只读分析当前项目的设计、质量、热点和 DFx，附证据与小步建议。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "静态设计质量"
+  short_description: "检查 Java 和 Python 的耦合、实现冗余、业务语义及维护成本"
+  default_prompt: "用 $code-health 只查耦合、冗余和业务语义，列出证据和反证。"

@@ -1,0 +1,1961 @@
+{
+  "status": "ok",
+  "days": 180,
+  "limit": 1500,
+  "top": 15,
+  "inspected": 6,
+  "commits": 5,
+  "notes": [],
+  "excluded": {
+    "roots": 1
+  },
+  "evidence": [
+    {
+      "growth": [
+        "新增文件"
+      ],
+      "edit": "",
+      "methods": [],
+      "classes": [],
+      "new_methods": [],
+      "extended_methods": [],
+      "removed_methods": [],
+      "old_locations": [],
+      "locations": [
+        {
+          "line": 1,
+          "symbol": ""
+        }
+      ],
+      "growth_locations": [
+        {
+          "line": 1,
+          "symbol": ""
+        }
+      ],
+      "adds": 2,
+      "deletes": 0,
+      "before": {
+        "lines": 0,
+        "methods": 0,
+        "classes": 0,
+        "branches": 0,
+        "imports": 0,
+        "duplicates": 0
+      },
+      "after": {
+        "lines": 2,
+        "methods": 0,
+        "classes": 0,
+        "branches": 0,
+        "imports": 0,
+        "duplicates": 0
+      },
+      "parser": "config",
+      "path": "db/V2__site.sql",
+      "old_path": "db/V2__site.sql",
+      "new_path": "db/V2__site.sql",
+      "commit": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "parent": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+      "date": "2026-12-19T00:00:00+00:00",
+      "change": "A",
+      "feature_title": true,
+      "fix_title": false,
+      "revert_title": false,
+      "has_ticket": true,
+      "mr_title": false,
+      "id": "R-639dbf2e97-H-bff5af00d20cbd0d"
+    },
+    {
+      "growth": [
+        "新增文件",
+        "新增类型",
+        "新增方法",
+        "新增入口声明"
+      ],
+      "edit": "",
+      "methods": [
+        "SiteJob.background",
+        "SiteJob.syncDaily"
+      ],
+      "classes": [
+        "SiteJob"
+      ],
+      "new_methods": [
+        "SiteJob.background",
+        "SiteJob.syncDaily"
+      ],
+      "extended_methods": [],
+      "removed_methods": [],
+      "old_locations": [],
+      "locations": [
+        {
+          "line": 1,
+          "symbol": ""
+        },
+        {
+          "line": 3,
+          "symbol": "SiteJob"
+        },
+        {
+          "line": 9,
+          "symbol": "SiteJob.syncDaily"
+        },
+        {
+          "line": 26,
+          "symbol": "SiteJob.background"
+        }
+      ],
+      "growth_locations": [
+        {
+          "line": 9,
+          "symbol": "SiteJob.syncDaily"
+        },
+        {
+          "line": 26,
+          "symbol": "SiteJob.background"
+        }
+      ],
+      "adds": 29,
+      "deletes": 0,
+      "before": {
+        "lines": 0,
+        "methods": 0,
+        "classes": 0,
+        "branches": 0,
+        "imports": 0,
+        "duplicates": 0
+      },
+      "after": {
+        "lines": 31,
+        "methods": 2,
+        "classes": 1,
+        "branches": 2,
+        "imports": 0,
+        "duplicates": 0
+      },
+      "parser": "lexical",
+      "path": "service/SiteJob.java",
+      "old_path": "service/SiteJob.java",
+      "new_path": "service/SiteJob.java",
+      "commit": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "parent": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+      "date": "2026-12-19T00:00:00+00:00",
+      "change": "A",
+      "feature_title": true,
+      "fix_title": false,
+      "revert_title": false,
+      "has_ticket": true,
+      "mr_title": false,
+      "id": "R-639dbf2e97-H-1139c38db8fedd62"
+    },
+    {
+      "growth": [
+        "新增配置键"
+      ],
+      "edit": "",
+      "methods": [],
+      "classes": [],
+      "new_methods": [],
+      "extended_methods": [],
+      "removed_methods": [],
+      "old_locations": [],
+      "locations": [
+        {
+          "line": 3,
+          "symbol": ""
+        }
+      ],
+      "growth_locations": [
+        {
+          "line": 3,
+          "symbol": ""
+        }
+      ],
+      "adds": 6,
+      "deletes": 0,
+      "before": {
+        "lines": 2,
+        "methods": 0,
+        "classes": 0,
+        "branches": 0,
+        "imports": 0,
+        "duplicates": 0
+      },
+      "after": {
+        "lines": 8,
+        "methods": 0,
+        "classes": 0,
+        "branches": 0,
+        "imports": 0,
+        "duplicates": 0
+      },
+      "parser": "config",
+      "path": "service/application.properties",
+      "old_path": "service/application.properties",
+      "new_path": "service/application.properties",
+      "commit": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "parent": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+      "date": "2026-12-19T00:00:00+00:00",
+      "change": "M",
+      "feature_title": true,
+      "fix_title": false,
+      "revert_title": false,
+      "has_ticket": true,
+      "mr_title": false,
+      "id": "R-639dbf2e97-H-ed6b55500067980b"
+    },
+    {
+      "growth": [
+        "新增文件",
+        "新增配置键"
+      ],
+      "edit": "",
+      "methods": [],
+      "classes": [],
+      "new_methods": [],
+      "extended_methods": [],
+      "removed_methods": [],
+      "old_locations": [],
+      "locations": [
+        {
+          "line": 1,
+          "symbol": ""
+        }
+      ],
+      "growth_locations": [
+        {
+          "line": 1,
+          "symbol": ""
+        }
+      ],
+      "adds": 1,
+      "deletes": 0,
+      "before": {
+        "lines": 0,
+        "methods": 0,
+        "classes": 0,
+        "branches": 0,
+        "imports": 0,
+        "duplicates": 0
+      },
+      "after": {
+        "lines": 1,
+        "methods": 0,
+        "classes": 0,
+        "branches": 0,
+        "imports": 0,
+        "duplicates": 0
+      },
+      "parser": "config",
+      "path": "service/messages_en.properties",
+      "old_path": "service/messages_en.properties",
+      "new_path": "service/messages_en.properties",
+      "commit": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "parent": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+      "date": "2026-12-19T00:00:00+00:00",
+      "change": "A",
+      "feature_title": true,
+      "fix_title": false,
+      "revert_title": false,
+      "has_ticket": true,
+      "mr_title": false,
+      "id": "R-639dbf2e97-H-8da239ad163d487d"
+    },
+    {
+      "growth": [
+        "新增文件",
+        "新增配置键"
+      ],
+      "edit": "",
+      "methods": [],
+      "classes": [],
+      "new_methods": [],
+      "extended_methods": [],
+      "removed_methods": [],
+      "old_locations": [],
+      "locations": [
+        {
+          "line": 1,
+          "symbol": ""
+        }
+      ],
+      "growth_locations": [
+        {
+          "line": 1,
+          "symbol": ""
+        }
+      ],
+      "adds": 1,
+      "deletes": 0,
+      "before": {
+        "lines": 0,
+        "methods": 0,
+        "classes": 0,
+        "branches": 0,
+        "imports": 0,
+        "duplicates": 0
+      },
+      "after": {
+        "lines": 1,
+        "methods": 0,
+        "classes": 0,
+        "branches": 0,
+        "imports": 0,
+        "duplicates": 0
+      },
+      "parser": "config",
+      "path": "service/messages_zh.properties",
+      "old_path": "service/messages_zh.properties",
+      "new_path": "service/messages_zh.properties",
+      "commit": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "parent": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+      "date": "2026-12-19T00:00:00+00:00",
+      "change": "A",
+      "feature_title": true,
+      "fix_title": false,
+      "revert_title": false,
+      "has_ticket": true,
+      "mr_title": false,
+      "id": "R-639dbf2e97-H-9fc52664c641b101"
+    },
+    {
+      "growth": [
+        "新增方法"
+      ],
+      "edit": "删除或替换既有逻辑",
+      "methods": [
+        "retail",
+        "tier4",
+        "wholesale"
+      ],
+      "classes": [],
+      "new_methods": [
+        "tier4"
+      ],
+      "extended_methods": [],
+      "removed_methods": [],
+      "old_locations": [
+        {
+          "line": 13,
+          "symbol": "retail"
+        },
+        {
+          "line": 21,
+          "symbol": "wholesale"
+        }
+      ],
+      "locations": [
+        {
+          "line": 13,
+          "symbol": "retail"
+        },
+        {
+          "line": 21,
+          "symbol": "wholesale"
+        },
+        {
+          "line": 38,
+          "symbol": "tier4"
+        }
+      ],
+      "growth_locations": [
+        {
+          "line": 38,
+          "symbol": "tier4"
+        }
+      ],
+      "adds": 4,
+      "deletes": 2,
+      "before": {
+        "lines": 35,
+        "methods": 6,
+        "classes": 0,
+        "branches": 5,
+        "imports": 1,
+        "duplicates": 2
+      },
+      "after": {
+        "lines": 39,
+        "methods": 7,
+        "classes": 0,
+        "branches": 5,
+        "imports": 1,
+        "duplicates": 2
+      },
+      "parser": "ast",
+      "path": "api/orders.py",
+      "old_path": "api/orders.py",
+      "new_path": "api/orders.py",
+      "commit": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+      "parent": "b0337f0b4ae34756edebf2dab6fbc3e95785571b",
+      "date": "2026-12-17T00:00:00+00:00",
+      "change": "M",
+      "feature_title": true,
+      "fix_title": false,
+      "revert_title": false,
+      "has_ticket": true,
+      "mr_title": false,
+      "id": "R-639dbf2e97-H-0f70e3f73afe476e"
+    },
+    {
+      "growth": [],
+      "edit": "删除或替换既有逻辑",
+      "methods": [
+        "price"
+      ],
+      "classes": [],
+      "new_methods": [],
+      "extended_methods": [],
+      "removed_methods": [],
+      "old_locations": [
+        {
+          "line": 2,
+          "symbol": "price"
+        }
+      ],
+      "locations": [
+        {
+          "line": 2,
+          "symbol": "price"
+        }
+      ],
+      "growth_locations": [],
+      "adds": 1,
+      "deletes": 1,
+      "before": {
+        "lines": 2,
+        "methods": 1,
+        "classes": 0,
+        "branches": 0,
+        "imports": 0,
+        "duplicates": 0
+      },
+      "after": {
+        "lines": 2,
+        "methods": 1,
+        "classes": 0,
+        "branches": 0,
+        "imports": 0,
+        "duplicates": 0
+      },
+      "parser": "ast",
+      "path": "api/receipt.py",
+      "old_path": "api/receipt.py",
+      "new_path": "api/receipt.py",
+      "commit": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+      "parent": "b0337f0b4ae34756edebf2dab6fbc3e95785571b",
+      "date": "2026-12-17T00:00:00+00:00",
+      "change": "M",
+      "feature_title": true,
+      "fix_title": false,
+      "revert_title": false,
+      "has_ticket": true,
+      "mr_title": false,
+      "id": "R-639dbf2e97-H-7b2129c0dbf2c0e5"
+    },
+    {
+      "growth": [
+        "新增方法"
+      ],
+      "edit": "删除或替换既有逻辑",
+      "methods": [
+        "retail",
+        "tier3",
+        "wholesale"
+      ],
+      "classes": [],
+      "new_methods": [
+        "tier3"
+      ],
+      "extended_methods": [],
+      "removed_methods": [],
+      "old_locations": [
+        {
+          "line": 13,
+          "symbol": "retail"
+        },
+        {
+          "line": 21,
+          "symbol": "wholesale"
+        }
+      ],
+      "locations": [
+        {
+          "line": 13,
+          "symbol": "retail"
+        },
+        {
+          "line": 21,
+          "symbol": "wholesale"
+        },
+        {
+          "line": 34,
+          "symbol": "tier3"
+        }
+      ],
+      "growth_locations": [
+        {
+          "line": 34,
+          "symbol": "tier3"
+        }
+      ],
+      "adds": 4,
+      "deletes": 2,
+      "before": {
+        "lines": 31,
+        "methods": 5,
+        "classes": 0,
+        "branches": 5,
+        "imports": 1,
+        "duplicates": 2
+      },
+      "after": {
+        "lines": 35,
+        "methods": 6,
+        "classes": 0,
+        "branches": 5,
+        "imports": 1,
+        "duplicates": 2
+      },
+      "parser": "ast",
+      "path": "api/orders.py",
+      "old_path": "api/orders.py",
+      "new_path": "api/orders.py",
+      "commit": "b0337f0b4ae34756edebf2dab6fbc3e95785571b",
+      "parent": "eff00a053366e1513f76458ef32954d3b1292a64",
+      "date": "2026-12-16T00:00:00+00:00",
+      "change": "M",
+      "feature_title": true,
+      "fix_title": false,
+      "revert_title": false,
+      "has_ticket": true,
+      "mr_title": false,
+      "id": "R-639dbf2e97-H-663f255f0690255a"
+    },
+    {
+      "growth": [],
+      "edit": "删除或替换既有逻辑",
+      "methods": [
+        "price"
+      ],
+      "classes": [],
+      "new_methods": [],
+      "extended_methods": [],
+      "removed_methods": [],
+      "old_locations": [
+        {
+          "line": 2,
+          "symbol": "price"
+        }
+      ],
+      "locations": [
+        {
+          "line": 2,
+          "symbol": "price"
+        }
+      ],
+      "growth_locations": [],
+      "adds": 1,
+      "deletes": 1,
+      "before": {
+        "lines": 2,
+        "methods": 1,
+        "classes": 0,
+        "branches": 0,
+        "imports": 0,
+        "duplicates": 0
+      },
+      "after": {
+        "lines": 2,
+        "methods": 1,
+        "classes": 0,
+        "branches": 0,
+        "imports": 0,
+        "duplicates": 0
+      },
+      "parser": "ast",
+      "path": "api/receipt.py",
+      "old_path": "api/receipt.py",
+      "new_path": "api/receipt.py",
+      "commit": "b0337f0b4ae34756edebf2dab6fbc3e95785571b",
+      "parent": "eff00a053366e1513f76458ef32954d3b1292a64",
+      "date": "2026-12-16T00:00:00+00:00",
+      "change": "M",
+      "feature_title": true,
+      "fix_title": false,
+      "revert_title": false,
+      "has_ticket": true,
+      "mr_title": false,
+      "id": "R-639dbf2e97-H-a9104a57ac10a529"
+    },
+    {
+      "growth": [
+        "新增方法"
+      ],
+      "edit": "删除或替换既有逻辑",
+      "methods": [
+        "retail",
+        "tier2",
+        "wholesale"
+      ],
+      "classes": [],
+      "new_methods": [
+        "tier2"
+      ],
+      "extended_methods": [],
+      "removed_methods": [],
+      "old_locations": [
+        {
+          "line": 13,
+          "symbol": "retail"
+        },
+        {
+          "line": 21,
+          "symbol": "wholesale"
+        }
+      ],
+      "locations": [
+        {
+          "line": 13,
+          "symbol": "retail"
+        },
+        {
+          "line": 21,
+          "symbol": "wholesale"
+        },
+        {
+          "line": 30,
+          "symbol": "tier2"
+        }
+      ],
+      "growth_locations": [
+        {
+          "line": 30,
+          "symbol": "tier2"
+        }
+      ],
+      "adds": 4,
+      "deletes": 2,
+      "before": {
+        "lines": 27,
+        "methods": 4,
+        "classes": 0,
+        "branches": 5,
+        "imports": 1,
+        "duplicates": 2
+      },
+      "after": {
+        "lines": 31,
+        "methods": 5,
+        "classes": 0,
+        "branches": 5,
+        "imports": 1,
+        "duplicates": 2
+      },
+      "parser": "ast",
+      "path": "api/orders.py",
+      "old_path": "api/orders.py",
+      "new_path": "api/orders.py",
+      "commit": "eff00a053366e1513f76458ef32954d3b1292a64",
+      "parent": "6204c80453e83245e18f4b78702e8ff1271f1c5e",
+      "date": "2026-12-15T00:00:00+00:00",
+      "change": "M",
+      "feature_title": true,
+      "fix_title": false,
+      "revert_title": false,
+      "has_ticket": true,
+      "mr_title": false,
+      "id": "R-639dbf2e97-H-d2c154b1dd635a9d"
+    },
+    {
+      "growth": [],
+      "edit": "删除或替换既有逻辑",
+      "methods": [
+        "price"
+      ],
+      "classes": [],
+      "new_methods": [],
+      "extended_methods": [],
+      "removed_methods": [],
+      "old_locations": [
+        {
+          "line": 2,
+          "symbol": "price"
+        }
+      ],
+      "locations": [
+        {
+          "line": 2,
+          "symbol": "price"
+        }
+      ],
+      "growth_locations": [],
+      "adds": 1,
+      "deletes": 1,
+      "before": {
+        "lines": 2,
+        "methods": 1,
+        "classes": 0,
+        "branches": 0,
+        "imports": 0,
+        "duplicates": 0
+      },
+      "after": {
+        "lines": 2,
+        "methods": 1,
+        "classes": 0,
+        "branches": 0,
+        "imports": 0,
+        "duplicates": 0
+      },
+      "parser": "ast",
+      "path": "api/receipt.py",
+      "old_path": "api/receipt.py",
+      "new_path": "api/receipt.py",
+      "commit": "eff00a053366e1513f76458ef32954d3b1292a64",
+      "parent": "6204c80453e83245e18f4b78702e8ff1271f1c5e",
+      "date": "2026-12-15T00:00:00+00:00",
+      "change": "M",
+      "feature_title": true,
+      "fix_title": false,
+      "revert_title": false,
+      "has_ticket": true,
+      "mr_title": false,
+      "id": "R-639dbf2e97-H-5d8c8938dcbe9394"
+    },
+    {
+      "growth": [
+        "新增方法"
+      ],
+      "edit": "删除或替换既有逻辑",
+      "methods": [
+        "retail",
+        "tier1",
+        "wholesale"
+      ],
+      "classes": [],
+      "new_methods": [
+        "tier1"
+      ],
+      "extended_methods": [],
+      "removed_methods": [],
+      "old_locations": [
+        {
+          "line": 13,
+          "symbol": "retail"
+        },
+        {
+          "line": 21,
+          "symbol": "wholesale"
+        }
+      ],
+      "locations": [
+        {
+          "line": 13,
+          "symbol": "retail"
+        },
+        {
+          "line": 21,
+          "symbol": "wholesale"
+        },
+        {
+          "line": 26,
+          "symbol": "tier1"
+        }
+      ],
+      "growth_locations": [
+        {
+          "line": 26,
+          "symbol": "tier1"
+        }
+      ],
+      "adds": 4,
+      "deletes": 2,
+      "before": {
+        "lines": 24,
+        "methods": 3,
+        "classes": 0,
+        "branches": 5,
+        "imports": 1,
+        "duplicates": 2
+      },
+      "after": {
+        "lines": 27,
+        "methods": 4,
+        "classes": 0,
+        "branches": 5,
+        "imports": 1,
+        "duplicates": 2
+      },
+      "parser": "ast",
+      "path": "api/orders.py",
+      "old_path": "api/orders.py",
+      "new_path": "api/orders.py",
+      "commit": "6204c80453e83245e18f4b78702e8ff1271f1c5e",
+      "parent": "1f36ac78bd1a7d3f1c36992729f94af550c513a5",
+      "date": "2026-12-14T00:00:00+00:00",
+      "change": "M",
+      "feature_title": true,
+      "fix_title": false,
+      "revert_title": false,
+      "has_ticket": true,
+      "mr_title": false,
+      "id": "R-639dbf2e97-H-5dd10de7f8e30573"
+    },
+    {
+      "growth": [],
+      "edit": "删除或替换既有逻辑",
+      "methods": [
+        "price"
+      ],
+      "classes": [],
+      "new_methods": [],
+      "extended_methods": [],
+      "removed_methods": [],
+      "old_locations": [
+        {
+          "line": 2,
+          "symbol": "price"
+        }
+      ],
+      "locations": [
+        {
+          "line": 2,
+          "symbol": "price"
+        }
+      ],
+      "growth_locations": [],
+      "adds": 1,
+      "deletes": 1,
+      "before": {
+        "lines": 2,
+        "methods": 1,
+        "classes": 0,
+        "branches": 0,
+        "imports": 0,
+        "duplicates": 0
+      },
+      "after": {
+        "lines": 2,
+        "methods": 1,
+        "classes": 0,
+        "branches": 0,
+        "imports": 0,
+        "duplicates": 0
+      },
+      "parser": "ast",
+      "path": "api/receipt.py",
+      "old_path": "api/receipt.py",
+      "new_path": "api/receipt.py",
+      "commit": "6204c80453e83245e18f4b78702e8ff1271f1c5e",
+      "parent": "1f36ac78bd1a7d3f1c36992729f94af550c513a5",
+      "date": "2026-12-14T00:00:00+00:00",
+      "change": "M",
+      "feature_title": true,
+      "fix_title": false,
+      "revert_title": false,
+      "has_ticket": true,
+      "mr_title": false,
+      "id": "R-639dbf2e97-H-76da8d1fcb397e60"
+    }
+  ],
+  "pairs": [
+    {
+      "kind": "file",
+      "a": "api/orders.py",
+      "b": "api/receipt.py",
+      "together": 4,
+      "n_a": 4,
+      "n_b": 4,
+      "b_given_a": 1.0,
+      "a_given_b": 1.0,
+      "jaccard": 1.0,
+      "commits": [
+        "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "b0337f0b4ae34756edebf2dab6fbc3e95785571b",
+        "eff00a053366e1513f76458ef32954d3b1292a64",
+        "6204c80453e83245e18f4b78702e8ff1271f1c5e"
+      ]
+    },
+    {
+      "kind": "method",
+      "a": "api/orders.py::retail",
+      "b": "api/orders.py::wholesale",
+      "together": 4,
+      "n_a": 4,
+      "n_b": 4,
+      "b_given_a": 1.0,
+      "a_given_b": 1.0,
+      "jaccard": 1.0,
+      "commits": [
+        "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "b0337f0b4ae34756edebf2dab6fbc3e95785571b",
+        "eff00a053366e1513f76458ef32954d3b1292a64",
+        "6204c80453e83245e18f4b78702e8ff1271f1c5e"
+      ]
+    },
+    {
+      "kind": "method",
+      "a": "api/orders.py::retail",
+      "b": "api/receipt.py::price",
+      "together": 4,
+      "n_a": 4,
+      "n_b": 4,
+      "b_given_a": 1.0,
+      "a_given_b": 1.0,
+      "jaccard": 1.0,
+      "commits": [
+        "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "b0337f0b4ae34756edebf2dab6fbc3e95785571b",
+        "eff00a053366e1513f76458ef32954d3b1292a64",
+        "6204c80453e83245e18f4b78702e8ff1271f1c5e"
+      ]
+    },
+    {
+      "kind": "method",
+      "a": "api/orders.py::wholesale",
+      "b": "api/receipt.py::price",
+      "together": 4,
+      "n_a": 4,
+      "n_b": 4,
+      "b_given_a": 1.0,
+      "a_given_b": 1.0,
+      "jaccard": 1.0,
+      "commits": [
+        "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "b0337f0b4ae34756edebf2dab6fbc3e95785571b",
+        "eff00a053366e1513f76458ef32954d3b1292a64",
+        "6204c80453e83245e18f4b78702e8ff1271f1c5e"
+      ]
+    }
+  ],
+  "shallow": false,
+  "truncated": false,
+  "range": null,
+  "head": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+  "window_start": "2026-07-01T00:00:00+00:00",
+  "window_end": "2026-12-27T02:18:41+00:00",
+  "actual_start": "2026-12-13T00:00:00+00:00",
+  "actual_end": "2026-12-19T00:00:00+00:00",
+  "ticket_signals": 5,
+  "mean_files_per_ticket_signal": 2.6,
+  "new_directories": [
+    {
+      "path": "service",
+      "new_files": 3
+    },
+    {
+      "path": "db",
+      "new_files": 1
+    }
+  ],
+  "files": [
+    {
+      "path": "db/V2__site.sql",
+      "growth": {
+        "count": 1,
+        "days": 1,
+        "frequent": false,
+        "evidence_ids": [
+          "R-639dbf2e97-H-bff5af00d20cbd0d"
+        ]
+      },
+      "edits": {
+        "count": 0,
+        "days": 0,
+        "frequent": false,
+        "evidence_ids": []
+      },
+      "new_files": 1,
+      "touches": 1,
+      "overlap": 0,
+      "added_branches": 0,
+      "fixes": 0,
+      "reverts": 0,
+      "title_hints": 1,
+      "evidence_ids": [
+        "R-639dbf2e97-H-bff5af00d20cbd0d"
+      ],
+      "samples": [
+        "524170cae168cbdc14c90b2bfd044645a2c6a211"
+      ],
+      "deleted": false,
+      "trend": {
+        "start": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "end": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+        "before": {
+          "lines": 0,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "after": {
+          "lines": 2,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "comparable": true,
+        "breadth": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "path": "service/SiteJob.java",
+      "growth": {
+        "count": 1,
+        "days": 1,
+        "frequent": false,
+        "evidence_ids": [
+          "R-639dbf2e97-H-1139c38db8fedd62"
+        ]
+      },
+      "edits": {
+        "count": 0,
+        "days": 0,
+        "frequent": false,
+        "evidence_ids": []
+      },
+      "new_files": 1,
+      "touches": 1,
+      "overlap": 0,
+      "added_branches": 0,
+      "fixes": 0,
+      "reverts": 0,
+      "title_hints": 1,
+      "evidence_ids": [
+        "R-639dbf2e97-H-1139c38db8fedd62"
+      ],
+      "samples": [
+        "524170cae168cbdc14c90b2bfd044645a2c6a211"
+      ],
+      "deleted": false,
+      "trend": {
+        "start": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "end": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+        "before": {
+          "lines": 0,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "after": {
+          "lines": 31,
+          "methods": 2,
+          "classes": 1,
+          "branches": 2,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "comparable": true,
+        "breadth": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "path": "service/application.properties",
+      "growth": {
+        "count": 1,
+        "days": 1,
+        "frequent": false,
+        "evidence_ids": [
+          "R-639dbf2e97-H-ed6b55500067980b"
+        ]
+      },
+      "edits": {
+        "count": 0,
+        "days": 0,
+        "frequent": false,
+        "evidence_ids": []
+      },
+      "new_files": 0,
+      "touches": 1,
+      "overlap": 0,
+      "added_branches": 0,
+      "fixes": 0,
+      "reverts": 0,
+      "title_hints": 1,
+      "evidence_ids": [
+        "R-639dbf2e97-H-ed6b55500067980b"
+      ],
+      "samples": [
+        "524170cae168cbdc14c90b2bfd044645a2c6a211"
+      ],
+      "deleted": false,
+      "trend": {
+        "start": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "end": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+        "before": {
+          "lines": 2,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "after": {
+          "lines": 8,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "comparable": true,
+        "breadth": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "path": "service/messages_en.properties",
+      "growth": {
+        "count": 1,
+        "days": 1,
+        "frequent": false,
+        "evidence_ids": [
+          "R-639dbf2e97-H-8da239ad163d487d"
+        ]
+      },
+      "edits": {
+        "count": 0,
+        "days": 0,
+        "frequent": false,
+        "evidence_ids": []
+      },
+      "new_files": 1,
+      "touches": 1,
+      "overlap": 0,
+      "added_branches": 0,
+      "fixes": 0,
+      "reverts": 0,
+      "title_hints": 1,
+      "evidence_ids": [
+        "R-639dbf2e97-H-8da239ad163d487d"
+      ],
+      "samples": [
+        "524170cae168cbdc14c90b2bfd044645a2c6a211"
+      ],
+      "deleted": false,
+      "trend": {
+        "start": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "end": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+        "before": {
+          "lines": 0,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "after": {
+          "lines": 1,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "comparable": true,
+        "breadth": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "path": "service/messages_zh.properties",
+      "growth": {
+        "count": 1,
+        "days": 1,
+        "frequent": false,
+        "evidence_ids": [
+          "R-639dbf2e97-H-9fc52664c641b101"
+        ]
+      },
+      "edits": {
+        "count": 0,
+        "days": 0,
+        "frequent": false,
+        "evidence_ids": []
+      },
+      "new_files": 1,
+      "touches": 1,
+      "overlap": 0,
+      "added_branches": 0,
+      "fixes": 0,
+      "reverts": 0,
+      "title_hints": 1,
+      "evidence_ids": [
+        "R-639dbf2e97-H-9fc52664c641b101"
+      ],
+      "samples": [
+        "524170cae168cbdc14c90b2bfd044645a2c6a211"
+      ],
+      "deleted": false,
+      "trend": {
+        "start": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "end": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+        "before": {
+          "lines": 0,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "after": {
+          "lines": 1,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "comparable": true,
+        "breadth": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "path": "api/orders.py",
+      "growth": {
+        "count": 4,
+        "days": 4,
+        "frequent": true,
+        "evidence_ids": [
+          "R-639dbf2e97-H-0f70e3f73afe476e",
+          "R-639dbf2e97-H-663f255f0690255a",
+          "R-639dbf2e97-H-d2c154b1dd635a9d",
+          "R-639dbf2e97-H-5dd10de7f8e30573"
+        ]
+      },
+      "edits": {
+        "count": 4,
+        "days": 4,
+        "frequent": true,
+        "evidence_ids": [
+          "R-639dbf2e97-H-0f70e3f73afe476e",
+          "R-639dbf2e97-H-663f255f0690255a",
+          "R-639dbf2e97-H-d2c154b1dd635a9d",
+          "R-639dbf2e97-H-5dd10de7f8e30573"
+        ]
+      },
+      "new_files": 0,
+      "touches": 4,
+      "overlap": 4,
+      "added_branches": 0,
+      "fixes": 0,
+      "reverts": 0,
+      "title_hints": 4,
+      "evidence_ids": [
+        "R-639dbf2e97-H-0f70e3f73afe476e",
+        "R-639dbf2e97-H-663f255f0690255a",
+        "R-639dbf2e97-H-d2c154b1dd635a9d",
+        "R-639dbf2e97-H-5dd10de7f8e30573"
+      ],
+      "samples": [
+        "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "b0337f0b4ae34756edebf2dab6fbc3e95785571b",
+        "eff00a053366e1513f76458ef32954d3b1292a64",
+        "6204c80453e83245e18f4b78702e8ff1271f1c5e"
+      ],
+      "deleted": false,
+      "trend": {
+        "start": "1f36ac78bd1a7d3f1c36992729f94af550c513a5",
+        "end": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "before": {
+          "lines": 24,
+          "methods": 3,
+          "classes": 0,
+          "branches": 5,
+          "imports": 1,
+          "duplicates": 2
+        },
+        "after": {
+          "lines": 39,
+          "methods": 7,
+          "classes": 0,
+          "branches": 5,
+          "imports": 1,
+          "duplicates": 2
+        },
+        "comparable": true,
+        "breadth": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "path": "api/receipt.py",
+      "growth": {
+        "count": 0,
+        "days": 0,
+        "frequent": false,
+        "evidence_ids": []
+      },
+      "edits": {
+        "count": 4,
+        "days": 4,
+        "frequent": true,
+        "evidence_ids": [
+          "R-639dbf2e97-H-7b2129c0dbf2c0e5",
+          "R-639dbf2e97-H-a9104a57ac10a529",
+          "R-639dbf2e97-H-5d8c8938dcbe9394",
+          "R-639dbf2e97-H-76da8d1fcb397e60"
+        ]
+      },
+      "new_files": 0,
+      "touches": 4,
+      "overlap": 0,
+      "added_branches": 0,
+      "fixes": 0,
+      "reverts": 0,
+      "title_hints": 4,
+      "evidence_ids": [
+        "R-639dbf2e97-H-7b2129c0dbf2c0e5",
+        "R-639dbf2e97-H-a9104a57ac10a529",
+        "R-639dbf2e97-H-5d8c8938dcbe9394",
+        "R-639dbf2e97-H-76da8d1fcb397e60"
+      ],
+      "samples": [
+        "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "b0337f0b4ae34756edebf2dab6fbc3e95785571b",
+        "eff00a053366e1513f76458ef32954d3b1292a64",
+        "6204c80453e83245e18f4b78702e8ff1271f1c5e"
+      ],
+      "deleted": false,
+      "trend": {
+        "start": "1f36ac78bd1a7d3f1c36992729f94af550c513a5",
+        "end": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "before": {
+          "lines": 2,
+          "methods": 1,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "after": {
+          "lines": 2,
+          "methods": 1,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "comparable": true,
+        "breadth": [
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "growth": [
+    {
+      "path": "api/orders.py",
+      "growth": {
+        "count": 4,
+        "days": 4,
+        "frequent": true,
+        "evidence_ids": [
+          "R-639dbf2e97-H-0f70e3f73afe476e",
+          "R-639dbf2e97-H-663f255f0690255a",
+          "R-639dbf2e97-H-d2c154b1dd635a9d",
+          "R-639dbf2e97-H-5dd10de7f8e30573"
+        ]
+      },
+      "edits": {
+        "count": 4,
+        "days": 4,
+        "frequent": true,
+        "evidence_ids": [
+          "R-639dbf2e97-H-0f70e3f73afe476e",
+          "R-639dbf2e97-H-663f255f0690255a",
+          "R-639dbf2e97-H-d2c154b1dd635a9d",
+          "R-639dbf2e97-H-5dd10de7f8e30573"
+        ]
+      },
+      "new_files": 0,
+      "touches": 4,
+      "overlap": 4,
+      "added_branches": 0,
+      "fixes": 0,
+      "reverts": 0,
+      "title_hints": 4,
+      "evidence_ids": [
+        "R-639dbf2e97-H-0f70e3f73afe476e",
+        "R-639dbf2e97-H-663f255f0690255a",
+        "R-639dbf2e97-H-d2c154b1dd635a9d",
+        "R-639dbf2e97-H-5dd10de7f8e30573"
+      ],
+      "samples": [
+        "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "b0337f0b4ae34756edebf2dab6fbc3e95785571b",
+        "eff00a053366e1513f76458ef32954d3b1292a64",
+        "6204c80453e83245e18f4b78702e8ff1271f1c5e"
+      ],
+      "deleted": false,
+      "trend": {
+        "start": "1f36ac78bd1a7d3f1c36992729f94af550c513a5",
+        "end": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "before": {
+          "lines": 24,
+          "methods": 3,
+          "classes": 0,
+          "branches": 5,
+          "imports": 1,
+          "duplicates": 2
+        },
+        "after": {
+          "lines": 39,
+          "methods": 7,
+          "classes": 0,
+          "branches": 5,
+          "imports": 1,
+          "duplicates": 2
+        },
+        "comparable": true,
+        "breadth": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "path": "db/V2__site.sql",
+      "growth": {
+        "count": 1,
+        "days": 1,
+        "frequent": false,
+        "evidence_ids": [
+          "R-639dbf2e97-H-bff5af00d20cbd0d"
+        ]
+      },
+      "edits": {
+        "count": 0,
+        "days": 0,
+        "frequent": false,
+        "evidence_ids": []
+      },
+      "new_files": 1,
+      "touches": 1,
+      "overlap": 0,
+      "added_branches": 0,
+      "fixes": 0,
+      "reverts": 0,
+      "title_hints": 1,
+      "evidence_ids": [
+        "R-639dbf2e97-H-bff5af00d20cbd0d"
+      ],
+      "samples": [
+        "524170cae168cbdc14c90b2bfd044645a2c6a211"
+      ],
+      "deleted": false,
+      "trend": {
+        "start": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "end": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+        "before": {
+          "lines": 0,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "after": {
+          "lines": 2,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "comparable": true,
+        "breadth": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "path": "service/SiteJob.java",
+      "growth": {
+        "count": 1,
+        "days": 1,
+        "frequent": false,
+        "evidence_ids": [
+          "R-639dbf2e97-H-1139c38db8fedd62"
+        ]
+      },
+      "edits": {
+        "count": 0,
+        "days": 0,
+        "frequent": false,
+        "evidence_ids": []
+      },
+      "new_files": 1,
+      "touches": 1,
+      "overlap": 0,
+      "added_branches": 0,
+      "fixes": 0,
+      "reverts": 0,
+      "title_hints": 1,
+      "evidence_ids": [
+        "R-639dbf2e97-H-1139c38db8fedd62"
+      ],
+      "samples": [
+        "524170cae168cbdc14c90b2bfd044645a2c6a211"
+      ],
+      "deleted": false,
+      "trend": {
+        "start": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "end": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+        "before": {
+          "lines": 0,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "after": {
+          "lines": 31,
+          "methods": 2,
+          "classes": 1,
+          "branches": 2,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "comparable": true,
+        "breadth": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "path": "service/application.properties",
+      "growth": {
+        "count": 1,
+        "days": 1,
+        "frequent": false,
+        "evidence_ids": [
+          "R-639dbf2e97-H-ed6b55500067980b"
+        ]
+      },
+      "edits": {
+        "count": 0,
+        "days": 0,
+        "frequent": false,
+        "evidence_ids": []
+      },
+      "new_files": 0,
+      "touches": 1,
+      "overlap": 0,
+      "added_branches": 0,
+      "fixes": 0,
+      "reverts": 0,
+      "title_hints": 1,
+      "evidence_ids": [
+        "R-639dbf2e97-H-ed6b55500067980b"
+      ],
+      "samples": [
+        "524170cae168cbdc14c90b2bfd044645a2c6a211"
+      ],
+      "deleted": false,
+      "trend": {
+        "start": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "end": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+        "before": {
+          "lines": 2,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "after": {
+          "lines": 8,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "comparable": true,
+        "breadth": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "path": "service/messages_en.properties",
+      "growth": {
+        "count": 1,
+        "days": 1,
+        "frequent": false,
+        "evidence_ids": [
+          "R-639dbf2e97-H-8da239ad163d487d"
+        ]
+      },
+      "edits": {
+        "count": 0,
+        "days": 0,
+        "frequent": false,
+        "evidence_ids": []
+      },
+      "new_files": 1,
+      "touches": 1,
+      "overlap": 0,
+      "added_branches": 0,
+      "fixes": 0,
+      "reverts": 0,
+      "title_hints": 1,
+      "evidence_ids": [
+        "R-639dbf2e97-H-8da239ad163d487d"
+      ],
+      "samples": [
+        "524170cae168cbdc14c90b2bfd044645a2c6a211"
+      ],
+      "deleted": false,
+      "trend": {
+        "start": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "end": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+        "before": {
+          "lines": 0,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "after": {
+          "lines": 1,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "comparable": true,
+        "breadth": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "path": "service/messages_zh.properties",
+      "growth": {
+        "count": 1,
+        "days": 1,
+        "frequent": false,
+        "evidence_ids": [
+          "R-639dbf2e97-H-9fc52664c641b101"
+        ]
+      },
+      "edits": {
+        "count": 0,
+        "days": 0,
+        "frequent": false,
+        "evidence_ids": []
+      },
+      "new_files": 1,
+      "touches": 1,
+      "overlap": 0,
+      "added_branches": 0,
+      "fixes": 0,
+      "reverts": 0,
+      "title_hints": 1,
+      "evidence_ids": [
+        "R-639dbf2e97-H-9fc52664c641b101"
+      ],
+      "samples": [
+        "524170cae168cbdc14c90b2bfd044645a2c6a211"
+      ],
+      "deleted": false,
+      "trend": {
+        "start": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "end": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+        "before": {
+          "lines": 0,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "after": {
+          "lines": 1,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "comparable": true,
+        "breadth": [
+          5,
+          5
+        ]
+      }
+    }
+  ],
+  "edits": [
+    {
+      "path": "api/orders.py",
+      "growth": {
+        "count": 4,
+        "days": 4,
+        "frequent": true,
+        "evidence_ids": [
+          "R-639dbf2e97-H-0f70e3f73afe476e",
+          "R-639dbf2e97-H-663f255f0690255a",
+          "R-639dbf2e97-H-d2c154b1dd635a9d",
+          "R-639dbf2e97-H-5dd10de7f8e30573"
+        ]
+      },
+      "edits": {
+        "count": 4,
+        "days": 4,
+        "frequent": true,
+        "evidence_ids": [
+          "R-639dbf2e97-H-0f70e3f73afe476e",
+          "R-639dbf2e97-H-663f255f0690255a",
+          "R-639dbf2e97-H-d2c154b1dd635a9d",
+          "R-639dbf2e97-H-5dd10de7f8e30573"
+        ]
+      },
+      "new_files": 0,
+      "touches": 4,
+      "overlap": 4,
+      "added_branches": 0,
+      "fixes": 0,
+      "reverts": 0,
+      "title_hints": 4,
+      "evidence_ids": [
+        "R-639dbf2e97-H-0f70e3f73afe476e",
+        "R-639dbf2e97-H-663f255f0690255a",
+        "R-639dbf2e97-H-d2c154b1dd635a9d",
+        "R-639dbf2e97-H-5dd10de7f8e30573"
+      ],
+      "samples": [
+        "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "b0337f0b4ae34756edebf2dab6fbc3e95785571b",
+        "eff00a053366e1513f76458ef32954d3b1292a64",
+        "6204c80453e83245e18f4b78702e8ff1271f1c5e"
+      ],
+      "deleted": false,
+      "trend": {
+        "start": "1f36ac78bd1a7d3f1c36992729f94af550c513a5",
+        "end": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "before": {
+          "lines": 24,
+          "methods": 3,
+          "classes": 0,
+          "branches": 5,
+          "imports": 1,
+          "duplicates": 2
+        },
+        "after": {
+          "lines": 39,
+          "methods": 7,
+          "classes": 0,
+          "branches": 5,
+          "imports": 1,
+          "duplicates": 2
+        },
+        "comparable": true,
+        "breadth": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "path": "api/receipt.py",
+      "growth": {
+        "count": 0,
+        "days": 0,
+        "frequent": false,
+        "evidence_ids": []
+      },
+      "edits": {
+        "count": 4,
+        "days": 4,
+        "frequent": true,
+        "evidence_ids": [
+          "R-639dbf2e97-H-7b2129c0dbf2c0e5",
+          "R-639dbf2e97-H-a9104a57ac10a529",
+          "R-639dbf2e97-H-5d8c8938dcbe9394",
+          "R-639dbf2e97-H-76da8d1fcb397e60"
+        ]
+      },
+      "new_files": 0,
+      "touches": 4,
+      "overlap": 0,
+      "added_branches": 0,
+      "fixes": 0,
+      "reverts": 0,
+      "title_hints": 4,
+      "evidence_ids": [
+        "R-639dbf2e97-H-7b2129c0dbf2c0e5",
+        "R-639dbf2e97-H-a9104a57ac10a529",
+        "R-639dbf2e97-H-5d8c8938dcbe9394",
+        "R-639dbf2e97-H-76da8d1fcb397e60"
+      ],
+      "samples": [
+        "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "b0337f0b4ae34756edebf2dab6fbc3e95785571b",
+        "eff00a053366e1513f76458ef32954d3b1292a64",
+        "6204c80453e83245e18f4b78702e8ff1271f1c5e"
+      ],
+      "deleted": false,
+      "trend": {
+        "start": "1f36ac78bd1a7d3f1c36992729f94af550c513a5",
+        "end": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "before": {
+          "lines": 2,
+          "methods": 1,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "after": {
+          "lines": 2,
+          "methods": 1,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "comparable": true,
+        "breadth": [
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "paths": [
+    "api/orders.py",
+    "db/V2__site.sql",
+    "service/SiteJob.java",
+    "service/application.properties",
+    "service/messages_en.properties",
+    "service/messages_zh.properties",
+    "api/receipt.py"
+  ],
+  "paths_overlap": [
+    "api/orders.py"
+  ],
+  "classes": [
+    {
+      "key": "service/SiteJob.java::SiteJob",
+      "hits": 1,
+      "evidence_ids": [
+        "R-639dbf2e97-H-1139c38db8fedd62"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "key": "api/orders.py::retail",
+      "hits": 4,
+      "evidence_ids": [
+        "R-639dbf2e97-H-0f70e3f73afe476e",
+        "R-639dbf2e97-H-663f255f0690255a",
+        "R-639dbf2e97-H-d2c154b1dd635a9d",
+        "R-639dbf2e97-H-5dd10de7f8e30573"
+      ]
+    },
+    {
+      "key": "api/orders.py::wholesale",
+      "hits": 4,
+      "evidence_ids": [
+        "R-639dbf2e97-H-0f70e3f73afe476e",
+        "R-639dbf2e97-H-663f255f0690255a",
+        "R-639dbf2e97-H-d2c154b1dd635a9d",
+        "R-639dbf2e97-H-5dd10de7f8e30573"
+      ]
+    },
+    {
+      "key": "api/receipt.py::price",
+      "hits": 4,
+      "evidence_ids": [
+        "R-639dbf2e97-H-7b2129c0dbf2c0e5",
+        "R-639dbf2e97-H-a9104a57ac10a529",
+        "R-639dbf2e97-H-5d8c8938dcbe9394",
+        "R-639dbf2e97-H-76da8d1fcb397e60"
+      ]
+    },
+    {
+      "key": "api/orders.py::tier1",
+      "hits": 1,
+      "evidence_ids": [
+        "R-639dbf2e97-H-5dd10de7f8e30573"
+      ]
+    },
+    {
+      "key": "api/orders.py::tier2",
+      "hits": 1,
+      "evidence_ids": [
+        "R-639dbf2e97-H-d2c154b1dd635a9d"
+      ]
+    },
+    {
+      "key": "api/orders.py::tier3",
+      "hits": 1,
+      "evidence_ids": [
+        "R-639dbf2e97-H-663f255f0690255a"
+      ]
+    },
+    {
+      "key": "api/orders.py::tier4",
+      "hits": 1,
+      "evidence_ids": [
+        "R-639dbf2e97-H-0f70e3f73afe476e"
+      ]
+    },
+    {
+      "key": "service/SiteJob.java::SiteJob.background",
+      "hits": 1,
+      "evidence_ids": [
+        "R-639dbf2e97-H-1139c38db8fedd62"
+      ]
+    },
+    {
+      "key": "service/SiteJob.java::SiteJob.syncDaily",
+      "hits": 1,
+      "evidence_ids": [
+        "R-639dbf2e97-H-1139c38db8fedd62"
+      ]
+    }
+  ],
+  "mean_files_per_commit": 2.6,
+  "run_id": "20261227T021841Z-a905a2a6",
+  "repo": "R-639dbf2e97",
+  "base": null,
+  "target": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+  "version": "2.0",
+  "source": "WORKTREE"
+}

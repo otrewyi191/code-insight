@@ -1,0 +1,525 @@
+{
+  "tasks": [
+    {
+      "id": "R-639dbf2e97-T-fd53fedfa18e6c",
+      "task_id": "R-639dbf2e97-T-fd53fedfa18e6c",
+      "issue_id": "R-639dbf2e97-Q-7a665acabd77f8",
+      "scenario_id": "R-639dbf2e97-S-101cf495d89b",
+      "title": "核实并收敛一条重复规则",
+      "scenario": "retail 相关调用或初始化路径，业务意图待复核",
+      "kind": "duplicate",
+      "scope": [
+        {
+          "path": "api/orders.py",
+          "symbol": "retail",
+          "line": 10
+        },
+        {
+          "path": "api/orders.py",
+          "line": 18,
+          "symbol": "wholesale"
+        }
+      ],
+      "excluded_scope": [
+        "公共接口",
+        "数据格式",
+        "业务判定及例外",
+        "无关模块"
+      ],
+      "evidence_ids": [
+        "R-639dbf2e97-EQ-dc8dabcd4d519b",
+        "R-639dbf2e97-EQ-e4431245447131",
+        "R-639dbf2e97-H-0f70e3f73afe476e",
+        "R-639dbf2e97-H-663f255f0690255a",
+        "R-639dbf2e97-H-d2c154b1dd635a9d",
+        "R-639dbf2e97-H-5dd10de7f8e30573"
+      ],
+      "change_ids": [],
+      "samples": [
+        "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "b0337f0b4ae34756edebf2dab6fbc3e95785571b",
+        "eff00a053366e1513f76458ef32954d3b1292a64",
+        "6204c80453e83245e18f4b78702e8ff1271f1c5e"
+      ],
+      "history_path": "api/orders.py",
+      "cochange": [
+        {
+          "kind": "method",
+          "a": "api/orders.py::retail",
+          "b": "api/orders.py::wholesale",
+          "together": 4,
+          "n_a": 4,
+          "n_b": 4,
+          "b_given_a": 1.0,
+          "a_given_b": 1.0,
+          "jaccard": 1.0,
+          "commits": [
+            "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+            "b0337f0b4ae34756edebf2dab6fbc3e95785571b",
+            "eff00a053366e1513f76458ef32954d3b1292a64",
+            "6204c80453e83245e18f4b78702e8ff1271f1c5e"
+          ]
+        }
+      ],
+      "current": "方法主体在归一化局部标识符后匹配，列出 1 个其他位置。仅为结构相似候选。",
+      "problem_condition": "相同规则可能需要在多个入口同步修改，遗漏时出现分支差异。",
+      "root_cause": "假设为冗余实现影响职责边界或理解成本，需核对调用方。",
+      "counterevidence": "核对是否为互相隔离的校验边界、不同例外或未来独立演进。",
+      "impact_scope": [
+        "api/orders.py"
+      ],
+      "cost_of_inaction": "相同规则可能需要在多个入口同步修改，遗漏时出现分支差异。",
+      "steps": [
+        "在所列位置逐一核实业务含义、调用者和例外。",
+        "对照调用方、事务、异常和副作用。若规则相同，先核对两端等价场景，再提取最小共享函数，逐处替换。",
+        "先替换单个内部调用点，逐步比较行为。"
+      ],
+      "before": "方法主体在归一化局部标识符后匹配，列出 1 个其他位置。仅为结构相似候选。",
+      "after": "对照调用方、事务、异常和副作用。若规则相同，先核对两端等价场景，再提取最小共享函数，逐处替换。",
+      "preserve": "对外契约、数据、错误码、事务、消息及既有规则例外。",
+      "metric": {
+        "name": "样本内相同结构的维护位置",
+        "baseline": 2,
+        "target": 1,
+        "method": "逐一核实所列片段的输入、例外和副作用，只计已证实同义的独立定义，保留全部调用入口。",
+        "status": "待验证目标"
+      },
+      "expected_benefit": "样本内相同结构的维护位置，从 2 降至 1。",
+      "estimated_cost": "中",
+      "implementation_risk": "中",
+      "severity": "待确认",
+      "confidence": "中",
+      "preconditions": [
+        "核对反证和调用链，确认收益成立",
+        "确认原有行为与验证数据可取得"
+      ],
+      "dependencies": [],
+      "acceptance": [
+        "现有正常调用的入参与返回、持久化及消息不变",
+        "核对临界值、非法输入、重复请求与异常传播",
+        "比较相同业务规则的独立维护位置数量，建议下游验证各调用方正常、边界和失败用例。",
+        "样本内相同结构的维护位置，从 2 降至 1。"
+      ],
+      "verification": [
+        "现有正常调用的入参与返回、持久化及消息不变",
+        "核对临界值、非法输入、重复请求与异常传播",
+        "比较相同业务规则的独立维护位置数量，建议下游验证各调用方正常、边界和失败用例。"
+      ],
+      "rollback": "任何契约或副作用不一致时，停止后续替换，按单个调用点回退，保留旧入口。",
+      "status": "待语义复核",
+      "execution_allowed": false,
+      "priority": "P1",
+      "score": 64,
+      "factors": {
+        "edits": 4,
+        "growth": 4,
+        "cochange": 3,
+        "coupling": 0,
+        "duplication": 1,
+        "complexity": 0,
+        "impact": null,
+        "defects": null,
+        "confidence": 2,
+        "benefit": 3,
+        "cost": 2,
+        "risk": 2
+      },
+      "contributions": {
+        "edits": 12,
+        "growth": 12,
+        "cochange": 12,
+        "coupling": 0,
+        "duplication": 18,
+        "complexity": 0,
+        "confidence": 10,
+        "benefit": 12,
+        "cost": -6,
+        "risk": -6
+      },
+      "missing": [
+        "impact",
+        "defects"
+      ],
+      "rationale": "加权 64 分，duplication+18、edits+12、growth+12、cochange+12、benefit+12、confidence+10、cost-6、risk-6。"
+    }
+  ],
+  "observe": [
+    {
+      "path": "api/receipt.py",
+      "rank": 2,
+      "kind": "edits",
+      "focus": false,
+      "candidate_ids": [],
+      "samples": [
+        "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "b0337f0b4ae34756edebf2dab6fbc3e95785571b",
+        "eff00a053366e1513f76458ef32954d3b1292a64",
+        "6204c80453e83245e18f4b78702e8ff1271f1c5e"
+      ],
+      "evidence_ids": [
+        "R-639dbf2e97-H-7b2129c0dbf2c0e5",
+        "R-639dbf2e97-H-a9104a57ac10a529",
+        "R-639dbf2e97-H-5d8c8938dcbe9394",
+        "R-639dbf2e97-H-76da8d1fcb397e60"
+      ],
+      "signals": [
+        "删除或替换既有逻辑"
+      ],
+      "methods": [
+        "price"
+      ],
+      "linked_files": [
+        "api/orders.py"
+      ],
+      "explanation": "先核对同改对象是否属于同一业务规则。修复标题线索 0 次，不能据此认定故障。",
+      "decision": "暂不重构，缺少对应的静态证据。下次同类需求记录是否跨多处同步维护。"
+    },
+    {
+      "path": "db/V2__site.sql",
+      "rank": 2,
+      "kind": "growth",
+      "focus": false,
+      "candidate_ids": [],
+      "samples": [
+        "524170cae168cbdc14c90b2bfd044645a2c6a211"
+      ],
+      "evidence_ids": [
+        "R-639dbf2e97-H-bff5af00d20cbd0d"
+      ],
+      "signals": [
+        "新增文件"
+      ],
+      "methods": [],
+      "linked_files": [],
+      "explanation": "修改集中本身可符合单一职责。修复标题线索 0 次，不能据此认定故障。",
+      "decision": "暂不重构，缺少对应的静态证据。下次同类需求记录是否跨多处同步维护。"
+    },
+    {
+      "path": "service/SiteJob.java",
+      "rank": 3,
+      "kind": "growth",
+      "focus": false,
+      "candidate_ids": [],
+      "samples": [
+        "524170cae168cbdc14c90b2bfd044645a2c6a211"
+      ],
+      "evidence_ids": [
+        "R-639dbf2e97-H-1139c38db8fedd62"
+      ],
+      "signals": [
+        "新增入口声明",
+        "新增文件",
+        "新增方法",
+        "新增类型"
+      ],
+      "methods": [
+        "SiteJob.background",
+        "SiteJob.syncDaily"
+      ],
+      "linked_files": [],
+      "explanation": "修改集中本身可符合单一职责。修复标题线索 0 次，不能据此认定故障。",
+      "decision": "暂不重构，缺少对应的静态证据。下次同类需求记录是否跨多处同步维护。"
+    },
+    {
+      "path": "service/application.properties",
+      "rank": 4,
+      "kind": "growth",
+      "focus": false,
+      "candidate_ids": [],
+      "samples": [
+        "524170cae168cbdc14c90b2bfd044645a2c6a211"
+      ],
+      "evidence_ids": [
+        "R-639dbf2e97-H-ed6b55500067980b"
+      ],
+      "signals": [
+        "新增配置键"
+      ],
+      "methods": [],
+      "linked_files": [],
+      "explanation": "修改集中本身可符合单一职责。修复标题线索 0 次，不能据此认定故障。",
+      "decision": "暂不重构，缺少对应的静态证据。下次同类需求记录是否跨多处同步维护。"
+    },
+    {
+      "path": "service/messages_en.properties",
+      "rank": 5,
+      "kind": "growth",
+      "focus": false,
+      "candidate_ids": [],
+      "samples": [
+        "524170cae168cbdc14c90b2bfd044645a2c6a211"
+      ],
+      "evidence_ids": [
+        "R-639dbf2e97-H-8da239ad163d487d"
+      ],
+      "signals": [
+        "新增文件",
+        "新增配置键"
+      ],
+      "methods": [],
+      "linked_files": [],
+      "explanation": "修改集中本身可符合单一职责。修复标题线索 0 次，不能据此认定故障。",
+      "decision": "暂不重构，缺少对应的静态证据。下次同类需求记录是否跨多处同步维护。"
+    },
+    {
+      "path": "service/messages_zh.properties",
+      "rank": 6,
+      "kind": "growth",
+      "focus": false,
+      "candidate_ids": [],
+      "samples": [
+        "524170cae168cbdc14c90b2bfd044645a2c6a211"
+      ],
+      "evidence_ids": [
+        "R-639dbf2e97-H-9fc52664c641b101"
+      ],
+      "signals": [
+        "新增文件",
+        "新增配置键"
+      ],
+      "methods": [],
+      "linked_files": [],
+      "explanation": "修改集中本身可符合单一职责。修复标题线索 0 次，不能据此认定故障。",
+      "decision": "暂不重构，缺少对应的静态证据。下次同类需求记录是否跨多处同步维护。"
+    }
+  ],
+  "focus": [
+    {
+      "path": "api/orders.py",
+      "rank": 1,
+      "kind": "growth",
+      "focus": true,
+      "candidate_ids": [
+        "R-639dbf2e97-Q-7a665acabd77f8"
+      ],
+      "samples": [
+        "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "b0337f0b4ae34756edebf2dab6fbc3e95785571b",
+        "eff00a053366e1513f76458ef32954d3b1292a64",
+        "6204c80453e83245e18f4b78702e8ff1271f1c5e"
+      ],
+      "evidence_ids": [
+        "R-639dbf2e97-H-0f70e3f73afe476e",
+        "R-639dbf2e97-H-663f255f0690255a",
+        "R-639dbf2e97-H-d2c154b1dd635a9d",
+        "R-639dbf2e97-H-5dd10de7f8e30573"
+      ],
+      "signals": [
+        "新增方法"
+      ],
+      "methods": [
+        "tier1",
+        "tier2",
+        "tier3",
+        "tier4"
+      ],
+      "linked_files": [
+        "api/receipt.py"
+      ],
+      "explanation": "先核对同改对象是否属于同一业务规则。修复标题线索 0 次，不能据此认定故障。",
+      "decision": "复核结构疑点，再按收益决定是否进入重构。"
+    },
+    {
+      "path": "api/orders.py",
+      "rank": 1,
+      "kind": "edits",
+      "focus": true,
+      "candidate_ids": [
+        "R-639dbf2e97-Q-7a665acabd77f8"
+      ],
+      "samples": [
+        "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "b0337f0b4ae34756edebf2dab6fbc3e95785571b",
+        "eff00a053366e1513f76458ef32954d3b1292a64",
+        "6204c80453e83245e18f4b78702e8ff1271f1c5e"
+      ],
+      "evidence_ids": [
+        "R-639dbf2e97-H-0f70e3f73afe476e",
+        "R-639dbf2e97-H-663f255f0690255a",
+        "R-639dbf2e97-H-d2c154b1dd635a9d",
+        "R-639dbf2e97-H-5dd10de7f8e30573"
+      ],
+      "signals": [
+        "删除或替换既有逻辑"
+      ],
+      "methods": [
+        "retail",
+        "wholesale"
+      ],
+      "linked_files": [
+        "api/receipt.py"
+      ],
+      "explanation": "先核对同改对象是否属于同一业务规则。修复标题线索 0 次，不能据此认定故障。",
+      "decision": "复核结构疑点，再按收益决定是否进入重构。"
+    },
+    {
+      "path": "api/receipt.py",
+      "rank": 2,
+      "kind": "edits",
+      "focus": false,
+      "candidate_ids": [],
+      "samples": [
+        "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "b0337f0b4ae34756edebf2dab6fbc3e95785571b",
+        "eff00a053366e1513f76458ef32954d3b1292a64",
+        "6204c80453e83245e18f4b78702e8ff1271f1c5e"
+      ],
+      "evidence_ids": [
+        "R-639dbf2e97-H-7b2129c0dbf2c0e5",
+        "R-639dbf2e97-H-a9104a57ac10a529",
+        "R-639dbf2e97-H-5d8c8938dcbe9394",
+        "R-639dbf2e97-H-76da8d1fcb397e60"
+      ],
+      "signals": [
+        "删除或替换既有逻辑"
+      ],
+      "methods": [
+        "price"
+      ],
+      "linked_files": [
+        "api/orders.py"
+      ],
+      "explanation": "先核对同改对象是否属于同一业务规则。修复标题线索 0 次，不能据此认定故障。",
+      "decision": "暂不重构，缺少对应的静态证据。下次同类需求记录是否跨多处同步维护。"
+    },
+    {
+      "path": "db/V2__site.sql",
+      "rank": 2,
+      "kind": "growth",
+      "focus": false,
+      "candidate_ids": [],
+      "samples": [
+        "524170cae168cbdc14c90b2bfd044645a2c6a211"
+      ],
+      "evidence_ids": [
+        "R-639dbf2e97-H-bff5af00d20cbd0d"
+      ],
+      "signals": [
+        "新增文件"
+      ],
+      "methods": [],
+      "linked_files": [],
+      "explanation": "修改集中本身可符合单一职责。修复标题线索 0 次，不能据此认定故障。",
+      "decision": "暂不重构，缺少对应的静态证据。下次同类需求记录是否跨多处同步维护。"
+    },
+    {
+      "path": "service/SiteJob.java",
+      "rank": 3,
+      "kind": "growth",
+      "focus": false,
+      "candidate_ids": [],
+      "samples": [
+        "524170cae168cbdc14c90b2bfd044645a2c6a211"
+      ],
+      "evidence_ids": [
+        "R-639dbf2e97-H-1139c38db8fedd62"
+      ],
+      "signals": [
+        "新增入口声明",
+        "新增文件",
+        "新增方法",
+        "新增类型"
+      ],
+      "methods": [
+        "SiteJob.background",
+        "SiteJob.syncDaily"
+      ],
+      "linked_files": [],
+      "explanation": "修改集中本身可符合单一职责。修复标题线索 0 次，不能据此认定故障。",
+      "decision": "暂不重构，缺少对应的静态证据。下次同类需求记录是否跨多处同步维护。"
+    },
+    {
+      "path": "service/application.properties",
+      "rank": 4,
+      "kind": "growth",
+      "focus": false,
+      "candidate_ids": [],
+      "samples": [
+        "524170cae168cbdc14c90b2bfd044645a2c6a211"
+      ],
+      "evidence_ids": [
+        "R-639dbf2e97-H-ed6b55500067980b"
+      ],
+      "signals": [
+        "新增配置键"
+      ],
+      "methods": [],
+      "linked_files": [],
+      "explanation": "修改集中本身可符合单一职责。修复标题线索 0 次，不能据此认定故障。",
+      "decision": "暂不重构，缺少对应的静态证据。下次同类需求记录是否跨多处同步维护。"
+    },
+    {
+      "path": "service/messages_en.properties",
+      "rank": 5,
+      "kind": "growth",
+      "focus": false,
+      "candidate_ids": [],
+      "samples": [
+        "524170cae168cbdc14c90b2bfd044645a2c6a211"
+      ],
+      "evidence_ids": [
+        "R-639dbf2e97-H-8da239ad163d487d"
+      ],
+      "signals": [
+        "新增文件",
+        "新增配置键"
+      ],
+      "methods": [],
+      "linked_files": [],
+      "explanation": "修改集中本身可符合单一职责。修复标题线索 0 次，不能据此认定故障。",
+      "decision": "暂不重构，缺少对应的静态证据。下次同类需求记录是否跨多处同步维护。"
+    },
+    {
+      "path": "service/messages_zh.properties",
+      "rank": 6,
+      "kind": "growth",
+      "focus": false,
+      "candidate_ids": [],
+      "samples": [
+        "524170cae168cbdc14c90b2bfd044645a2c6a211"
+      ],
+      "evidence_ids": [
+        "R-639dbf2e97-H-9fc52664c641b101"
+      ],
+      "signals": [
+        "新增文件",
+        "新增配置键"
+      ],
+      "methods": [],
+      "linked_files": [],
+      "explanation": "修改集中本身可符合单一职责。修复标题线索 0 次，不能据此认定故障。",
+      "decision": "暂不重构，缺少对应的静态证据。下次同类需求记录是否跨多处同步维护。"
+    }
+  ],
+  "policy_version": "2.0",
+  "thresholds": {
+    "P0": 70,
+    "P1": 42,
+    "P2": 20
+  },
+  "weights": {
+    "edits": 3,
+    "growth": 3,
+    "cochange": 4,
+    "coupling": 12,
+    "duplication": 18,
+    "complexity": 9,
+    "impact": 8,
+    "defects": 6,
+    "confidence": 5,
+    "benefit": 4,
+    "cost": -3,
+    "risk": -3
+  },
+  "source_runs": {
+    "hotspots": "20261227T021841Z-a905a2a6",
+    "quality": "20261227T021841Z-a905a2a6"
+  },
+  "execution_allowed": false,
+  "run_id": "20261227T021841Z-a905a2a6",
+  "repo": "R-639dbf2e97",
+  "base": null,
+  "target": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+  "version": "2.0",
+  "source": "WORKTREE"
+}

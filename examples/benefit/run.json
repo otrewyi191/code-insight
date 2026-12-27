@@ -1,0 +1,151 @@
+{
+  "run_id": "20261227T021841Z-a905a2a6",
+  "repo": "R-639dbf2e97",
+  "head": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+  "branch": "review-case",
+  "base": null,
+  "target": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+  "base_mode": "无基线",
+  "source": "WORKTREE",
+  "release": null,
+  "snapshot": "253306b25627be49544c130bb444ce5dac4804895a77124f51191fc1956b3aef",
+  "history_range": null,
+  "excluded": {
+    "目录、嵌套仓或链接": 1
+  },
+  "state": {
+    "staged_files": 0,
+    "untracked_files": 0
+  },
+  "version": "2.0.0",
+  "mode": "advise",
+  "comparison": "snapshot",
+  "modules": {
+    "design": {
+      "status": "skipped",
+      "reason": "本任务无需运行"
+    },
+    "hotspots": {
+      "status": "ran",
+      "reason": "首次采集",
+      "inputs": {
+        "version": "2.0.0",
+        "core": "56f8a212a844372d79b84f3fd03c9ccc8ee87d7d9adaad04968db7670a7e142b",
+        "analyzer": "50c5e458f41b8d043f46cfcae39fabdef04b8ebe33e325efa77b294bd70ff06d",
+        "repo": "R-639dbf2e97",
+        "target": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+        "base": null,
+        "source": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+        "release": null,
+        "paths": [],
+        "symbol": null,
+        "max_mib": 2,
+        "top": 15,
+        "days": 180,
+        "limit": 1500,
+        "no_history": false,
+        "history_range": null,
+        "day": "2026-12-27",
+        "shallow": false
+      },
+      "key": "dfa3c8dd9e0ef4797dd36d7bdd5f1fe483cf5d359db59eb5241c29f53bf1e8ac",
+      "files": {
+        "hotspots.json": "7cc653f05344eeac76df2b76c00e28b900f0fb04ab4c57b244f16995bb2504ef",
+        "hotspots.md": "4e8f39151433426e1ef775129c592cee28e6d8d7579e03265fd9eacccd15dcd6"
+      },
+      "seconds": 0.1285
+    },
+    "quality": {
+      "status": "ran",
+      "reason": "首次采集",
+      "inputs": {
+        "version": "2.0.0",
+        "core": "56f8a212a844372d79b84f3fd03c9ccc8ee87d7d9adaad04968db7670a7e142b",
+        "analyzer": "50c5e458f41b8d043f46cfcae39fabdef04b8ebe33e325efa77b294bd70ff06d",
+        "repo": "R-639dbf2e97",
+        "target": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+        "base": null,
+        "source": "WORKTREE",
+        "release": null,
+        "paths": [],
+        "symbol": null,
+        "max_mib": 2,
+        "top": 15,
+        "scope": "auto",
+        "snapshot": "253306b25627be49544c130bb444ce5dac4804895a77124f51191fc1956b3aef",
+        "baseline_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "selection": "b85323eca05c43870564e1a466a804088cd1f12a6b7889f9c7ec321c6128c1b4"
+      },
+      "key": "a7ab1a4ca835ab63140d196316e4738ca5347f5700d7863698d3847be8044f7c",
+      "files": {
+        "code-health.json": "f19f8645fc96d28839215b0bde0bffec2d83992f8500c36d2d53df10b87d76c8",
+        "code-health.md": "87ac5825479fa7e714693137b688ac3e398668b8e39a78326346f1e30bc2f7d3"
+      },
+      "seconds": 0.0236
+    },
+    "advise": {
+      "status": "ran",
+      "reason": "按当前策略重新评估，未执行重构",
+      "inputs": {
+        "version": "2.0.0",
+        "core": "56f8a212a844372d79b84f3fd03c9ccc8ee87d7d9adaad04968db7670a7e142b",
+        "analyzer": "50c5e458f41b8d043f46cfcae39fabdef04b8ebe33e325efa77b294bd70ff06d",
+        "repo": "R-639dbf2e97",
+        "target": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+        "base": null,
+        "source": "WORKTREE",
+        "release": null,
+        "paths": [],
+        "symbol": null,
+        "max_mib": 2,
+        "top": 15,
+        "scope": "auto",
+        "snapshot": "253306b25627be49544c130bb444ce5dac4804895a77124f51191fc1956b3aef",
+        "baseline_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "selection": "b85323eca05c43870564e1a466a804088cd1f12a6b7889f9c7ec321c6128c1b4",
+        "policy": null,
+        "hotspots": "dfa3c8dd9e0ef4797dd36d7bdd5f1fe483cf5d359db59eb5241c29f53bf1e8ac",
+        "quality": "a7ab1a4ca835ab63140d196316e4738ca5347f5700d7863698d3847be8044f7c"
+      },
+      "key": "5562829eac10e23f548209c819c2bf798f6620f2063f7b7eeac4ab0d3d429537",
+      "files": {
+        "refactor-plan.md": "524a3e54351f0100129d27b098a0352d39e9732e49b45076a2b92c5f37dad0ff",
+        "refactor-tasks.json": "306feefeaea210824da035b479502b4cfa9f0c2f0448fb840b14564622167f5d"
+      },
+      "seconds": 0.0105
+    },
+    "dfx": {
+      "status": "skipped",
+      "reason": "本任务无需运行"
+    },
+    "logs": {
+      "status": "skipped",
+      "reason": "本任务无需运行"
+    }
+  },
+  "parameters": {
+    "days": 180,
+    "limit": 1500,
+    "top": 15,
+    "paths": [],
+    "symbol": null,
+    "scope": "auto",
+    "max_mib": 2,
+    "dimensions": null,
+    "no_history": false
+  },
+  "source_count": 12,
+  "selected_count": 7,
+  "notes": [],
+  "summary": [
+    "扩展榜 6 项，存量榜 2 项。共同修改需核实是否属成套变更。",
+    "静态疑点 1 项，需排除合理的职责分离。",
+    "建议任务 1 项。收益为待验证目标，未执行变更。"
+  ],
+  "generated": "2026-12-27T02:18:42.084450+00:00",
+  "cache_from": null,
+  "worktree": "工作区读取并记录内容摘要",
+  "auxiliary": {
+    "trace.json": "f965cd7d4223e769aa0fbd2e1c63a98af83132ceb5fc1d189db3c1369db047a3"
+  }
+}

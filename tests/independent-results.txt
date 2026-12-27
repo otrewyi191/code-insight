@@ -1,0 +1,6 @@
+code-insight-design | design | design-draft.md | 解压调用及独立安装均通过
+code-health | quality | code-health.md | 解压调用及独立安装均通过
+hotspot-analysis | hotspots | hotspots.md | 解压调用及独立安装均通过
+refactor-advisor | advise | refactor-tasks.json | 解压调用及独立安装均通过
+dfx-review | dfx | dfx.json | 解压调用及独立安装均通过
+log-retention | logs | log-retention.json | 解压调用及独立安装均通过

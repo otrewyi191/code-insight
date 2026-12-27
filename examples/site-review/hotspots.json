@@ -1,0 +1,947 @@
+{
+  "status": "ok",
+  "days": 180,
+  "limit": 1500,
+  "top": 15,
+  "inspected": 1,
+  "commits": 1,
+  "notes": [],
+  "excluded": {},
+  "evidence": [
+    {
+      "growth": [
+        "新增文件"
+      ],
+      "edit": "",
+      "methods": [],
+      "classes": [],
+      "new_methods": [],
+      "extended_methods": [],
+      "removed_methods": [],
+      "old_locations": [],
+      "locations": [
+        {
+          "line": 1,
+          "symbol": ""
+        }
+      ],
+      "growth_locations": [
+        {
+          "line": 1,
+          "symbol": ""
+        }
+      ],
+      "adds": 2,
+      "deletes": 0,
+      "before": {
+        "lines": 0,
+        "methods": 0,
+        "classes": 0,
+        "branches": 0,
+        "imports": 0,
+        "duplicates": 0
+      },
+      "after": {
+        "lines": 2,
+        "methods": 0,
+        "classes": 0,
+        "branches": 0,
+        "imports": 0,
+        "duplicates": 0
+      },
+      "parser": "config",
+      "path": "db/V2__site.sql",
+      "old_path": "db/V2__site.sql",
+      "new_path": "db/V2__site.sql",
+      "commit": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "parent": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+      "date": "2026-12-19T00:00:00+00:00",
+      "change": "A",
+      "feature_title": true,
+      "fix_title": false,
+      "revert_title": false,
+      "has_ticket": true,
+      "mr_title": false,
+      "id": "R-639dbf2e97-H-bff5af00d20cbd0d"
+    },
+    {
+      "growth": [
+        "新增文件",
+        "新增类型",
+        "新增方法",
+        "新增入口声明"
+      ],
+      "edit": "",
+      "methods": [
+        "SiteJob.background",
+        "SiteJob.syncDaily"
+      ],
+      "classes": [
+        "SiteJob"
+      ],
+      "new_methods": [
+        "SiteJob.background",
+        "SiteJob.syncDaily"
+      ],
+      "extended_methods": [],
+      "removed_methods": [],
+      "old_locations": [],
+      "locations": [
+        {
+          "line": 1,
+          "symbol": ""
+        },
+        {
+          "line": 3,
+          "symbol": "SiteJob"
+        },
+        {
+          "line": 9,
+          "symbol": "SiteJob.syncDaily"
+        },
+        {
+          "line": 26,
+          "symbol": "SiteJob.background"
+        }
+      ],
+      "growth_locations": [
+        {
+          "line": 9,
+          "symbol": "SiteJob.syncDaily"
+        },
+        {
+          "line": 26,
+          "symbol": "SiteJob.background"
+        }
+      ],
+      "adds": 29,
+      "deletes": 0,
+      "before": {
+        "lines": 0,
+        "methods": 0,
+        "classes": 0,
+        "branches": 0,
+        "imports": 0,
+        "duplicates": 0
+      },
+      "after": {
+        "lines": 31,
+        "methods": 2,
+        "classes": 1,
+        "branches": 2,
+        "imports": 0,
+        "duplicates": 0
+      },
+      "parser": "lexical",
+      "path": "service/SiteJob.java",
+      "old_path": "service/SiteJob.java",
+      "new_path": "service/SiteJob.java",
+      "commit": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "parent": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+      "date": "2026-12-19T00:00:00+00:00",
+      "change": "A",
+      "feature_title": true,
+      "fix_title": false,
+      "revert_title": false,
+      "has_ticket": true,
+      "mr_title": false,
+      "id": "R-639dbf2e97-H-1139c38db8fedd62"
+    },
+    {
+      "growth": [
+        "新增配置键"
+      ],
+      "edit": "",
+      "methods": [],
+      "classes": [],
+      "new_methods": [],
+      "extended_methods": [],
+      "removed_methods": [],
+      "old_locations": [],
+      "locations": [
+        {
+          "line": 3,
+          "symbol": ""
+        }
+      ],
+      "growth_locations": [
+        {
+          "line": 3,
+          "symbol": ""
+        }
+      ],
+      "adds": 6,
+      "deletes": 0,
+      "before": {
+        "lines": 2,
+        "methods": 0,
+        "classes": 0,
+        "branches": 0,
+        "imports": 0,
+        "duplicates": 0
+      },
+      "after": {
+        "lines": 8,
+        "methods": 0,
+        "classes": 0,
+        "branches": 0,
+        "imports": 0,
+        "duplicates": 0
+      },
+      "parser": "config",
+      "path": "service/application.properties",
+      "old_path": "service/application.properties",
+      "new_path": "service/application.properties",
+      "commit": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "parent": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+      "date": "2026-12-19T00:00:00+00:00",
+      "change": "M",
+      "feature_title": true,
+      "fix_title": false,
+      "revert_title": false,
+      "has_ticket": true,
+      "mr_title": false,
+      "id": "R-639dbf2e97-H-ed6b55500067980b"
+    },
+    {
+      "growth": [
+        "新增文件",
+        "新增配置键"
+      ],
+      "edit": "",
+      "methods": [],
+      "classes": [],
+      "new_methods": [],
+      "extended_methods": [],
+      "removed_methods": [],
+      "old_locations": [],
+      "locations": [
+        {
+          "line": 1,
+          "symbol": ""
+        }
+      ],
+      "growth_locations": [
+        {
+          "line": 1,
+          "symbol": ""
+        }
+      ],
+      "adds": 1,
+      "deletes": 0,
+      "before": {
+        "lines": 0,
+        "methods": 0,
+        "classes": 0,
+        "branches": 0,
+        "imports": 0,
+        "duplicates": 0
+      },
+      "after": {
+        "lines": 1,
+        "methods": 0,
+        "classes": 0,
+        "branches": 0,
+        "imports": 0,
+        "duplicates": 0
+      },
+      "parser": "config",
+      "path": "service/messages_en.properties",
+      "old_path": "service/messages_en.properties",
+      "new_path": "service/messages_en.properties",
+      "commit": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "parent": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+      "date": "2026-12-19T00:00:00+00:00",
+      "change": "A",
+      "feature_title": true,
+      "fix_title": false,
+      "revert_title": false,
+      "has_ticket": true,
+      "mr_title": false,
+      "id": "R-639dbf2e97-H-8da239ad163d487d"
+    },
+    {
+      "growth": [
+        "新增文件",
+        "新增配置键"
+      ],
+      "edit": "",
+      "methods": [],
+      "classes": [],
+      "new_methods": [],
+      "extended_methods": [],
+      "removed_methods": [],
+      "old_locations": [],
+      "locations": [
+        {
+          "line": 1,
+          "symbol": ""
+        }
+      ],
+      "growth_locations": [
+        {
+          "line": 1,
+          "symbol": ""
+        }
+      ],
+      "adds": 1,
+      "deletes": 0,
+      "before": {
+        "lines": 0,
+        "methods": 0,
+        "classes": 0,
+        "branches": 0,
+        "imports": 0,
+        "duplicates": 0
+      },
+      "after": {
+        "lines": 1,
+        "methods": 0,
+        "classes": 0,
+        "branches": 0,
+        "imports": 0,
+        "duplicates": 0
+      },
+      "parser": "config",
+      "path": "service/messages_zh.properties",
+      "old_path": "service/messages_zh.properties",
+      "new_path": "service/messages_zh.properties",
+      "commit": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "parent": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+      "date": "2026-12-19T00:00:00+00:00",
+      "change": "A",
+      "feature_title": true,
+      "fix_title": false,
+      "revert_title": false,
+      "has_ticket": true,
+      "mr_title": false,
+      "id": "R-639dbf2e97-H-9fc52664c641b101"
+    }
+  ],
+  "pairs": [],
+  "shallow": false,
+  "truncated": false,
+  "range": "6799f99512246d3c6d763ac5c4a1acff38ea893d..524170cae168cbdc14c90b2bfd044645a2c6a211",
+  "head": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+  "window_start": null,
+  "window_end": "2026-12-27T02:19:24+00:00",
+  "actual_start": "2026-12-19T00:00:00+00:00",
+  "actual_end": "2026-12-19T00:00:00+00:00",
+  "ticket_signals": 1,
+  "mean_files_per_ticket_signal": 5.0,
+  "new_directories": [
+    {
+      "path": "service",
+      "new_files": 3
+    },
+    {
+      "path": "db",
+      "new_files": 1
+    }
+  ],
+  "files": [
+    {
+      "path": "db/V2__site.sql",
+      "growth": {
+        "count": 1,
+        "days": 1,
+        "frequent": false,
+        "evidence_ids": [
+          "R-639dbf2e97-H-bff5af00d20cbd0d"
+        ]
+      },
+      "edits": {
+        "count": 0,
+        "days": 0,
+        "frequent": false,
+        "evidence_ids": []
+      },
+      "new_files": 1,
+      "touches": 1,
+      "overlap": 0,
+      "added_branches": 0,
+      "fixes": 0,
+      "reverts": 0,
+      "title_hints": 1,
+      "evidence_ids": [
+        "R-639dbf2e97-H-bff5af00d20cbd0d"
+      ],
+      "samples": [
+        "524170cae168cbdc14c90b2bfd044645a2c6a211"
+      ],
+      "deleted": false,
+      "trend": {
+        "start": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "end": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+        "before": {
+          "lines": 0,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "after": {
+          "lines": 2,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "comparable": true,
+        "breadth": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "path": "service/SiteJob.java",
+      "growth": {
+        "count": 1,
+        "days": 1,
+        "frequent": false,
+        "evidence_ids": [
+          "R-639dbf2e97-H-1139c38db8fedd62"
+        ]
+      },
+      "edits": {
+        "count": 0,
+        "days": 0,
+        "frequent": false,
+        "evidence_ids": []
+      },
+      "new_files": 1,
+      "touches": 1,
+      "overlap": 0,
+      "added_branches": 0,
+      "fixes": 0,
+      "reverts": 0,
+      "title_hints": 1,
+      "evidence_ids": [
+        "R-639dbf2e97-H-1139c38db8fedd62"
+      ],
+      "samples": [
+        "524170cae168cbdc14c90b2bfd044645a2c6a211"
+      ],
+      "deleted": false,
+      "trend": {
+        "start": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "end": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+        "before": {
+          "lines": 0,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "after": {
+          "lines": 31,
+          "methods": 2,
+          "classes": 1,
+          "branches": 2,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "comparable": true,
+        "breadth": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "path": "service/application.properties",
+      "growth": {
+        "count": 1,
+        "days": 1,
+        "frequent": false,
+        "evidence_ids": [
+          "R-639dbf2e97-H-ed6b55500067980b"
+        ]
+      },
+      "edits": {
+        "count": 0,
+        "days": 0,
+        "frequent": false,
+        "evidence_ids": []
+      },
+      "new_files": 0,
+      "touches": 1,
+      "overlap": 0,
+      "added_branches": 0,
+      "fixes": 0,
+      "reverts": 0,
+      "title_hints": 1,
+      "evidence_ids": [
+        "R-639dbf2e97-H-ed6b55500067980b"
+      ],
+      "samples": [
+        "524170cae168cbdc14c90b2bfd044645a2c6a211"
+      ],
+      "deleted": false,
+      "trend": {
+        "start": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "end": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+        "before": {
+          "lines": 2,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "after": {
+          "lines": 8,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "comparable": true,
+        "breadth": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "path": "service/messages_en.properties",
+      "growth": {
+        "count": 1,
+        "days": 1,
+        "frequent": false,
+        "evidence_ids": [
+          "R-639dbf2e97-H-8da239ad163d487d"
+        ]
+      },
+      "edits": {
+        "count": 0,
+        "days": 0,
+        "frequent": false,
+        "evidence_ids": []
+      },
+      "new_files": 1,
+      "touches": 1,
+      "overlap": 0,
+      "added_branches": 0,
+      "fixes": 0,
+      "reverts": 0,
+      "title_hints": 1,
+      "evidence_ids": [
+        "R-639dbf2e97-H-8da239ad163d487d"
+      ],
+      "samples": [
+        "524170cae168cbdc14c90b2bfd044645a2c6a211"
+      ],
+      "deleted": false,
+      "trend": {
+        "start": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "end": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+        "before": {
+          "lines": 0,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "after": {
+          "lines": 1,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "comparable": true,
+        "breadth": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "path": "service/messages_zh.properties",
+      "growth": {
+        "count": 1,
+        "days": 1,
+        "frequent": false,
+        "evidence_ids": [
+          "R-639dbf2e97-H-9fc52664c641b101"
+        ]
+      },
+      "edits": {
+        "count": 0,
+        "days": 0,
+        "frequent": false,
+        "evidence_ids": []
+      },
+      "new_files": 1,
+      "touches": 1,
+      "overlap": 0,
+      "added_branches": 0,
+      "fixes": 0,
+      "reverts": 0,
+      "title_hints": 1,
+      "evidence_ids": [
+        "R-639dbf2e97-H-9fc52664c641b101"
+      ],
+      "samples": [
+        "524170cae168cbdc14c90b2bfd044645a2c6a211"
+      ],
+      "deleted": false,
+      "trend": {
+        "start": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "end": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+        "before": {
+          "lines": 0,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "after": {
+          "lines": 1,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "comparable": true,
+        "breadth": [
+          5,
+          5
+        ]
+      }
+    }
+  ],
+  "growth": [
+    {
+      "path": "db/V2__site.sql",
+      "growth": {
+        "count": 1,
+        "days": 1,
+        "frequent": false,
+        "evidence_ids": [
+          "R-639dbf2e97-H-bff5af00d20cbd0d"
+        ]
+      },
+      "edits": {
+        "count": 0,
+        "days": 0,
+        "frequent": false,
+        "evidence_ids": []
+      },
+      "new_files": 1,
+      "touches": 1,
+      "overlap": 0,
+      "added_branches": 0,
+      "fixes": 0,
+      "reverts": 0,
+      "title_hints": 1,
+      "evidence_ids": [
+        "R-639dbf2e97-H-bff5af00d20cbd0d"
+      ],
+      "samples": [
+        "524170cae168cbdc14c90b2bfd044645a2c6a211"
+      ],
+      "deleted": false,
+      "trend": {
+        "start": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "end": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+        "before": {
+          "lines": 0,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "after": {
+          "lines": 2,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "comparable": true,
+        "breadth": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "path": "service/SiteJob.java",
+      "growth": {
+        "count": 1,
+        "days": 1,
+        "frequent": false,
+        "evidence_ids": [
+          "R-639dbf2e97-H-1139c38db8fedd62"
+        ]
+      },
+      "edits": {
+        "count": 0,
+        "days": 0,
+        "frequent": false,
+        "evidence_ids": []
+      },
+      "new_files": 1,
+      "touches": 1,
+      "overlap": 0,
+      "added_branches": 0,
+      "fixes": 0,
+      "reverts": 0,
+      "title_hints": 1,
+      "evidence_ids": [
+        "R-639dbf2e97-H-1139c38db8fedd62"
+      ],
+      "samples": [
+        "524170cae168cbdc14c90b2bfd044645a2c6a211"
+      ],
+      "deleted": false,
+      "trend": {
+        "start": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "end": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+        "before": {
+          "lines": 0,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "after": {
+          "lines": 31,
+          "methods": 2,
+          "classes": 1,
+          "branches": 2,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "comparable": true,
+        "breadth": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "path": "service/application.properties",
+      "growth": {
+        "count": 1,
+        "days": 1,
+        "frequent": false,
+        "evidence_ids": [
+          "R-639dbf2e97-H-ed6b55500067980b"
+        ]
+      },
+      "edits": {
+        "count": 0,
+        "days": 0,
+        "frequent": false,
+        "evidence_ids": []
+      },
+      "new_files": 0,
+      "touches": 1,
+      "overlap": 0,
+      "added_branches": 0,
+      "fixes": 0,
+      "reverts": 0,
+      "title_hints": 1,
+      "evidence_ids": [
+        "R-639dbf2e97-H-ed6b55500067980b"
+      ],
+      "samples": [
+        "524170cae168cbdc14c90b2bfd044645a2c6a211"
+      ],
+      "deleted": false,
+      "trend": {
+        "start": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "end": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+        "before": {
+          "lines": 2,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "after": {
+          "lines": 8,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "comparable": true,
+        "breadth": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "path": "service/messages_en.properties",
+      "growth": {
+        "count": 1,
+        "days": 1,
+        "frequent": false,
+        "evidence_ids": [
+          "R-639dbf2e97-H-8da239ad163d487d"
+        ]
+      },
+      "edits": {
+        "count": 0,
+        "days": 0,
+        "frequent": false,
+        "evidence_ids": []
+      },
+      "new_files": 1,
+      "touches": 1,
+      "overlap": 0,
+      "added_branches": 0,
+      "fixes": 0,
+      "reverts": 0,
+      "title_hints": 1,
+      "evidence_ids": [
+        "R-639dbf2e97-H-8da239ad163d487d"
+      ],
+      "samples": [
+        "524170cae168cbdc14c90b2bfd044645a2c6a211"
+      ],
+      "deleted": false,
+      "trend": {
+        "start": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "end": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+        "before": {
+          "lines": 0,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "after": {
+          "lines": 1,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "comparable": true,
+        "breadth": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "path": "service/messages_zh.properties",
+      "growth": {
+        "count": 1,
+        "days": 1,
+        "frequent": false,
+        "evidence_ids": [
+          "R-639dbf2e97-H-9fc52664c641b101"
+        ]
+      },
+      "edits": {
+        "count": 0,
+        "days": 0,
+        "frequent": false,
+        "evidence_ids": []
+      },
+      "new_files": 1,
+      "touches": 1,
+      "overlap": 0,
+      "added_branches": 0,
+      "fixes": 0,
+      "reverts": 0,
+      "title_hints": 1,
+      "evidence_ids": [
+        "R-639dbf2e97-H-9fc52664c641b101"
+      ],
+      "samples": [
+        "524170cae168cbdc14c90b2bfd044645a2c6a211"
+      ],
+      "deleted": false,
+      "trend": {
+        "start": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+        "end": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+        "before": {
+          "lines": 0,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "after": {
+          "lines": 1,
+          "methods": 0,
+          "classes": 0,
+          "branches": 0,
+          "imports": 0,
+          "duplicates": 0
+        },
+        "comparable": true,
+        "breadth": [
+          5,
+          5
+        ]
+      }
+    }
+  ],
+  "edits": [],
+  "paths": [
+    "db/V2__site.sql",
+    "service/SiteJob.java",
+    "service/application.properties",
+    "service/messages_en.properties",
+    "service/messages_zh.properties"
+  ],
+  "paths_overlap": [],
+  "classes": [
+    {
+      "key": "service/SiteJob.java::SiteJob",
+      "hits": 1,
+      "evidence_ids": [
+        "R-639dbf2e97-H-1139c38db8fedd62"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "key": "service/SiteJob.java::SiteJob.background",
+      "hits": 1,
+      "evidence_ids": [
+        "R-639dbf2e97-H-1139c38db8fedd62"
+      ]
+    },
+    {
+      "key": "service/SiteJob.java::SiteJob.syncDaily",
+      "hits": 1,
+      "evidence_ids": [
+        "R-639dbf2e97-H-1139c38db8fedd62"
+      ]
+    }
+  ],
+  "mean_files_per_commit": 5.0,
+  "run_id": "20261227T021924Z-c8efc051",
+  "repo": "R-639dbf2e97",
+  "base": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+  "target": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+  "version": "2.0",
+  "source": "524170cae168cbdc14c90b2bfd044645a2c6a211"
+}

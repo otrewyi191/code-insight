@@ -1,0 +1,4 @@
+interface:
+  display_name: "DFx 变更评审"
+  short_description: "从变更推导检查项，核实公共机制并按业务路径区分退化与未知"
+  default_prompt: "用 $dfx-review 评审本次提交的 DFx，自动选择适用项，列出正反证据与验收建议。"

@@ -1,0 +1,498 @@
+{
+  "version": "1.0",
+  "source_files": 9,
+  "history": {
+    "status": "ok",
+    "days": 180,
+    "limit": 1500,
+    "commits": 6,
+    "inspected": 7,
+    "shallow": false,
+    "truncated": false,
+    "head": "1631781fbcf0",
+    "window_start": "2026-06-30T01:35:28+00:00",
+    "window_end": "2026-12-27T01:35:28+00:00",
+    "excluded": {
+      "merges": 0,
+      "roots": 1,
+      "bulk": 0,
+      "no_match": 0,
+      "binary_files": 0,
+      "no_line_change": 0
+    },
+    "notes": [
+      "统计 HEAD 可达历史，按提交人时间取 UTC 窗口，按拓扑顺序限量。上限作用于整个所在仓库，未提交内容不计。",
+      "排除合并提交、无父提交的初始导入、涉及至少 30 个文件或新增至少 10 个且占比达 80% 的批次。纯移动、二进制及零行变更不计触达。",
+      "需求信号按标题关键词分类，历史新增按 A 状态，净扩展按存量文件增行多于删行，存量改动按发生删行。各项可重叠，删行包含重排与格式化，不能据此断言缺陷。",
+      "按 Git 50% 相似度跟踪重命名。以当前文件名归属直接目录。合并冲突解决、拆分、复制、未提交改名及大幅重写可能造成历史缺口。",
+      "共同修改仅取至少两次同改的存量文件对。confidence 为同改提交数除以两文件存量触达提交的并集大小。"
+    ],
+    "files": [
+      {
+        "path": "billing/checkout.py",
+        "touches": 4,
+        "active_days": 4,
+        "adds": 4,
+        "deletes": 4,
+        "edit_commits": 4,
+        "feature_commits": 4,
+        "growth_commits": 0,
+        "new_commits": 0,
+        "rename_commits": 0,
+        "fixes": 0,
+        "shas": [
+          "ecfacd03bf6a",
+          "ed8059ff4752",
+          "ea4053c359cb",
+          "41d890d3680e"
+        ],
+        "edit_shas": [
+          "ecfacd03bf6a",
+          "ed8059ff4752",
+          "ea4053c359cb",
+          "41d890d3680e"
+        ],
+        "feature_shas": [
+          "ecfacd03bf6a",
+          "ed8059ff4752",
+          "ea4053c359cb",
+          "41d890d3680e"
+        ],
+        "growth_shas": [],
+        "new_shas": [],
+        "rename_shas": [],
+        "feature_days": 4,
+        "edit_days": 4,
+        "new_days": 0,
+        "growth_days": 0
+      },
+      {
+        "path": "billing/renewal.py",
+        "touches": 4,
+        "active_days": 4,
+        "adds": 4,
+        "deletes": 4,
+        "edit_commits": 4,
+        "feature_commits": 4,
+        "growth_commits": 0,
+        "new_commits": 0,
+        "rename_commits": 0,
+        "fixes": 0,
+        "shas": [
+          "ecfacd03bf6a",
+          "ed8059ff4752",
+          "ea4053c359cb",
+          "41d890d3680e"
+        ],
+        "edit_shas": [
+          "ecfacd03bf6a",
+          "ed8059ff4752",
+          "ea4053c359cb",
+          "41d890d3680e"
+        ],
+        "feature_shas": [
+          "ecfacd03bf6a",
+          "ed8059ff4752",
+          "ea4053c359cb",
+          "41d890d3680e"
+        ],
+        "growth_shas": [],
+        "new_shas": [],
+        "rename_shas": [],
+        "feature_days": 4,
+        "edit_days": 4,
+        "new_days": 0,
+        "growth_days": 0
+      },
+      {
+        "path": "billing/audit.py",
+        "touches": 2,
+        "active_days": 2,
+        "adds": 3,
+        "deletes": 1,
+        "edit_commits": 1,
+        "feature_commits": 1,
+        "growth_commits": 0,
+        "new_commits": 1,
+        "rename_commits": 0,
+        "fixes": 1,
+        "shas": [
+          "1631781fbcf0",
+          "9baafda9340c"
+        ],
+        "edit_shas": [
+          "1631781fbcf0"
+        ],
+        "feature_shas": [
+          "9baafda9340c"
+        ],
+        "growth_shas": [],
+        "new_shas": [
+          "9baafda9340c"
+        ],
+        "rename_shas": [],
+        "feature_days": 1,
+        "edit_days": 1,
+        "new_days": 1,
+        "growth_days": 0
+      },
+      {
+        "path": "offers/offer1.py",
+        "touches": 1,
+        "active_days": 1,
+        "adds": 1,
+        "deletes": 0,
+        "edit_commits": 0,
+        "feature_commits": 1,
+        "growth_commits": 0,
+        "new_commits": 1,
+        "rename_commits": 0,
+        "fixes": 0,
+        "shas": [
+          "41d890d3680e"
+        ],
+        "edit_shas": [],
+        "feature_shas": [
+          "41d890d3680e"
+        ],
+        "growth_shas": [],
+        "new_shas": [
+          "41d890d3680e"
+        ],
+        "rename_shas": [],
+        "feature_days": 1,
+        "edit_days": 0,
+        "new_days": 1,
+        "growth_days": 0
+      },
+      {
+        "path": "offers/offer2.py",
+        "touches": 1,
+        "active_days": 1,
+        "adds": 1,
+        "deletes": 0,
+        "edit_commits": 0,
+        "feature_commits": 1,
+        "growth_commits": 0,
+        "new_commits": 1,
+        "rename_commits": 0,
+        "fixes": 0,
+        "shas": [
+          "ea4053c359cb"
+        ],
+        "edit_shas": [],
+        "feature_shas": [
+          "ea4053c359cb"
+        ],
+        "growth_shas": [],
+        "new_shas": [
+          "ea4053c359cb"
+        ],
+        "rename_shas": [],
+        "feature_days": 1,
+        "edit_days": 0,
+        "new_days": 1,
+        "growth_days": 0
+      },
+      {
+        "path": "offers/offer3.py",
+        "touches": 1,
+        "active_days": 1,
+        "adds": 1,
+        "deletes": 0,
+        "edit_commits": 0,
+        "feature_commits": 1,
+        "growth_commits": 0,
+        "new_commits": 1,
+        "rename_commits": 0,
+        "fixes": 0,
+        "shas": [
+          "ed8059ff4752"
+        ],
+        "edit_shas": [],
+        "feature_shas": [
+          "ed8059ff4752"
+        ],
+        "growth_shas": [],
+        "new_shas": [
+          "ed8059ff4752"
+        ],
+        "rename_shas": [],
+        "feature_days": 1,
+        "edit_days": 0,
+        "new_days": 1,
+        "growth_days": 0
+      },
+      {
+        "path": "offers/offer4.py",
+        "touches": 1,
+        "active_days": 1,
+        "adds": 1,
+        "deletes": 0,
+        "edit_commits": 0,
+        "feature_commits": 1,
+        "growth_commits": 0,
+        "new_commits": 1,
+        "rename_commits": 0,
+        "fixes": 0,
+        "shas": [
+          "ecfacd03bf6a"
+        ],
+        "edit_shas": [],
+        "feature_shas": [
+          "ecfacd03bf6a"
+        ],
+        "growth_shas": [],
+        "new_shas": [
+          "ecfacd03bf6a"
+        ],
+        "rename_shas": [],
+        "feature_days": 1,
+        "edit_days": 0,
+        "new_days": 1,
+        "growth_days": 0
+      }
+    ],
+    "directories": [
+      {
+        "path": "billing",
+        "touches": 6,
+        "files": 3,
+        "edit_commits": 5,
+        "feature_commits": 5,
+        "adds": 11,
+        "deletes": 9,
+        "shas": [
+          "1631781fbcf0",
+          "9baafda9340c",
+          "ecfacd03bf6a",
+          "ed8059ff4752",
+          "ea4053c359cb"
+        ],
+        "new_files": 1
+      },
+      {
+        "path": "offers",
+        "touches": 4,
+        "files": 4,
+        "edit_commits": 0,
+        "feature_commits": 4,
+        "adds": 4,
+        "deletes": 0,
+        "shas": [
+          "ecfacd03bf6a",
+          "ed8059ff4752",
+          "ea4053c359cb",
+          "41d890d3680e"
+        ],
+        "new_files": 4
+      }
+    ],
+    "pairs": [
+      {
+        "a": "billing/checkout.py",
+        "b": "billing/renewal.py",
+        "together": 4,
+        "confidence": 1.0,
+        "shas": [
+          "ecfacd03bf6a",
+          "ed8059ff4752",
+          "ea4053c359cb",
+          "41d890d3680e"
+        ]
+      }
+    ]
+  },
+  "methods": [
+    {
+      "path": "billing/checkout.py",
+      "symbol": "process_data",
+      "hits": 4,
+      "sampled": 4,
+      "shas": [
+        "ecfacd03bf6a",
+        "ed8059ff4752",
+        "ea4053c359cb",
+        "41d890d3680e"
+      ]
+    },
+    {
+      "path": "billing/renewal.py",
+      "symbol": "process_data",
+      "hits": 4,
+      "sampled": 4,
+      "shas": [
+        "ecfacd03bf6a",
+        "ed8059ff4752",
+        "ea4053c359cb",
+        "41d890d3680e"
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "kind": "duplicate",
+      "path": "billing/checkout.py",
+      "line": 1,
+      "symbol": "process_data",
+      "detail": "方法主体在归一化局部标识符后匹配，列出 1 个其他位置。仅为结构相似候选。",
+      "action": "对照调用方、事务、异常和副作用。若规则相同，先为两端补等价测试，再提取最小共享函数，逐处替换。",
+      "benefit": "比较相同业务规则的独立维护位置数量，复跑各调用方正常、边界和失败用例。",
+      "peers": [
+        {
+          "path": "billing/renewal.py",
+          "line": 1,
+          "symbol": "process_data"
+        }
+      ],
+      "priority": "A",
+      "hot_path": "billing/renewal.py",
+      "touches": 4,
+      "history_signal": "命中热点",
+      "basis": {
+        "feature": 4,
+        "edits": 4,
+        "days": 4,
+        "commits": [
+          "ecfacd03bf6a",
+          "ed8059ff4752",
+          "ea4053c359cb",
+          "41d890d3680e"
+        ]
+      },
+      "id": "Q0001"
+    },
+    {
+      "kind": "naming",
+      "path": "billing/checkout.py",
+      "line": 1,
+      "symbol": "process_data",
+      "detail": "方法名较泛，无法直接辨别其业务对象和动作。需确认是否受框架或外部契约约束。",
+      "action": "结合调用方和返回值确定业务动词与对象，先重命名内部实现，保留外部入口。",
+      "benefit": "检查重命名后的调用点能否直接说明用途，并回归原有接口与反射绑定。",
+      "priority": "B",
+      "hot_path": "billing/checkout.py",
+      "touches": 4,
+      "history_signal": "命中热点",
+      "basis": {
+        "feature": 4,
+        "edits": 4,
+        "days": 4,
+        "commits": [
+          "ecfacd03bf6a",
+          "ed8059ff4752",
+          "ea4053c359cb",
+          "41d890d3680e"
+        ]
+      },
+      "id": "Q0002"
+    },
+    {
+      "kind": "semantics",
+      "path": "billing/checkout.py",
+      "line": 1,
+      "symbol": "process_data",
+      "detail": "声明中存在 2 个布尔形参，需核查调用方是否依赖多个位置开关。",
+      "action": "先列出有效开关组合并补测试。对容易混淆的调用使用具名选项或枚举，保留兼容入口。",
+      "benefit": "复核调用点的位置布尔实参数量，回归有效组合、默认值和非法组合。",
+      "priority": "B",
+      "hot_path": "billing/checkout.py",
+      "touches": 4,
+      "history_signal": "命中热点",
+      "basis": {
+        "feature": 4,
+        "edits": 4,
+        "days": 4,
+        "commits": [
+          "ecfacd03bf6a",
+          "ed8059ff4752",
+          "ea4053c359cb",
+          "41d890d3680e"
+        ]
+      },
+      "id": "Q0003"
+    },
+    {
+      "kind": "naming",
+      "path": "billing/renewal.py",
+      "line": 1,
+      "symbol": "process_data",
+      "detail": "方法名较泛，无法直接辨别其业务对象和动作。需确认是否受框架或外部契约约束。",
+      "action": "结合调用方和返回值确定业务动词与对象，先重命名内部实现，保留外部入口。",
+      "benefit": "检查重命名后的调用点能否直接说明用途，并回归原有接口与反射绑定。",
+      "priority": "B",
+      "hot_path": "billing/renewal.py",
+      "touches": 4,
+      "history_signal": "命中热点",
+      "basis": {
+        "feature": 4,
+        "edits": 4,
+        "days": 4,
+        "commits": [
+          "ecfacd03bf6a",
+          "ed8059ff4752",
+          "ea4053c359cb",
+          "41d890d3680e"
+        ]
+      },
+      "id": "Q0004"
+    },
+    {
+      "kind": "semantics",
+      "path": "billing/renewal.py",
+      "line": 1,
+      "symbol": "process_data",
+      "detail": "声明中存在 2 个布尔形参，需核查调用方是否依赖多个位置开关。",
+      "action": "先列出有效开关组合并补测试。对容易混淆的调用使用具名选项或枚举，保留兼容入口。",
+      "benefit": "复核调用点的位置布尔实参数量，回归有效组合、默认值和非法组合。",
+      "priority": "B",
+      "hot_path": "billing/renewal.py",
+      "touches": 4,
+      "history_signal": "命中热点",
+      "basis": {
+        "feature": 4,
+        "edits": 4,
+        "days": 4,
+        "commits": [
+          "ecfacd03bf6a",
+          "ed8059ff4752",
+          "ea4053c359cb",
+          "41d890d3680e"
+        ]
+      },
+      "id": "Q0005"
+    },
+    {
+      "kind": "cycle",
+      "path": "orders/OrderService.java",
+      "line": 2,
+      "symbol": "OrderService",
+      "detail": "2 个文件形成强连通分量，静态引用环示例为 OrderService → PriceService → OrderService。需区分导入依赖、类型引用和运行时调用。",
+      "action": "先确认引用是否仍在使用。删除无用导入，或将一条反向依赖收敛到独立契约，再复查剩余环。",
+      "benefit": "复扫同一范围，核对该环是否消失，并用初始化与关键业务用例验证行为。",
+      "peers": [
+        {
+          "path": "pricing/PriceService.java",
+          "line": 2,
+          "symbol": "PriceService"
+        }
+      ],
+      "priority": "B",
+      "hot_path": null,
+      "touches": 0,
+      "history_signal": "无该文件历史",
+      "basis": {
+        "feature": 0,
+        "edits": 0,
+        "days": 0,
+        "commits": []
+      },
+      "id": "Q0006"
+    }
+  ],
+  "skipped": [],
+  "notes": [],
+  "top": 15,
+  "days": 180,
+  "limit": 1500
+}

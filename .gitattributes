@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.zip binary
+# Preserve the upstream snapshots and byte-level example checksums.
+third_party/**/*.txt -text -whitespace
+examples/** -text -whitespace

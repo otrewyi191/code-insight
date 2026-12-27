@@ -1,0 +1,254 @@
+[
+  {
+    "project": "describe-design",
+    "source": "https://raw.githubusercontent.com/posit-dev/skills/main/posit-dev/describe-design/SKILL.md",
+    "sha256": "e7043498bf6b279d08ba9afff8b586e4291e08f902dcb9f934c6bf1481209bb1",
+    "snapshot": "describe-design/SKILL.md.txt",
+    "license": "MIT"
+  },
+  {
+    "project": "describe-design",
+    "source": "https://raw.githubusercontent.com/posit-dev/skills/main/LICENSE",
+    "sha256": "fdff72b9146223f229b54af27d19826d954d5266d0606c789f1224353b361689",
+    "snapshot": "describe-design/LICENSE.txt",
+    "license": "MIT"
+  },
+  {
+    "project": "project-handover-skill",
+    "source": "https://raw.githubusercontent.com/ShouZhuo0413/project-handover-skill/main/SKILL.md",
+    "sha256": "1dc21648eb06c0e59965a0c4d7bb91e3fffa20e5477d3cad65245ee9831ecc56",
+    "snapshot": "project-handover-skill/SKILL.md.txt",
+    "license": "MIT"
+  },
+  {
+    "project": "project-handover-skill",
+    "source": "https://raw.githubusercontent.com/ShouZhuo0413/project-handover-skill/main/LICENSE",
+    "sha256": "4c3cc70a9bd149d55126a50f050ec27cf58bd56202c5e04ea8275d7079e2b274",
+    "snapshot": "project-handover-skill/LICENSE.txt",
+    "license": "MIT"
+  },
+  {
+    "project": "project-handover-skill",
+    "source": "https://raw.githubusercontent.com/ShouZhuo0413/project-handover-skill/main/references/api-docs-guide.md",
+    "sha256": "bdabcf7363be7eefcc4db0337e304f953aadd1613df2a8e1dfd0a9907c62a37e",
+    "snapshot": "project-handover-skill/api-docs-guide.md.txt",
+    "license": "MIT"
+  },
+  {
+    "project": "project-handover-skill",
+    "source": "https://raw.githubusercontent.com/ShouZhuo0413/project-handover-skill/main/references/architecture-guide.md",
+    "sha256": "44618b84f0670cd807b33687be18e10afdbeeead59dffc93288cebf08a9f4f28",
+    "snapshot": "project-handover-skill/architecture-guide.md.txt",
+    "license": "MIT"
+  },
+  {
+    "project": "project-handover-skill",
+    "source": "https://raw.githubusercontent.com/ShouZhuo0413/project-handover-skill/main/references/business-flow-guide.md",
+    "sha256": "424fd42f25b7f7a3857d1495eb517749ffa59fe9154c5c16f2fc9bce5ae680e4",
+    "snapshot": "project-handover-skill/business-flow-guide.md.txt",
+    "license": "MIT"
+  },
+  {
+    "project": "project-handover-skill",
+    "source": "https://raw.githubusercontent.com/ShouZhuo0413/project-handover-skill/main/references/database-guide.md",
+    "sha256": "be852c33a6bb869f207c2e7c60ceca5f76181d14ca8cc71873ee4c99ec5b4ec9",
+    "snapshot": "project-handover-skill/database-guide.md.txt",
+    "license": "MIT"
+  },
+  {
+    "project": "project-handover-skill",
+    "source": "https://raw.githubusercontent.com/ShouZhuo0413/project-handover-skill/main/references/high-availability-guide.md",
+    "sha256": "9867c1ba33cf7067668138b1143ef50c0407a68324557d2093b7a9da6348db2a",
+    "snapshot": "project-handover-skill/high-availability-guide.md.txt",
+    "license": "MIT"
+  },
+  {
+    "project": "project-handover-skill",
+    "source": "https://raw.githubusercontent.com/ShouZhuo0413/project-handover-skill/main/references/output-templates.md",
+    "sha256": "cd879a3b3c624dc91b6166d043aa3b84e8f62f2fbda2b95fefc44435a315bc03",
+    "snapshot": "project-handover-skill/output-templates.md.txt",
+    "license": "MIT"
+  },
+  {
+    "project": "code-doc-pipeline",
+    "source": "https://raw.githubusercontent.com/nikolajflojgaard/code-doc-pipeline/main/SKILL.md",
+    "sha256": "ba0b3d7ee2feee864fe2cd6c7b13d80a3335d6c89a11465e241cb22a86f1ff5e",
+    "snapshot": "code-doc-pipeline/SKILL.md.txt",
+    "license": "MIT"
+  },
+  {
+    "project": "code-doc-pipeline",
+    "source": "https://raw.githubusercontent.com/nikolajflojgaard/code-doc-pipeline/main/LICENSE",
+    "sha256": "dda7254d4713ae44fc40291174206da58b1e33c800aa03fafda03c11bf68e520",
+    "snapshot": "code-doc-pipeline/LICENSE.txt",
+    "license": "MIT"
+  },
+  {
+    "project": "code-doc-pipeline",
+    "source": "https://raw.githubusercontent.com/nikolajflojgaard/code-doc-pipeline/main/references/diagram-patterns.md",
+    "sha256": "fa9ee42475bd5aa183c2f50bf88d9e53b0c58afbe29c2412238a44c455279576",
+    "snapshot": "code-doc-pipeline/diagram-patterns.md.txt",
+    "license": "MIT"
+  },
+  {
+    "project": "code-doc-pipeline",
+    "source": "https://raw.githubusercontent.com/nikolajflojgaard/code-doc-pipeline/main/references/doc-structure.md",
+    "sha256": "ea6fd060de171ed37807bc084929aa95ebc138e7fa3c4ba7fa32c3b3abfe20c7",
+    "snapshot": "code-doc-pipeline/doc-structure.md.txt",
+    "license": "MIT"
+  },
+  {
+    "project": "code-doc-pipeline",
+    "source": "https://raw.githubusercontent.com/nikolajflojgaard/code-doc-pipeline/main/references/pipeline-patterns.md",
+    "sha256": "159c1309745f03c9f94b75f3352e1f167b8503696804e7930ff61db303763b5f",
+    "snapshot": "code-doc-pipeline/pipeline-patterns.md.txt",
+    "license": "MIT"
+  },
+  {
+    "project": "arc4plus1",
+    "source": "https://tokeny-ai.com/api/v1/skills/arc4plus1/package",
+    "sha256": "e8656814b91ec9217f6524b880d4faf16954a5edeabc0c0647a53a64a274bdb4",
+    "snapshot": null,
+    "license": "MIT"
+  },
+  {
+    "project": "arc4plus1",
+    "source": "https://tokeny-ai.com/api/v1/skills/arc4plus1/package#SKILL.md",
+    "sha256": "bdb16584d6f51435eb10fb4ca4577757e335a14e5cedffcbae35cb5ff2600d42",
+    "snapshot": "arc4plus1/SKILL.md.txt",
+    "license": "MIT"
+  },
+  {
+    "project": "production-architecture-guardian",
+    "source": "https://raw.githubusercontent.com/dankofly/production-architecture-guardian/master/SKILL.md",
+    "sha256": "29415cd4855c1ead27907cd475fd008d6acdd8548cbd26ca9bc9a6ff7972f739",
+    "snapshot": "production-architecture-guardian/SKILL.md.txt",
+    "license": "Apache-2.0"
+  },
+  {
+    "project": "production-architecture-guardian",
+    "source": "https://raw.githubusercontent.com/dankofly/production-architecture-guardian/master/LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "snapshot": "production-architecture-guardian/LICENSE.txt",
+    "license": "Apache-2.0"
+  },
+  {
+    "project": "production-architecture-guardian",
+    "source": "https://raw.githubusercontent.com/dankofly/production-architecture-guardian/master/references/architecture.md",
+    "sha256": "cb8d1e6c4022dae0da162fd334c12721b7f406b669539d1cb8c21add1ecd6c87",
+    "snapshot": "production-architecture-guardian/architecture.md.txt",
+    "license": "Apache-2.0"
+  },
+  {
+    "project": "production-architecture-guardian",
+    "source": "https://raw.githubusercontent.com/dankofly/production-architecture-guardian/master/references/async-queues.md",
+    "sha256": "c9563410de4eb5cdcb68b48bc83f1305d21ad9d84948dc01c57060eeef48198f",
+    "snapshot": "production-architecture-guardian/async-queues.md.txt",
+    "license": "Apache-2.0"
+  },
+  {
+    "project": "production-architecture-guardian",
+    "source": "https://raw.githubusercontent.com/dankofly/production-architecture-guardian/master/references/databases.md",
+    "sha256": "0f02f94d6f289c2c34e6734862e1331143412977ea31dffc0974c0c7727f1285",
+    "snapshot": "production-architecture-guardian/databases.md.txt",
+    "license": "Apache-2.0"
+  },
+  {
+    "project": "production-architecture-guardian",
+    "source": "https://raw.githubusercontent.com/dankofly/production-architecture-guardian/master/references/observability.md",
+    "sha256": "b40e0c3d6600896c9f6abf62a63de2e5d3504bb05cc7c63a195cbd2c7ea7e02a",
+    "snapshot": "production-architecture-guardian/observability.md.txt",
+    "license": "Apache-2.0"
+  },
+  {
+    "project": "production-architecture-guardian",
+    "source": "https://raw.githubusercontent.com/dankofly/production-architecture-guardian/master/references/reliability.md",
+    "sha256": "ee07b6f5fe80e7dbb5f7bbeb587e763a6ccbc970b08993bf894fc6170c20a819",
+    "snapshot": "production-architecture-guardian/reliability.md.txt",
+    "license": "Apache-2.0"
+  },
+  {
+    "project": "production-architecture-guardian",
+    "source": "https://raw.githubusercontent.com/dankofly/production-architecture-guardian/master/references/scalability.md",
+    "sha256": "cf252043a0c34544013561b52026617b3e02d666decc659a88173b12ea50a675",
+    "snapshot": "production-architecture-guardian/scalability.md.txt",
+    "license": "Apache-2.0"
+  },
+  {
+    "project": "schematic",
+    "source": "https://raw.githubusercontent.com/blader/schematic/main/SKILL.md",
+    "sha256": "7ee4fa2db4154ee01bece5dfe619cbe32b255e9ee762d2bbdd6a9e6d84d490d6",
+    "snapshot": "schematic/SKILL.md.txt",
+    "license": "MIT"
+  },
+  {
+    "project": "schematic",
+    "source": "https://raw.githubusercontent.com/blader/schematic/main/LICENSE",
+    "sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+    "snapshot": "schematic/LICENSE.txt",
+    "license": "MIT"
+  },
+  {
+    "project": "reverse-engineer",
+    "source": "https://raw.githubusercontent.com/vumc/aiup-spec-driven-skills/main/aiup-core/skills/reverse-engineer/SKILL.md",
+    "sha256": "c0e36c9b35afd630562058ea575ef8ebc0a216566a781a8e445f1db851cb729f",
+    "snapshot": null,
+    "license": "未核实再分发许可"
+  },
+  {
+    "project": "181-java-observability-logging",
+    "source": "https://raw.githubusercontent.com/jabrena/plinth/main/skills/181-java-observability-logging/SKILL.md",
+    "sha256": "4281691b9f6b04f3bc724208f7ce5213970204c6ce9aed6adf8a37d4bdcd587d",
+    "snapshot": "181-java-observability-logging/SKILL.md.txt",
+    "license": "Apache-2.0"
+  },
+  {
+    "project": "181-java-observability-logging",
+    "source": "https://raw.githubusercontent.com/jabrena/plinth/main/LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "snapshot": "181-java-observability-logging/LICENSE.txt",
+    "license": "Apache-2.0"
+  },
+  {
+    "project": "181-java-observability-logging",
+    "source": "https://raw.githubusercontent.com/jabrena/plinth/main/skills/181-java-observability-logging/references/181-java-observability-logging.md",
+    "sha256": "152172f08337c192af7900fd07a2940fc7ca88aaa03b955f3485871783b4cfd5",
+    "snapshot": "181-java-observability-logging/181-java-observability-logging.md.txt",
+    "license": "Apache-2.0"
+  },
+  {
+    "project": "python-logging",
+    "source": "https://raw.githubusercontent.com/octrow/octrow-skills/main/plugins/python-logging/skills/python-logging/SKILL.md",
+    "sha256": "a4899f9325829d3d11d4aa37c2cb9cbd5a80f673e889d1bed3cad5122fc1e666",
+    "snapshot": "python-logging/SKILL.md.txt",
+    "license": "MIT"
+  },
+  {
+    "project": "python-logging",
+    "source": "https://raw.githubusercontent.com/octrow/octrow-skills/main/LICENSE",
+    "sha256": "56bcddeb0ab322a19771e05b9a530669363a4dc8c15d4cef59fa7be8f0a5f610",
+    "snapshot": "python-logging/LICENSE.txt",
+    "license": "MIT"
+  },
+  {
+    "project": "observability",
+    "source": "https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/skills/observability/SKILL.md",
+    "sha256": "bd3ac7dbed39fb9a14b0d2c42d9a4f805023a99017e5e97739a5875fb148c3a4",
+    "snapshot": "observability/SKILL.md.txt",
+    "license": "MIT"
+  },
+  {
+    "project": "observability",
+    "source": "https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/LICENSE",
+    "sha256": "1e9b884f3fc6c3c5f6bc1b2485622b58ba01bfbebb1896a7d205d0a83920d2c9",
+    "snapshot": "observability/LICENSE.txt",
+    "license": "MIT"
+  },
+  {
+    "project": "observability",
+    "source": "https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/skills/observability/references/review-report.md",
+    "sha256": "6595c7b21492536a07f1314fe6bf95392cc0b9ec5b973f468fa218f43d7e4d6d",
+    "snapshot": "observability/review-report.md.txt",
+    "license": "MIT"
+  }
+]

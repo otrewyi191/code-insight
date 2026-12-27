@@ -1,0 +1,39 @@
+[
+  {
+    "id": "DFX-RET-001",
+    "version": "1.0.0",
+    "name": "集中留存与本地老化边界",
+    "description": "单独核实应用、主机、容器、审计数据与外部平台留存",
+    "dimension": "retention",
+    "languages": [
+      "java",
+      "python",
+      "config",
+      "sql",
+      "web",
+      "other"
+    ],
+    "trigger": [
+      "log",
+      "failure",
+      "early",
+      "audit",
+      "logconfig"
+    ],
+    "exclude": [],
+    "applies_to": "同一业务场景出现任一触发事实，按实际字段和协议核对。",
+    "exclusions": "测试、纯格式、无关配置和明确不承载本职责的路径",
+    "evidence": "复用本次日志老化证据，核实写入目标、滚动、删除执行者和集中平台规则",
+    "method": "复用本次日志老化证据，核实写入目标、滚动、删除执行者和集中平台规则",
+    "criteria": "仅对静态可证明的子条件判定，未见信号时追踪统一机制和外部配置。",
+    "positive": "将日志路由映射到有明确时间、份数或容量限制的策略",
+    "negative": "把本地滚动份数当作平台保留天数",
+    "severity": "中",
+    "impact": "故障证据不足或空间持续增长",
+    "recommendation": "将日志路由映射到有明确时间、份数或容量限制的策略",
+    "acceptance": "按真实环境复核清理边界、失败告警和平台留存期限",
+    "indicator": "",
+    "check": "retention",
+    "mode": "自动子项"
+  }
+]

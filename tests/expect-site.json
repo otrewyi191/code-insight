@@ -1,0 +1,44 @@
+{
+  "case": "site-sync",
+  "required": [
+    "DFX-TIME-003",
+    "DFX-REL-001",
+    "DFX-REL-002",
+    "DFX-REL-003",
+    "DFX-IP-001",
+    "DFX-IP-002",
+    "DFX-IP-003",
+    "DFX-SEC-001",
+    "DFX-SEC-002",
+    "DFX-SEC-003",
+    "DFX-SEC-004",
+    "DFX-SEC-005",
+    "DFX-AUD-001",
+    "DFX-AUD-002",
+    "DFX-PERF-001",
+    "DFX-I18N-001",
+    "DFX-I18N-002",
+    "DFX-UP-001",
+    "DFX-UP-002",
+    "DFX-LOG-001",
+    "DFX-LOG-002",
+    "DFX-RET-001"
+  ],
+  "paths": {
+    "service/SiteJob.java": {
+      "SiteJob.syncDaily": {
+        "DFX-AUD-001": "已满足",
+        "DFX-LOG-001": "未满足",
+        "DFX-RET-001": "证据不足，待确认"
+      },
+      "SiteJob.background": {
+        "DFX-AUD-001": "未满足"
+      }
+    }
+  },
+  "against": {
+    "format-only": 0,
+    "audit-removed": "已有机制退化",
+    "audit-restored": "已补齐"
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "run_id": "20261227T021924Z-c8efc051",
+  "repo": "R-639dbf2e97",
+  "version": "2.0.0",
+  "scenarios": [
+    {
+      "id": "R-639dbf2e97-S-2ece94033fb0",
+      "interfaces": [
+        "R-639dbf2e97-I-ee85d880098f"
+      ],
+      "design_evidence": [
+        "E000013",
+        "E000015",
+        "E000017",
+        "E000018",
+        "E000019",
+        "E000020",
+        "E000021",
+        "E000022",
+        "E000023",
+        "E000024",
+        "E000025",
+        "E000026",
+        "E000027",
+        "E000028",
+        "E000029",
+        "E000030",
+        "E000031",
+        "E000032"
+      ],
+      "checks": [
+        "R-639dbf2e97-D-009dc77c4818",
+        "R-639dbf2e97-D-21c0d5bd2550",
+        "R-639dbf2e97-D-2ac95cacd2f8",
+        "R-639dbf2e97-D-41db5a8e515c",
+        "R-639dbf2e97-D-49ffc2f953d8",
+        "R-639dbf2e97-D-4ca78e443b9d",
+        "R-639dbf2e97-D-52a0c1ad8ab8",
+        "R-639dbf2e97-D-57b61f5a01db",
+        "R-639dbf2e97-D-5bbf208d29ea",
+        "R-639dbf2e97-D-66d28d4e10ba",
+        "R-639dbf2e97-D-71ce0d2fac7c",
+        "R-639dbf2e97-D-7d354f0ed30f",
+        "R-639dbf2e97-D-856f48379989",
+        "R-639dbf2e97-D-86d535f37fe9",
+        "R-639dbf2e97-D-877a194db239",
+        "R-639dbf2e97-D-880bdec3a174",
+        "R-639dbf2e97-D-a01f53c5dad7",
+        "R-639dbf2e97-D-bdd30dc21ca9",
+        "R-639dbf2e97-D-c0c9b40d5c5c",
+        "R-639dbf2e97-D-cb9573122523",
+        "R-639dbf2e97-D-cd3366aafbab",
+        "R-639dbf2e97-D-e807517bc9a8",
+        "R-639dbf2e97-D-ec34a85f564b",
+        "R-639dbf2e97-D-f24753a9531d",
+        "R-639dbf2e97-D-f2b5568175bd",
+        "R-639dbf2e97-D-fc9d0c4676c6"
+      ],
+      "changes": [
+        "R-639dbf2e97-C-4b7f7beb3b4e",
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-97e6422b7e58",
+        "R-639dbf2e97-C-b228a41ec967"
+      ],
+      "findings": [
+        "R-639dbf2e97-F-2b6f3d5551fe"
+      ]
+    },
+    {
+      "id": "R-639dbf2e97-S-568eadb5674f",
+      "interfaces": [
+        "R-639dbf2e97-I-d1f1486d89ce"
+      ],
+      "design_evidence": [
+        "E000033",
+        "E000035",
+        "E000036",
+        "E000037",
+        "E000038"
+      ],
+      "checks": [
+        "R-639dbf2e97-D-081fa52f6fc3",
+        "R-639dbf2e97-D-325620d46484",
+        "R-639dbf2e97-D-3b1279c2591a",
+        "R-639dbf2e97-D-3f36bc76a935",
+        "R-639dbf2e97-D-5988816f9ac8",
+        "R-639dbf2e97-D-5bbc53e5ad0f",
+        "R-639dbf2e97-D-5f23763e2a20",
+        "R-639dbf2e97-D-5f93dd1d7980",
+        "R-639dbf2e97-D-695da3b4fa82",
+        "R-639dbf2e97-D-7af8df747dd4",
+        "R-639dbf2e97-D-812264db83e9",
+        "R-639dbf2e97-D-81bc9b0a8287",
+        "R-639dbf2e97-D-87ba84955eed",
+        "R-639dbf2e97-D-b2543af5f36d",
+        "R-639dbf2e97-D-bafd05aeed3e",
+        "R-639dbf2e97-D-bc1490fe8b68",
+        "R-639dbf2e97-D-c0622319ff5c",
+        "R-639dbf2e97-D-d4701447e2bc",
+        "R-639dbf2e97-D-dc5b5eedb51d",
+        "R-639dbf2e97-D-e41c4b491b70",
+        "R-639dbf2e97-D-eeae9142ad86",
+        "R-639dbf2e97-D-f8631fcca8ac"
+      ],
+      "changes": [
+        "R-639dbf2e97-C-4b7f7beb3b4e"
+      ],
+      "findings": [
+        "R-639dbf2e97-F-288e588120e4",
+        "R-639dbf2e97-F-2b6f3d5551fe"
+      ]
+    },
+    {
+      "id": "R-639dbf2e97-S-1f8aedff6002",
+      "checks": [
+        "R-639dbf2e97-D-858c03bc8885",
+        "R-639dbf2e97-D-b6702c03e64e"
+      ],
+      "changes": [
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-b228a41ec967"
+      ],
+      "findings": [
+        "R-639dbf2e97-F-772979c9549d"
+      ]
+    },
+    {
+      "id": "R-639dbf2e97-S-261ef9738a21",
+      "checks": [
+        "R-639dbf2e97-D-55746466ef1d",
+        "R-639dbf2e97-D-9042331c46a6",
+        "R-639dbf2e97-D-bd9379751e52",
+        "R-639dbf2e97-D-ec150444e058",
+        "R-639dbf2e97-D-ed8e31764c6b"
+      ],
+      "changes": [
+        "R-639dbf2e97-C-dda313c4d1a0"
+      ]
+    },
+    {
+      "id": "R-639dbf2e97-S-3165fcec4011",
+      "checks": [
+        "R-639dbf2e97-D-432d56bc2d02",
+        "R-639dbf2e97-D-43d3033e7cf9",
+        "R-639dbf2e97-D-5ae79b138472",
+        "R-639dbf2e97-D-5c21fa20cd73",
+        "R-639dbf2e97-D-8438a43c61aa",
+        "R-639dbf2e97-D-8cf425a3ca6d",
+        "R-639dbf2e97-D-90dc88d438dd",
+        "R-639dbf2e97-D-cbca3240c604",
+        "R-639dbf2e97-D-cbdb3b28b98b",
+        "R-639dbf2e97-D-d5d32b828677",
+        "R-639dbf2e97-D-fa6cca84177c"
+      ],
+      "changes": [
+        "R-639dbf2e97-C-97e6422b7e58"
+      ]
+    },
+    {
+      "id": "R-639dbf2e97-S-101cf495d89b",
+      "tasks": [
+        "R-639dbf2e97-T-fd53fedfa18e6c"
+      ],
+      "quality": [
+        "R-639dbf2e97-Q-7a665acabd77f8"
+      ]
+    }
+  ]
+}

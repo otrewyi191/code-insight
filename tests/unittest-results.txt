@@ -1,0 +1,48 @@
+test_agent_dispatch_and_snapshot (test_health.HealthTests.test_agent_dispatch_and_snapshot) ... ok
+test_git_signals_duplicates_and_coupling (test_health.HealthTests.test_git_signals_duplicates_and_coupling) ... ok
+test_installer_does_not_overwrite (test_health.HealthTests.test_installer_does_not_overwrite) ... ok
+test_measured_change (test_health.HealthTests.test_measured_change) ... ok
+test_skip_both (test_health.HealthTests.test_skip_both) ... ok
+test_T01_design_views_scope_and_git_images (test_integrated.Integration.test_T01_design_views_scope_and_git_images) ... ok
+test_T02_only_history (test_integrated.Integration.test_T02_only_history) ... ok
+test_T04_quality_and_reuse (test_integrated.Integration.test_T04_quality_and_reuse) ... ok
+test_T05_site_sync_and_regression (test_integrated.Integration.test_T05_site_sync_and_regression) ... ok
+test_T06_diagnosis_logs_and_public (test_integrated.Integration.test_T06_diagnosis_logs_and_public) ... ok
+test_T07_release_different_from_dev (test_integrated.Integration.test_T07_release_different_from_dev) ... ok
+test_T09_cache_unknown_and_invalidation (test_integrated.Integration.test_T09_cache_unknown_and_invalidation) ... ok
+test_T09_invalid_commit_and_shallow (test_integrated.Integration.test_T09_invalid_commit_and_shallow) ... ok
+test_T11_readonly_redacted (test_integrated.Integration.test_T11_readonly_redacted) ... ok
+test_T12_collate_and_integrity (test_integrated.Integration.test_T12_collate_and_integrity) ... ok
+test_T02_T03_isolated_history_rename_noise_and_exact_symbols (test_quality.HistoryChecks.test_T02_T03_isolated_history_rename_noise_and_exact_symbols) ... ok
+test_T04_reasonable_growth_and_reuse (test_quality.HistoryChecks.test_T04_reasonable_growth_and_reuse) ... ok
+test_T02_mixed_change_uses_distinct_positions (test_quality.StaticChecks.test_T02_mixed_change_uses_distinct_positions) ... ok
+test_T04_static_no_history_and_no_external_calls (test_quality.StaticChecks.test_T04_static_no_history_and_no_external_calls) ... ok
+test_T05_exclusions_and_unknown (test_rules.RuleTests.test_T05_exclusions_and_unknown) ... ok
+test_T05_identity_dedup_and_language_boundaries (test_rules.RuleTests.test_T05_identity_dedup_and_language_boundaries) ... ok
+test_T05_removed_guard_and_narrowed_handler (test_rules.RuleTests.test_T05_removed_guard_and_narrowed_handler) ... ok
+test_T05_trigger_paths (test_rules.RuleTests.test_T05_trigger_paths) ... ok
+test_T06_cut_and_missing_loader (test_rules.RuleTests.test_T06_cut_and_missing_loader) ... ok
+test_T06_levels_and_retention (test_rules.RuleTests.test_T06_levels_and_retention) ... ok
+test_T06_old_new_and_common_reverse (test_rules.RuleTests.test_T06_old_new_and_common_reverse) ... ok
+test_T09_registry (test_rules.RuleTests.test_T09_registry) ... ok
+test_T11_privacy_and_report_protection (test_rules.RuleTests.test_T11_privacy_and_report_protection) ... ok
+test_T12_deterministic (test_rules.RuleTests.test_T12_deterministic) ... ok
+test_disabled_logs_and_protected_output (test_run.OfflineTests.test_disabled_logs_and_protected_output) ... ok
+test_fallback_when_optional_skill_missing (test_run.OfflineTests.test_fallback_when_optional_skill_missing) ... ok
+test_git_committed_staged_unstaged_deleted_untracked (test_run.OfflineTests.test_git_committed_staged_unstaged_deleted_untracked) ... ok
+test_parse_failure_sensitive_paths_and_limits (test_run.OfflineTests.test_parse_failure_sensitive_paths_and_limits) ... ok
+test_snapshot_java_python_sql_and_dfx (test_run.OfflineTests.test_snapshot_java_python_sql_and_dfx) ... ok
+test_standalone_log_archive_and_no_overwrite (test_run.OfflineTests.test_standalone_log_archive_and_no_overwrite) ... ok
+test_symlinks_are_not_scanned (test_run.OfflineTests.test_symlinks_are_not_scanned) ... ok
+test_T06_layers_and_static_limits (test_special.Special.test_T06_layers_and_static_limits) ... ok
+test_T07_upgrade_evidence (test_special.Special.test_T07_upgrade_evidence) ... ok
+test_T07_upgrade_missing_release_and_rollback (test_special.Special.test_T07_upgrade_missing_release_and_rollback) ... ok
+test_T08_clocks (test_special.Special.test_T08_clocks) ... ok
+test_T08_ipv6 (test_special.Special.test_T08_ipv6) ... ok
+test_T08_language (test_special.Special.test_T08_language) ... ok
+test_T08_sites_and_scopes (test_special.Special.test_T08_sites_and_scopes) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 17.880s
+
+OK

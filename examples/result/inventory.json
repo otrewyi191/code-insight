@@ -1,0 +1,119 @@
+{
+  "version": "1.0",
+  "project": "order-demo",
+  "context": {
+    "head": null,
+    "base": null,
+    "merge_base": null,
+    "scope": "all",
+    "changes": {},
+    "notes": [
+      "没有可用的本地提交历史，按目录快照分析。"
+    ]
+  },
+  "counts": {
+    "deploy": 3,
+    "dependency": 26,
+    "type": 6,
+    "method": 9,
+    "dfx": 14,
+    "call": 41,
+    "field": 15,
+    "endpoint": 2,
+    "exception": 5,
+    "external": 1,
+    "table": 7,
+    "job": 1,
+    "index": 1,
+    "relation": 1,
+    "file": 1
+  },
+  "focus_counts": {},
+  "total": 133,
+  "files": [
+    {
+      "path": "compose.yaml",
+      "sha256": "f804228d6e4848b5d336ca02911cc69ca1e4e6522cfbe5e34cb0e415b8ebf35b",
+      "change": "-",
+      "size": 690,
+      "type": ".yaml",
+      "first": 1,
+      "last": 3
+    },
+    {
+      "path": "order-service/src/main/java/demo/AppConfig.java",
+      "sha256": "de0fcb7d87355086c85e2c030d90ca34e32e5bf1372c5201365261445fc12c80",
+      "change": "-",
+      "size": 564,
+      "type": ".java",
+      "first": 4,
+      "last": 13
+    },
+    {
+      "path": "order-service/src/main/java/demo/OrderController.java",
+      "sha256": "c430d0de5336fc65400704d9f88e3bb88671bcb6c52fbccd243834ec6eb3b7b4",
+      "change": "-",
+      "size": 2415,
+      "type": ".java",
+      "first": 14,
+      "last": 76
+    },
+    {
+      "path": "order-service/src/main/java/demo/OrderStore.java",
+      "sha256": "8cb3627354516a2e4ee129ca1560bbaff7e62367baa4087b81e89b94fbf11b12",
+      "change": "-",
+      "size": 1305,
+      "type": ".java",
+      "first": 77,
+      "last": 106
+    },
+    {
+      "path": "order-service/src/main/resources/db/migration/V1__orders.sql",
+      "sha256": "59dac15d2e85be842920419d9648f772a4a19c831a5aa80cb68130c0eaeae44d",
+      "change": "-",
+      "size": 435,
+      "type": ".sql",
+      "first": 107,
+      "last": 117
+    },
+    {
+      "path": "order-service/src/main/resources/logback-spring.xml",
+      "sha256": "2233932c92b5d0de4ba86b5dcb205746e17dd16a6f88078fd219a3f86190cd91",
+      "change": "-",
+      "size": 655,
+      "type": ".xml",
+      "first": 118,
+      "last": 118
+    },
+    {
+      "path": "quote-api/app.py",
+      "sha256": "bc683b4afc62bd8373293470ec185d08689adeef658d6512468f0344d5e5efbf",
+      "change": "-",
+      "size": 913,
+      "type": ".py",
+      "first": 119,
+      "last": 133
+    }
+  ],
+  "skipped": [],
+  "logs": {
+    "status": "已执行静态检查",
+    "summary": {
+      "scanned_files": 7,
+      "findings": 2,
+      "skipped_files": 0,
+      "effective": "未核实"
+    }
+  },
+  "health": {
+    "status": "已采集",
+    "summary": {
+      "source_files": 4,
+      "issues": 0,
+      "history": "unavailable",
+      "notes": [],
+      "priorities": {}
+    }
+  },
+  "max_mib": 2
+}

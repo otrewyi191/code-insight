@@ -1,0 +1,17 @@
+# Local builds and reports
+/dist/
+/packages/
+/SHA256SUMS.txt
+/insight-reports/
+/code-insight-reports/
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

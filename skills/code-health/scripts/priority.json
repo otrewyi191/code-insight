@@ -1,0 +1,10 @@
+{
+  "version": "2.0",
+  "thresholds": {"P0": 70, "P1": 42, "P2": 20},
+  "weights": {
+    "edits": 3, "growth": 3, "cochange": 4, "coupling": 12, "duplication": 18,
+    "complexity": 9, "impact": 8, "defects": 6, "confidence": 5, "benefit": 4,
+    "cost": -3, "risk": -3
+  },
+  "items": {}
+}

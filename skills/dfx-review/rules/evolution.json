@@ -1,0 +1,106 @@
+[
+  {
+    "id": "DFX-EVO-001",
+    "version": "1.0.0",
+    "name": "公共机制影响面",
+    "description": "反查存量入口和旁路，核对不同模块的配置覆盖变化",
+    "dimension": "evolution",
+    "languages": [
+      "java",
+      "python",
+      "config",
+      "sql",
+      "web",
+      "other"
+    ],
+    "trigger": [
+      "shared",
+      "config",
+      "logconfig"
+    ],
+    "exclude": [],
+    "applies_to": "同一业务场景出现任一触发事实，按实际字段和协议核对。",
+    "exclusions": "测试、纯格式、无关配置和明确不承载本职责的路径",
+    "evidence": "比对调用者、切点、过滤链、灰度配置与依赖注入",
+    "method": "比对调用者、切点、过滤链、灰度配置与依赖注入",
+    "criteria": "仅对静态可证明的子条件判定，未见信号时追踪统一机制和外部配置。",
+    "positive": "保留并核对每类入口的变更前后覆盖表",
+    "negative": "只检查公共组件本身",
+    "severity": "高",
+    "impact": "存量入口的行为随默认策略改变",
+    "recommendation": "保留并核对每类入口的变更前后覆盖表",
+    "acceptance": "代表性存量入口和绕过路径均纳入回归范围",
+    "indicator": "\\b(?:Interceptor|Filter|Advice|Aspect|Middleware|Pointcut)\\b",
+    "check": "signal",
+    "mode": "候选提取"
+  },
+  {
+    "id": "DFX-EVO-002",
+    "version": "1.0.0",
+    "name": "移除与替代路径",
+    "description": "核实旧约束、审计、异常覆盖、迁移和资源的替代机制",
+    "dimension": "evolution",
+    "languages": [
+      "java",
+      "python",
+      "config",
+      "sql",
+      "web",
+      "other"
+    ],
+    "trigger": [
+      "removed"
+    ],
+    "exclude": [],
+    "applies_to": "同一业务场景出现任一触发事实，按实际字段和协议核对。",
+    "exclusions": "测试、纯格式、无关配置和明确不承载本职责的路径",
+    "evidence": "比对移除位置、新入口和历史依赖",
+    "method": "比对移除位置、新入口和历史依赖",
+    "criteria": "仅对静态可证明的子条件判定，未见信号时追踪统一机制和外部配置。",
+    "positive": "标明旧机制的等效替代和兼容过渡",
+    "negative": "直接删除旧注解或迁移材料",
+    "severity": "高",
+    "impact": "存量流程可能失去已有保障",
+    "recommendation": "标明旧机制的等效替代和兼容过渡",
+    "acceptance": "旧入口、异常处理和历史版本仍满足原设计约定",
+    "indicator": "",
+    "check": "removed",
+    "mode": "自动子项"
+  },
+  {
+    "id": "DFX-EVO-003",
+    "version": "1.0.0",
+    "name": "扩展与多实例",
+    "description": "核对接入成本、模块边界、横向扩容与灰度",
+    "dimension": "evolution",
+    "languages": [
+      "java",
+      "python",
+      "config",
+      "sql",
+      "web",
+      "other"
+    ],
+    "trigger": [
+      "api",
+      "message",
+      "schedule",
+      "batch"
+    ],
+    "exclude": [],
+    "applies_to": "同一业务场景出现任一触发事实，按实际字段和协议核对。",
+    "exclusions": "测试、纯格式、无关配置和明确不承载本职责的路径",
+    "evidence": "比较类型分支和共享状态的变化范围",
+    "method": "比较类型分支和共享状态的变化范围",
+    "criteria": "仅对静态可证明的子条件判定，未见信号时追踪统一机制和外部配置。",
+    "positive": "将变化约束在明确的扩展边界并兼顾旧版本",
+    "negative": "新类型反复改动核心流程",
+    "severity": "中",
+    "impact": "下次演进可能传播到多个模块",
+    "recommendation": "将变化约束在明确的扩展边界并兼顾旧版本",
+    "acceptance": "用下一类型和双实例场景核对影响点",
+    "indicator": "interface|protocol|strategy|registry|provider",
+    "check": "signal",
+    "mode": "候选提取"
+  }
+]

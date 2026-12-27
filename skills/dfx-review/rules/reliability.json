@@ -1,0 +1,113 @@
+[
+  {
+    "id": "DFX-REL-001",
+    "version": "1.0.0",
+    "name": "互斥、幂等和漏执行",
+    "description": "核对业务键、互斥、并发更新与重复投递",
+    "dimension": "reliability",
+    "languages": [
+      "java",
+      "python",
+      "config",
+      "sql",
+      "web",
+      "other"
+    ],
+    "trigger": [
+      "schedule",
+      "async",
+      "message",
+      "write",
+      "external",
+      "batch"
+    ],
+    "exclude": [],
+    "applies_to": "同一业务场景出现任一触发事实，按实际字段和协议核对。",
+    "exclusions": "测试、纯格式、无关配置和明确不承载本职责的路径",
+    "evidence": "追唯一约束、幂等记录、锁、确认位点及漏调度补跑",
+    "method": "追唯一约束、幂等记录、锁、确认位点及漏调度补跑",
+    "criteria": "仅对静态可证明的子条件判定，未见信号时追踪统一机制和外部配置。",
+    "positive": "沿用业务键去重，明确多实例竞争和补跑窗口",
+    "negative": "按单进程内存标记判断跨实例重复",
+    "severity": "高",
+    "impact": "重复写入或遗漏任务",
+    "recommendation": "沿用业务键去重，明确多实例竞争和补跑窗口",
+    "acceptance": "并发、重试、重启和补跑均符合业务次数约定",
+    "indicator": "idempot|dedup|unique|lock\\b|synchronized|select_for_update|on conflict",
+    "check": "signal",
+    "mode": "候选提取"
+  },
+  {
+    "id": "DFX-REL-002",
+    "version": "1.0.0",
+    "name": "超时、重试和失败恢复",
+    "description": "核对总预算、有限重试、熔断降级及补偿",
+    "dimension": "reliability",
+    "languages": [
+      "java",
+      "python",
+      "config",
+      "sql",
+      "web",
+      "other"
+    ],
+    "trigger": [
+      "external",
+      "schedule",
+      "async",
+      "message",
+      "write",
+      "file",
+      "failure"
+    ],
+    "exclude": [],
+    "applies_to": "同一业务场景出现任一触发事实，按实际字段和协议核对。",
+    "exclusions": "测试、纯格式、无关配置和明确不承载本职责的路径",
+    "evidence": "回查客户端配置、重试边界与最终失败路径",
+    "method": "回查客户端配置、重试边界与最终失败路径",
+    "criteria": "仅对静态可证明的子条件判定，未见信号时追踪统一机制和外部配置。",
+    "positive": "限制连接和读取时长，按幂等性重试并记录恢复结果",
+    "negative": "失败后无限重试且未限制整体时长",
+    "severity": "高",
+    "impact": "线程被长期占用或部分失败未恢复",
+    "recommendation": "限制连接和读取时长，按幂等性重试并记录恢复结果",
+    "acceptance": "慢响应、断连、部分失败与重试耗尽时可在预算内收敛",
+    "indicator": "timeout|retry|backoff|circuitbreaker|fallback|compensat",
+    "check": "signal",
+    "mode": "候选提取"
+  },
+  {
+    "id": "DFX-REL-003",
+    "version": "1.0.0",
+    "name": "事务与部分失败",
+    "description": "核对事务生效、批量原子性、状态和发送一致性",
+    "dimension": "reliability",
+    "languages": [
+      "java",
+      "python",
+      "config",
+      "sql",
+      "web",
+      "other"
+    ],
+    "trigger": [
+      "write",
+      "batch"
+    ],
+    "exclude": [],
+    "applies_to": "同一业务场景出现任一触发事实，按实际字段和协议核对。",
+    "exclusions": "测试、纯格式、无关配置和明确不承载本职责的路径",
+    "evidence": "追代理调用、提交回滚、分批、异步发出与补偿边界",
+    "method": "追代理调用、提交回滚、分批、异步发出与补偿边界",
+    "criteria": "仅对静态可证明的子条件判定，未见信号时追踪统一机制和外部配置。",
+    "positive": "按业务原子单元提交，保留失败恢复依据",
+    "negative": "部分失败被吞掉但标记全量成功",
+    "severity": "高",
+    "impact": "状态与实际写入结果不符",
+    "recommendation": "按业务原子单元提交，保留失败恢复依据",
+    "acceptance": "失败、中断、重试和补偿后数据与任务终态一致",
+    "indicator": "@Transactional|transaction\\.atomic|commit\\(|rollback\\(|begin\\(|outbox",
+    "check": "signal",
+    "mode": "候选提取"
+  }
+]

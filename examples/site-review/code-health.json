@@ -1,0 +1,56 @@
+{
+  "issues": [
+    {
+      "kind": "duplicate",
+      "path": "api/orders.py",
+      "line": 10,
+      "symbol": "retail",
+      "detail": "方法主体在归一化局部标识符后匹配，列出 1 个其他位置。仅为结构相似候选。",
+      "action": "对照调用方、事务、异常和副作用。若规则相同，先核对两端等价场景，再提取最小共享函数，逐处替换。",
+      "benefit": "比较相同业务规则的独立维护位置数量，复跑各调用方正常、边界和失败用例。",
+      "peers": [
+        {
+          "path": "api/orders.py",
+          "line": 18,
+          "symbol": "wholesale"
+        }
+      ],
+      "id": "R-639dbf2e97-Q-7a665acabd77f8",
+      "status": "候选",
+      "evidence_ids": [
+        "R-639dbf2e97-EQ-dc8dabcd4d519b",
+        "R-639dbf2e97-EQ-e4431245447131"
+      ],
+      "impact": "相同规则可能需要在多个入口同步修改，遗漏时出现分支差异。",
+      "countercheck": "核对是否为互相隔离的校验边界、不同例外或未来独立演进。"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "R-639dbf2e97-EQ-dc8dabcd4d519b",
+      "path": "api/orders.py",
+      "line": 10,
+      "symbol": "retail",
+      "version": "0ceacb4839fe3cfa3c69bf6f44edccb3413ec038e3616bec44aa98aed6a150fa",
+      "origin": "524170cae168cbdc14c90b2bfd044645a2c6a211"
+    },
+    {
+      "id": "R-639dbf2e97-EQ-e4431245447131",
+      "path": "api/orders.py",
+      "line": 18,
+      "symbol": "wholesale",
+      "version": "0ceacb4839fe3cfa3c69bf6f44edccb3413ec038e3616bec44aa98aed6a150fa",
+      "origin": "524170cae168cbdc14c90b2bfd044645a2c6a211"
+    }
+  ],
+  "notes": [],
+  "skipped": [],
+  "source_files": 6,
+  "top": 15,
+  "run_id": "20261227T021924Z-c8efc051",
+  "repo": "R-639dbf2e97",
+  "base": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+  "target": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+  "version": "2.0",
+  "source": "524170cae168cbdc14c90b2bfd044645a2c6a211"
+}

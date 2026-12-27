@@ -1,0 +1,4 @@
+interface:
+  display_name: "小步重构建议"
+  short_description: "结合近期热点和静态证据生成有基线、预期收益、条件及回退边界的候选任务"
+  default_prompt: "用 $refactor-advisor 检查热点并推荐值得优先核实的小步重构。"

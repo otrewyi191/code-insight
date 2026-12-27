@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code Insight · 逆向设计"
+  short_description: "从 Java 和 Python 工程逆向生成中文软件详细设计和 4+1 图"
+  default_prompt: "用 $code-insight 生成当前工程的详细设计和 4+1 视图。"

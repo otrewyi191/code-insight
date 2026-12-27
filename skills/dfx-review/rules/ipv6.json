@@ -1,0 +1,104 @@
+[
+  {
+    "id": "DFX-IP-001",
+    "version": "1.0.0",
+    "name": "地址输入、比较和去重",
+    "description": "区分 IP、域名、URI、端点、前缀、Zone ID 和映射语义",
+    "dimension": "ipv6",
+    "languages": [
+      "java",
+      "python",
+      "config",
+      "sql",
+      "web",
+      "other"
+    ],
+    "trigger": [
+      "address",
+      "external"
+    ],
+    "exclude": [],
+    "applies_to": "同一业务场景出现任一触发事实，按实际字段和协议核对。",
+    "exclusions": "测试、纯格式、无关配置和明确不承载本职责的路径",
+    "evidence": "核对字段契约、值解析、比较、去重及缓存键",
+    "method": "核对字段契约、值解析、比较、去重及缓存键",
+    "criteria": "仅对静态可证明的子条件判定，未见信号时追踪统一机制和外部配置。",
+    "positive": "按地址值比较，并保留业务需要的作用域和映射策略",
+    "negative": "只转小写后比较不同压缩形式",
+    "severity": "高",
+    "impact": "同一地址被误分或不同端点被误合并",
+    "recommendation": "按地址值比较，并保留业务需要的作用域和映射策略",
+    "acceptance": "完整、压缩、大小写、作用域、映射、回环及未指定地址均按契约处理",
+    "indicator": "",
+    "check": "special",
+    "mode": "自动子项"
+  },
+  {
+    "id": "DFX-IP-002",
+    "version": "1.0.0",
+    "name": "地址存储与历史兼容",
+    "description": "检查字段容量、规范文本或二进制、唯一索引和 IPv4 旧数据",
+    "dimension": "ipv6",
+    "languages": [
+      "java",
+      "python",
+      "config",
+      "sql",
+      "web",
+      "other"
+    ],
+    "trigger": [
+      "address",
+      "external"
+    ],
+    "exclude": [],
+    "applies_to": "同一业务场景出现任一触发事实，按实际字段和协议核对。",
+    "exclusions": "测试、纯格式、无关配置和明确不承载本职责的路径",
+    "evidence": "追 ORM、迁移、数据库查询和展示",
+    "method": "追 ORM、迁移、数据库查询和展示",
+    "criteria": "仅对静态可证明的子条件判定，未见信号时追踪统一机制和外部配置。",
+    "positive": "区分纯地址和带端口前缀作用域的存储契约",
+    "negative": "只为 IPv4 文本预留长度",
+    "severity": "高",
+    "impact": "扩展地址截断或去重不一致",
+    "recommendation": "区分纯地址和带端口前缀作用域的存储契约",
+    "acceptance": "两类历史和新增地址可往返，索引与业务比较一致",
+    "indicator": "",
+    "check": "special",
+    "mode": "自动子项"
+  },
+  {
+    "id": "DFX-IP-003",
+    "version": "1.0.0",
+    "name": "连接语法与双栈",
+    "description": "按协议核对主机、端口、DNS、监听、双栈选择及失败回退",
+    "dimension": "ipv6",
+    "languages": [
+      "java",
+      "python",
+      "config",
+      "sql",
+      "web",
+      "other"
+    ],
+    "trigger": [
+      "external",
+      "address"
+    ],
+    "exclude": [],
+    "applies_to": "同一业务场景出现任一触发事实，按实际字段和协议核对。",
+    "exclusions": "测试、纯格式、无关配置和明确不承载本职责的路径",
+    "evidence": "区分 URI、SSH 直连、SCP/SFTP 主机路径与库的独立 host 参数",
+    "method": "区分 URI、SSH 直连、SCP/SFTP 主机路径与库的独立 host 参数",
+    "criteria": "仅对静态可证明的子条件判定，未见信号时追踪统一机制和外部配置。",
+    "positive": "由协议适配器处理方括号，区分直连、URI 与独立参数",
+    "negative": "无条件按冒号切割端点或给所有 host 加括号",
+    "severity": "高",
+    "impact": "连接语法错误或单栈回退失败",
+    "recommendation": "由协议适配器处理方括号，区分直连、URI 与独立参数",
+    "acceptance": "分别核对直连 SSH、SSH URI、SFTP、HTTP、Socket 和连接池的参数边界",
+    "indicator": "",
+    "check": "special",
+    "mode": "自动子项"
+  }
+]

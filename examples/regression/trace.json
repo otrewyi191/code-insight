@@ -1,0 +1,23 @@
+{
+  "run_id": "20261227T021842Z-82451da5",
+  "repo": "R-639dbf2e97",
+  "version": "2.0.0",
+  "scenarios": [
+    {
+      "id": "R-639dbf2e97-S-2ece94033fb0",
+      "checks": [
+        "R-639dbf2e97-D-009dc77c4818",
+        "R-639dbf2e97-D-27e57675a18e",
+        "R-639dbf2e97-D-52a0c1ad8ab8",
+        "R-639dbf2e97-D-a01f53c5dad7",
+        "R-639dbf2e97-D-cf1262c44bc6"
+      ],
+      "changes": [
+        "R-639dbf2e97-C-e272dd173b98"
+      ],
+      "findings": [
+        "R-639dbf2e97-F-ccee50a9174b"
+      ]
+    }
+  ]
+}

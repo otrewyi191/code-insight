@@ -1,0 +1,4 @@
+interface:
+  display_name: "历史热点分析"
+  short_description: "按文件、类和方法核对扩展信号、存量修改、共同变化与复杂度趋势"
+  default_prompt: "用 $hotspot-analysis 只统计最近 180 天的两类热点及联动修改。"

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "summary": {
+    "scanned_files": 7,
+    "findings": 2,
+    "skipped_files": 0,
+    "effective": "未核实"
+  },
+  "findings": [
+    {
+      "id": "LOG-001",
+      "path": "order-service/src/main/resources/logback-spring.xml",
+      "line": null,
+      "kind": "Logback",
+      "settings": {
+        "追加器序号": "1",
+        "日期模式": "yyyy-MM-dd",
+        "压缩后缀": "gz",
+        "maxFileSize": "50MB",
+        "maxHistory": "14",
+        "totalSizeCap": "1GB",
+        "cleanHistoryOnStart": "true",
+        "主日期模式所示周期": "日"
+      },
+      "note": "核对 Appender 引用及 profile。maxHistory 取决于滚动周期，容量约束可能提前清理。",
+      "status": "静态候选"
+    },
+    {
+      "id": "LOG-002",
+      "path": "quote-api/app.py",
+      "line": 11,
+      "kind": "Python RotatingFileHandler",
+      "settings": {
+        "maxBytes": "5242880",
+        "backupCount": "7"
+      },
+      "note": "备份按份数计，maxBytes 按字节计。核对 handler 是否实际挂载。",
+      "status": "静态候选"
+    }
+  ],
+  "skipped": []
+}

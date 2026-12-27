@@ -1,0 +1,240 @@
+{
+  "version": "2.0.0",
+  "repo": "R-639dbf2e97",
+  "project": "R-639dbf2e97",
+  "run_id": "20261227T021924Z-c8efc051",
+  "counts": {
+    "migration": 1,
+    "index": 1,
+    "dependency": 7,
+    "type": 3,
+    "field": 7,
+    "job": 1,
+    "method": 4,
+    "call": 21,
+    "decision": 1,
+    "dfx": 4,
+    "exception": 5,
+    "file": 3,
+    "deploy": 2,
+    "table": 1
+  },
+  "focus_counts": {
+    "migration": 1,
+    "index": 1,
+    "dependency": 5,
+    "type": 1,
+    "field": 4,
+    "job": 1,
+    "method": 2,
+    "call": 16,
+    "decision": 1,
+    "dfx": 4,
+    "exception": 2,
+    "file": 3
+  },
+  "total": 61,
+  "context": {
+    "changes": {
+      "db/V2__site.sql": "A",
+      "service/SiteJob.java": "A",
+      "service/application.properties": "M",
+      "service/messages_en.properties": "A",
+      "service/messages_zh.properties": "A"
+    },
+    "head": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+    "base": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+    "scope": "delta",
+    "notes": []
+  },
+  "skipped": [],
+  "files": [
+    {
+      "path": "db/V2__site.sql",
+      "sha256": "a14b414d45916c57972ea057eef7de967983663c3c9ecb917058e3feefca92bb",
+      "type": ".sql",
+      "size": 113,
+      "first": 1,
+      "last": 2,
+      "indexed_symbol": null,
+      "byte_start": 0,
+      "byte_end": 464,
+      "evidence_sha256": "e2c6c88fb51e19ee10b5700b6415dc0664a0e1963e2abb295c53a91915aa3b43",
+      "change": "A",
+      "reason": "范围内"
+    },
+    {
+      "path": "service/SiteJob.java",
+      "sha256": "eec1df734f98d2d63519fafd180175050ccfb862de28b73deed4df367d6ab5ea",
+      "type": ".java",
+      "size": 991,
+      "first": 3,
+      "last": 38,
+      "indexed_symbol": null,
+      "byte_start": 464,
+      "byte_end": 8921,
+      "evidence_sha256": "183be24562e4ae80167ed319a12b9242e9b5ad6a2764066c93e90117d26ec1fa",
+      "change": "A",
+      "reason": "范围内"
+    },
+    {
+      "path": "service/application.properties",
+      "sha256": "effc77af2f174a938c2b1cc657ccc7d4c32cc136d212a2738645f1fb94b236bb",
+      "type": ".properties",
+      "size": 190,
+      "first": 39,
+      "last": 39,
+      "indexed_symbol": null,
+      "byte_start": 8921,
+      "byte_end": 9171,
+      "evidence_sha256": "351e243753088e25eb43956e8c567be21d01431017422174bb5ccc91b9d6bd89",
+      "change": "M",
+      "reason": "范围内"
+    },
+    {
+      "path": "service/messages_en.properties",
+      "sha256": "f1299b355be613782fd56dd77da0bf878c47d861c780069c10faae7d907738dd",
+      "type": ".properties",
+      "size": 35,
+      "first": 40,
+      "last": 40,
+      "indexed_symbol": null,
+      "byte_start": 9171,
+      "byte_end": 9421,
+      "evidence_sha256": "0688f758947c50e0cbca341c62b6428714dde5d7833a3452fc95973224e1bff0",
+      "change": "A",
+      "reason": "范围内"
+    },
+    {
+      "path": "service/messages_zh.properties",
+      "sha256": "60de53abed3f3ba31b6914b0dab8efec9a0c50cc81268f3052ec7e9d10485093",
+      "type": ".properties",
+      "size": 36,
+      "first": 41,
+      "last": 41,
+      "indexed_symbol": null,
+      "byte_start": 9421,
+      "byte_end": 9671,
+      "evidence_sha256": "a165ed78f16f983769452a21a86a116cac4d0f92b04f28fa9bdf6b979aea5b78",
+      "change": "A",
+      "reason": "范围内"
+    },
+    {
+      "path": "compose.yaml",
+      "sha256": "a20409b8adaf521b4c652cc1a6460c14917cd259e73fa77cc42c1796f689786d",
+      "type": ".yaml",
+      "size": 66,
+      "first": 42,
+      "last": 43,
+      "indexed_symbol": null,
+      "byte_start": 9671,
+      "byte_end": 10091,
+      "evidence_sha256": "5234944d7f93b05cbc027ca328f921267069286c6972b8c4294544faa055da4e",
+      "change": "-",
+      "reason": "配置和部署上下文"
+    },
+    {
+      "path": "db/V1__history.sql",
+      "sha256": "b9a98a03ab679f0d57d75358cf71806a89a1351fa2ab9c2be91f4cd56ac0045a",
+      "type": ".sql",
+      "size": 67,
+      "first": 44,
+      "last": 46,
+      "indexed_symbol": null,
+      "byte_start": 10091,
+      "byte_end": 10796,
+      "evidence_sha256": "f8d7c9e9d97bb01b4a2bb675881f141a66a825eebcc956c8541fc121d22cdbe0",
+      "change": "-",
+      "reason": "同表声明与迁移"
+    },
+    {
+      "path": "service/AuditAspect.java",
+      "sha256": "c84af4e7b9e5a2927f0f7b68d894f2376a432525fe5fc42c37311f8abac615d6",
+      "type": ".java",
+      "size": 534,
+      "first": 47,
+      "last": 60,
+      "indexed_symbol": null,
+      "byte_start": 10796,
+      "byte_end": 14176,
+      "evidence_sha256": "2ffce42931881c3e3159ed56629e6211cecafe4b3a7368991bd88cbe49cdccea",
+      "change": "-",
+      "reason": "公共机制，装配范围待核"
+    },
+    {
+      "path": "service/Audited.java",
+      "sha256": "5d78b0e15893b5f512c1030909137e88e507a2415918bc3a7b3690b6b24ed3b2",
+      "type": ".java",
+      "size": 79,
+      "first": 61,
+      "last": 61,
+      "indexed_symbol": null,
+      "byte_start": 14176,
+      "byte_end": 14401,
+      "evidence_sha256": "73d7d22cdb5c8f7391957d66105527205f7b033ca5670f4355f814dd65789606",
+      "change": "-",
+      "reason": "符号引用候选"
+    }
+  ],
+  "reused_files": 0,
+  "logs": {
+    "status": "同次扫描复用",
+    "summary": {
+      "scanned_files": 12,
+      "findings": 0,
+      "skipped_files": 0,
+      "effective": "未核实",
+      "remote_retention": "证据不足，待确认"
+    }
+  },
+  "health": {
+    "status": "参见运行索引"
+  },
+  "scenarios": [
+    {
+      "id": "R-639dbf2e97-S-2ece94033fb0",
+      "interface_id": "R-639dbf2e97-I-ee85d880098f",
+      "entry": "E000013",
+      "evidence_ids": [
+        "E000013",
+        "E000015",
+        "E000017",
+        "E000018",
+        "E000019",
+        "E000020",
+        "E000021",
+        "E000022",
+        "E000023",
+        "E000024",
+        "E000025",
+        "E000026",
+        "E000027",
+        "E000029",
+        "E000028",
+        "E000030",
+        "E000031",
+        "E000032"
+      ],
+      "path": "service/SiteJob.java",
+      "symbol": "SiteJob.syncDaily"
+    },
+    {
+      "id": "R-639dbf2e97-S-568eadb5674f",
+      "interface_id": "R-639dbf2e97-I-d1f1486d89ce",
+      "entry": "E000033",
+      "evidence_ids": [
+        "E000033",
+        "E000033",
+        "E000035",
+        "E000036",
+        "E000037",
+        "E000038"
+      ],
+      "path": "service/SiteJob.java",
+      "symbol": "SiteJob.background"
+    }
+  ],
+  "base": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+  "source": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+  "target": "524170cae168cbdc14c90b2bfd044645a2c6a211"
+}

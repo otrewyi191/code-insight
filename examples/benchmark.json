@@ -1,0 +1,220 @@
+{
+  "test": "T13",
+  "status": "passed",
+  "platform": "Linux",
+  "machine": "x86_64",
+  "python": "3.12.16",
+  "sample": {
+    "Java": {
+      "files": 1100,
+      "lines": 126500,
+      "bytes": 3347290
+    },
+    "Python": {
+      "files": 1100,
+      "lines": 112200,
+      "bytes": 3226312
+    }
+  },
+  "files": 2200,
+  "lines": 238700,
+  "methods_per_class": 11,
+  "command": "python3 -I -B tests/benchmark.py --pairs 1100",
+  "conditions": "隔离临时目录，重复结构的 Java 与 Python 类。无 Git 历史、外部服务、真实项目、构建和模型。预热状态未控制，每项运行一次，耗时含新建进程及文件读写。峰值为 wait4 的分析进程 ru_maxrss 换算 MiB，不相加。平台不支持时为 null。",
+  "limits": "仅验证纯设计模式，复用仍读取输入并核对摘要。增量样本在一份虚构 Python 文件末尾增加 4 行。合并验证同一仓库下互不依赖的两个模块。不能外推出复杂仓库、全量 DFx 或模型耗时。",
+  "steps": [
+    {
+      "operation": "cold",
+      "arguments": [
+        "design",
+        "--scope",
+        "all",
+        "--root",
+        "project",
+        "--out",
+        "cold"
+      ],
+      "seconds": 8.188,
+      "peak_rss_mib": 35.43,
+      "user_cpu_seconds": 7.861,
+      "system_cpu_seconds": 0.307,
+      "design": "ran",
+      "indexed": 2200,
+      "evidence": 113300,
+      "output_bytes": 25579470
+    },
+    {
+      "operation": "check-cold",
+      "arguments": [
+        "check",
+        "cold"
+      ],
+      "seconds": 0.773,
+      "peak_rss_mib": 36.88,
+      "user_cpu_seconds": 0.716,
+      "system_cpu_seconds": 0.051
+    },
+    {
+      "operation": "reuse",
+      "arguments": [
+        "design",
+        "--scope",
+        "all",
+        "--root",
+        "project",
+        "--out",
+        "reuse",
+        "--reuse",
+        "cold"
+      ],
+      "seconds": 0.651,
+      "peak_rss_mib": 33.79,
+      "user_cpu_seconds": 0.54,
+      "system_cpu_seconds": 0.111,
+      "design": "reused",
+      "indexed": 2200,
+      "evidence": 113300,
+      "output_bytes": 25579574
+    },
+    {
+      "operation": "delta",
+      "arguments": [
+        "design",
+        "--scope",
+        "all",
+        "--root",
+        "project",
+        "--out",
+        "delta",
+        "--reuse",
+        "reuse"
+      ],
+      "seconds": 2.499,
+      "peak_rss_mib": 38.31,
+      "user_cpu_seconds": 2.244,
+      "system_cpu_seconds": 0.251,
+      "design": "ran",
+      "indexed": 2200,
+      "evidence": 113304,
+      "output_bytes": 25580428,
+      "reused_files": 2199,
+      "recomputed": 1
+    },
+    {
+      "operation": "page-first",
+      "arguments": [
+        "page",
+        "delta/evidence.jsonl",
+        "--limit",
+        "7"
+      ],
+      "seconds": 0.122,
+      "peak_rss_mib": 23.27,
+      "user_cpu_seconds": 0.095,
+      "system_cpu_seconds": 0.024
+    },
+    {
+      "operation": "page-next",
+      "arguments": [
+        "page",
+        "delta/evidence.jsonl",
+        "--offset",
+        "7",
+        "--limit",
+        "7"
+      ],
+      "seconds": 0.101,
+      "peak_rss_mib": 23.27,
+      "user_cpu_seconds": 0.087,
+      "system_cpu_seconds": 0.014
+    },
+    {
+      "operation": "page-last",
+      "arguments": [
+        "page",
+        "delta/evidence.jsonl",
+        "--offset",
+        "113303",
+        "--limit",
+        "7"
+      ],
+      "seconds": 1.558,
+      "peak_rss_mib": 23.27,
+      "user_cpu_seconds": 1.521,
+      "system_cpu_seconds": 0.035
+    },
+    {
+      "operation": "orders",
+      "arguments": [
+        "design",
+        "--scope",
+        "all",
+        "--root",
+        "project",
+        "--out",
+        "orders",
+        "--reuse",
+        "delta",
+        "--path",
+        "orders"
+      ],
+      "seconds": 1.745,
+      "peak_rss_mib": 33.11,
+      "user_cpu_seconds": 1.584,
+      "system_cpu_seconds": 0.159,
+      "design": "ran",
+      "indexed": 1100,
+      "evidence": 51700,
+      "output_bytes": 11758147
+    },
+    {
+      "operation": "invoice",
+      "arguments": [
+        "design",
+        "--scope",
+        "all",
+        "--root",
+        "project",
+        "--out",
+        "invoice",
+        "--reuse",
+        "delta",
+        "--path",
+        "invoice"
+      ],
+      "seconds": 1.915,
+      "peak_rss_mib": 33.32,
+      "user_cpu_seconds": 1.809,
+      "system_cpu_seconds": 0.098,
+      "design": "ran",
+      "indexed": 1100,
+      "evidence": 61604,
+      "output_bytes": 13831545
+    },
+    {
+      "operation": "merge",
+      "arguments": [
+        "merge",
+        "orders",
+        "invoice",
+        "--out",
+        "combined"
+      ],
+      "seconds": 0.768,
+      "peak_rss_mib": 32.11,
+      "user_cpu_seconds": 0.647,
+      "system_cpu_seconds": 0.121
+    },
+    {
+      "operation": "check-merged",
+      "arguments": [
+        "check",
+        "combined"
+      ],
+      "seconds": 0.836,
+      "peak_rss_mib": 33.95,
+      "user_cpu_seconds": 0.653,
+      "system_cpu_seconds": 0.181
+    }
+  ]
+}

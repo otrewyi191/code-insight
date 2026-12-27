@@ -1,0 +1,99 @@
+{
+  "run_id": "20261227T021842Z-82451da5",
+  "repo": "R-639dbf2e97",
+  "head": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+  "branch": "review-case",
+  "base": "97bbbc3a92363490887c7ac754b699dc7169d127",
+  "target": "ef452b71c41430d9a448b489fe049684bbcfa674",
+  "base_mode": "单次提交第一父版本",
+  "source": "ef452b71c41430d9a448b489fe049684bbcfa674",
+  "release": "1f36ac78bd1a7d3f1c36992729f94af550c513a5",
+  "snapshot": "129e1353e130499e0bd2573b5ea2c66f45af85a990128409abff430a86edbbf0",
+  "history_range": "97bbbc3a92363490887c7ac754b699dc7169d127..ef452b71c41430d9a448b489fe049684bbcfa674",
+  "excluded": {},
+  "state": null,
+  "version": "2.0.0",
+  "mode": "dfx",
+  "comparison": "delta",
+  "modules": {
+    "design": {
+      "status": "skipped",
+      "reason": "本任务无需运行"
+    },
+    "hotspots": {
+      "status": "skipped",
+      "reason": "本任务无需运行"
+    },
+    "quality": {
+      "status": "skipped",
+      "reason": "本任务无需运行"
+    },
+    "advise": {
+      "status": "skipped",
+      "reason": "本任务无需运行"
+    },
+    "dfx": {
+      "status": "ran",
+      "reason": "首次采集",
+      "inputs": {
+        "version": "2.0.0",
+        "core": "56f8a212a844372d79b84f3fd03c9ccc8ee87d7d9adaad04968db7670a7e142b",
+        "analyzer": "6601b879dd4cc3ddfb3f1c77c8c9eac8b0ed6eac60e9a29fbeb4da6386fb7482",
+        "repo": "R-639dbf2e97",
+        "target": "ef452b71c41430d9a448b489fe049684bbcfa674",
+        "base": "97bbbc3a92363490887c7ac754b699dc7169d127",
+        "source": "ef452b71c41430d9a448b489fe049684bbcfa674",
+        "release": "1f36ac78bd1a7d3f1c36992729f94af550c513a5",
+        "paths": [],
+        "symbol": null,
+        "max_mib": 2,
+        "top": 15,
+        "scope": "auto",
+        "snapshot": "129e1353e130499e0bd2573b5ea2c66f45af85a990128409abff430a86edbbf0",
+        "baseline_hash": "e853d66f648d28426ba81f11ae8167a162672750d386ef14987bf2150ebb020d",
+        "selection": "5bca89639ee7a6e8689caddb9cd4a31fad2773148da25ce2beaf070b27b3f63c",
+        "rules": "82b5f135a51de32d41950a5d8b9dbbc1a3498715763b4004cbfe4e7203f24538",
+        "company": null,
+        "dimensions": null,
+        "controls": "0209cfd43325ceea6daf1cd94ae93e6d331236d2cf91e151c3ef23b0f2ce44d3",
+        "logs": null
+      },
+      "key": "4a847f5a581b5940c3a36d446b2e515cff556e365d88bc1fa0590673f7497f9c",
+      "files": {
+        "dfx.json": "e75b51091d93280a8b80d897c5f13249480505bf944a05d5cf5e3d03d68e88f3",
+        "dfx.md": "482fa85a4023ec6aba21181306dd900f3792433284755c923c326e3640790fcb"
+      },
+      "seconds": 0.1025
+    },
+    "logs": {
+      "status": "skipped",
+      "reason": "本任务无需运行"
+    }
+  },
+  "parameters": {
+    "days": 180,
+    "limit": 1500,
+    "top": 15,
+    "paths": [],
+    "symbol": null,
+    "scope": "auto",
+    "max_mib": 2,
+    "dimensions": null,
+    "no_history": false
+  },
+  "source_count": 12,
+  "selected_count": 1,
+  "notes": [
+    "自动选取可达发布标签作继承候选，请核对是否实际发布。"
+  ],
+  "summary": [
+    "DFx 共 5 个场景检查项，未知 4 项。优先核对 [增量判定与证据](dfx.md)。"
+  ],
+  "generated": "2026-12-27T02:18:42.607281+00:00",
+  "cache_from": null,
+  "worktree": "未读取工作区正文",
+  "auxiliary": {
+    "trace.json": "01580ea0a14ff47b7a9773796b637cf342d326bb8fc71f77f99ee23168ef7970",
+    "changes.json": "37c6342c1550b7e419caf36b8bfbff6ebbb96b9a8fe8d42f18775d97841af789"
+  }
+}

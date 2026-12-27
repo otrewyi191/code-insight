@@ -1,0 +1,95 @@
+# Code Insight
+
+[![Build Skill ZIP](https://github.com/otrewyi191/code-insight/actions/workflows/skills.yml/badge.svg?branch=main)](https://github.com/otrewyi191/code-insight/actions/workflows/skills.yml)
+[English](README.en.md) · [使用手册](docs/usage.md) · [评审示例](examples/submit/dfx-review.md) · [数据契约](CONTRACT.md) · [变更记录](CHANGELOG.md)
+
+Code Insight 从 Java 和 Python 源码、配置及本地 Git 历史提取证据，生成中文设计初稿、4+1 架构视图、变更评审和重构建议。可以直接用 Python 运行，也可以把六个 Skill 安装给编程助手。
+
+例如，某个定时任务在站点停用时提前返回，审计切面仍然记录“成功”。[站点同步评审](examples/submit/dfx-review.md)展示了如何沿着入口、条件分支和切面追查这个问题，并区分静态证据与待确认的业务语义。
+
+## 下载与安装
+
+- **最新构建**　登录 GitHub，打开 [Build Skill ZIP](https://github.com/otrewyi191/code-insight/actions/workflows/skills.yml?query=branch%3Amain)，选择最近一次成功的 `main` 推送，在 **Artifacts** 下载 `code-insight-<版本>.zip`。运行摘要包含下载链接和 SHA-256。
+- **正式版**　推送匹配版本的标签后，[Releases](https://github.com/otrewyi191/code-insight/releases) 会提供版本包、[最新稳定版 code-insight.zip](https://github.com/otrewyi191/code-insight/releases/latest/download/code-insight.zip) 和 `SHA256SUMS.txt`。固定下载地址在首次正式发布后生效。
+- **源码**　也可以直接克隆仓库。源码包含所有运行脚本。六个独立 ZIP 在构建时生成，随完整安装包放在 `packages/` 中。
+
+将工具解压或克隆到待分析项目之外，进入包含 `run.py` 和 `install.py` 的目录。需要 Python 3.9+，推荐 3.12。差异与热点分析还需要本地 Git。脚本只用标准库，无需 API Key、JDK 或业务依赖。
+
+### 安装给编程助手
+
+将目标换成助手使用的技能目录。例如，在用户目录下安装给 Codex 使用。
+
+**Windows PowerShell**
+
+```powershell
+python -I -B install.py --dest "$HOME\.agents\skills"
+```
+
+**Linux / macOS**
+
+```bash
+python3 -I -B install.py --dest "$HOME/.agents/skills"
+```
+
+安装器保留同版本文件，发现不同内容会停止。升级前请将旧目录移出技能路径并备份。完整包需要共享目录 `_reverse_core`，请用安装器一起复制。只需一个专项时，先解压 `packages/` 下对应的 ZIP，再运行其中的 `install.py`。独立设计版和完整主技能同名，请二选一。
+
+让助手读取 [code-insight 的指令](skills/code-insight/SKILL.md)，然后试试“评审当前分支相对 main 的 DFx，只列新增风险、证据位置和待确认项”。
+
+## 用示例工程试跑
+
+命令行可直接运行。下面的命令创建一个虚构的 Java / Python 项目和本地 Git 历史，评审最近一次提交并校验报告。请使用尚不存在的示例和输出目录。在 Windows 上可将 `python3` 换为 `python` 或 `py -3`。
+
+```bash
+python3 -I -B examples/site_demo.py "../ci-sample"
+python3 -I -B run.py dfx --root "../ci-sample" --commit HEAD --out "../ci-submit"
+python3 -I -B run.py check "../ci-submit"
+```
+
+打开 `../ci-submit/index.md` 查看摘要，按 `dfx.md` 中的规则编号核对证据。`run.json` 记录实际基线、范围和跳过项。省略 `--out` 时，终端 JSON 的 `out` 字段指向新报告。
+
+### 选择分析模式
+
+| 想回答的问题 | 模式 | 技能与示例 |
+| --- | --- | --- |
+| 入口如何连接服务、表和异常处理？ | `design`、`views` | [设计与 4+1 视图](examples/result/design.md) |
+| 哪些代码存在耦合或重复？ | `quality` | [静态质量报告](examples/benefit/code-health.md) |
+| 新增和存量修改分别集中在哪些文件？ | `hotspots` | [Git 热点两榜](examples/benefit/hotspots.md) |
+| 哪些重构值得优先复核？ | `advise` | [重构建议](examples/benefit/refactor-plan.md) · [任务 JSON](examples/benefit/refactor-tasks.json) |
+| 变更或热点有哪些 DFx 风险？ | `dfx`、`hot-dfx` | [评审报告](examples/submit/dfx.md) · [11 个维度、33 条内置规则](skills/dfx-review/references/rules.md) |
+| 日志在哪一层轮转和清理？ | `logs` | [留存报告](examples/site-review/log-retention.md) |
+
+用 `full` 组合全部能力。替换项目路径后，可直接运行以下命令。
+
+```bash
+python3 -I -B run.py dfx --root "../service" --base main --rev HEAD
+python3 -I -B run.py dfx --root "../service" --worktree --dimension audit,diagnosis
+python3 -I -B run.py hotspots --root "../service" --days 180 --top 15
+python3 -I -B run.py full --root "../service" --scope all
+```
+
+脚本只读分析目标，不执行目标代码、不主动联网、不自动重构。设计意图、运行时配置和业务影响仍需复核。模型调用由宿主管理，请确认代码和报告的访问权限。详见[使用手册](docs/usage.md)、[数据契约](CONTRACT.md)和[原版验收记录](TEST-REPORT.md)。
+
+## 构建与发布
+
+[GitHub Actions 工作流](https://github.com/otrewyi191/code-insight/blob/main/.github/workflows/skills.yml) 在每次推送、拉取请求更新和手动运行时执行测试，校验示例，构建总包和六个独立包，再解压并验证安装后的入口。全部通过后上传当次构建的 ZIP。一次推送包含多个提交时，构建该次推送的最终版本。
+
+在 Git 克隆目录中复现构建。脚本读取 Git 已跟踪文件的当前内容，新增的源码需先用 `git add` 纳入跟踪。
+
+```bash
+git clone https://github.com/otrewyi191/code-insight.git
+cd code-insight
+python3 -B -m unittest discover -s tests -v
+python3 -I -B tools/build.py
+python3 -I -B tests/verify_packages.py --archive dist/code-insight.zip
+```
+
+`dist/` 包含相同内容的版本包和 `code-insight.zip`，以及外部校验清单。每个 ZIP 内另有逐文件校验清单。生成物无需提交。
+
+正式发布时更新 [VERSION](skills/_reverse_core/VERSION) 和 [CHANGELOG.md](CHANGELOG.md)，提交并推送，再推送与版本号一致的标签。例如版本为 `2.0.0` 时执行以下命令。
+
+```bash
+git tag v2.0.0
+git push origin v2.0.0
+```
+
+仅版本标签触发发布。工作流会检查标签、复核 ZIP 摘要并生成发布说明。第三方材料的来源、校验值和许可见[来源与署名](third_party/README.md)。

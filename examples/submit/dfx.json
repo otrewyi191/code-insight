@@ -1,0 +1,5351 @@
+{
+  "schema_version": "2.0.0",
+  "run_id": "20261227T021842Z-3646ed43",
+  "repo": "R-639dbf2e97",
+  "target": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+  "base": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+  "release": "1f36ac78bd1a7d3f1c36992729f94af550c513a5",
+  "dimensions": [
+    "audit",
+    "diagnosis",
+    "evolution",
+    "globalization",
+    "ipv6",
+    "operations",
+    "performance",
+    "reliability",
+    "retention",
+    "security",
+    "upgrade"
+  ],
+  "evaluated_dimensions": [
+    "audit",
+    "diagnosis",
+    "evolution",
+    "globalization",
+    "ipv6",
+    "operations",
+    "performance",
+    "reliability",
+    "retention",
+    "security",
+    "upgrade"
+  ],
+  "rule_hash": "edf65d02b691a5c1e592260a91cf07facd1bc41b7233ec7b7ba97ac99f00cf22",
+  "disabled_rules": [],
+  "rules": {
+    "DFX-AUD-001": {
+      "version": "1.0.0",
+      "name": "入口绑定到统一操作审计",
+      "source": "内置参考",
+      "dimension": "audit",
+      "mode": "自动子项"
+    },
+    "DFX-AUD-002": {
+      "version": "1.0.0",
+      "name": "操作内容与最终结果",
+      "source": "内置参考",
+      "dimension": "audit",
+      "mode": "候选提取"
+    },
+    "DFX-LOG-001": {
+      "version": "1.0.0",
+      "name": "默认日志级别可见性",
+      "source": "内置参考",
+      "dimension": "diagnosis",
+      "mode": "自动子项"
+    },
+    "DFX-LOG-002": {
+      "version": "1.0.0",
+      "name": "失败路径与根因",
+      "source": "内置参考",
+      "dimension": "diagnosis",
+      "mode": "自动子项"
+    },
+    "DFX-LOG-003": {
+      "version": "1.0.0",
+      "name": "日志量和重复打印",
+      "source": "内置参考",
+      "dimension": "diagnosis",
+      "mode": "候选提取"
+    },
+    "DFX-EVO-001": {
+      "version": "1.0.0",
+      "name": "公共机制影响面",
+      "source": "内置参考",
+      "dimension": "evolution",
+      "mode": "候选提取"
+    },
+    "DFX-EVO-002": {
+      "version": "1.0.0",
+      "name": "移除与替代路径",
+      "source": "内置参考",
+      "dimension": "evolution",
+      "mode": "自动子项"
+    },
+    "DFX-EVO-003": {
+      "version": "1.0.0",
+      "name": "扩展与多实例",
+      "source": "内置参考",
+      "dimension": "evolution",
+      "mode": "候选提取"
+    },
+    "DFX-TIME-003": {
+      "version": "1.0.0",
+      "name": "站点时间与夏令时",
+      "source": "内置参考",
+      "dimension": "globalization",
+      "mode": "自动子项"
+    },
+    "DFX-I18N-001": {
+      "version": "1.0.0",
+      "name": "资源键与占位符",
+      "source": "内置参考",
+      "dimension": "globalization",
+      "mode": "自动子项"
+    },
+    "DFX-I18N-002": {
+      "version": "1.0.0",
+      "name": "文本、编码与区域格式",
+      "source": "内置参考",
+      "dimension": "globalization",
+      "mode": "自动子项"
+    },
+    "DFX-IP-001": {
+      "version": "1.0.0",
+      "name": "地址输入、比较和去重",
+      "source": "内置参考",
+      "dimension": "ipv6",
+      "mode": "自动子项"
+    },
+    "DFX-IP-002": {
+      "version": "1.0.0",
+      "name": "地址存储与历史兼容",
+      "source": "内置参考",
+      "dimension": "ipv6",
+      "mode": "自动子项"
+    },
+    "DFX-IP-003": {
+      "version": "1.0.0",
+      "name": "连接语法与双栈",
+      "source": "内置参考",
+      "dimension": "ipv6",
+      "mode": "自动子项"
+    },
+    "DFX-OPS-001": {
+      "version": "1.0.0",
+      "name": "可观测性、健康度与可测试性",
+      "source": "内置参考",
+      "dimension": "operations",
+      "mode": "候选提取"
+    },
+    "DFX-PERF-001": {
+      "version": "1.0.0",
+      "name": "磁盘容量、临时文件和清理",
+      "source": "内置参考",
+      "dimension": "performance",
+      "mode": "候选提取"
+    },
+    "DFX-PERF-002": {
+      "version": "1.0.0",
+      "name": "批量性能和资源释放",
+      "source": "内置参考",
+      "dimension": "performance",
+      "mode": "候选提取"
+    },
+    "DFX-REL-001": {
+      "version": "1.0.0",
+      "name": "互斥、幂等和漏执行",
+      "source": "内置参考",
+      "dimension": "reliability",
+      "mode": "候选提取"
+    },
+    "DFX-REL-002": {
+      "version": "1.0.0",
+      "name": "超时、重试和失败恢复",
+      "source": "内置参考",
+      "dimension": "reliability",
+      "mode": "候选提取"
+    },
+    "DFX-REL-003": {
+      "version": "1.0.0",
+      "name": "事务与部分失败",
+      "source": "内置参考",
+      "dimension": "reliability",
+      "mode": "候选提取"
+    },
+    "DFX-RET-001": {
+      "version": "1.0.0",
+      "name": "集中留存与本地老化边界",
+      "source": "内置参考",
+      "dimension": "retention",
+      "mode": "自动子项"
+    },
+    "DFX-SEC-001": {
+      "version": "1.0.0",
+      "name": "输入与外部数据校验",
+      "source": "内置参考",
+      "dimension": "security",
+      "mode": "自动子项"
+    },
+    "DFX-SEC-002": {
+      "version": "1.0.0",
+      "name": "身份和资源权限",
+      "source": "内置参考",
+      "dimension": "security",
+      "mode": "候选提取"
+    },
+    "DFX-SEC-003": {
+      "version": "1.0.0",
+      "name": "认证与凭据生命周期",
+      "source": "内置参考",
+      "dimension": "security",
+      "mode": "候选提取"
+    },
+    "DFX-SEC-004": {
+      "version": "1.0.0",
+      "name": "用途、字段与脱敏",
+      "source": "内置参考",
+      "dimension": "security",
+      "mode": "候选提取"
+    },
+    "DFX-SEC-005": {
+      "version": "1.0.0",
+      "name": "文件和运行身份",
+      "source": "内置参考",
+      "dimension": "security",
+      "mode": "候选提取"
+    },
+    "DFX-SEC-006": {
+      "version": "1.0.0",
+      "name": "数据和命令参数边界",
+      "source": "内置参考",
+      "dimension": "security",
+      "mode": "候选提取"
+    },
+    "DFX-SEC-007": {
+      "version": "1.0.0",
+      "name": "Web 交互边界",
+      "source": "内置参考",
+      "dimension": "security",
+      "mode": "候选提取"
+    },
+    "DFX-UP-001": {
+      "version": "1.0.0",
+      "name": "历史数据与结构迁移",
+      "source": "内置参考",
+      "dimension": "upgrade",
+      "mode": "自动子项"
+    },
+    "DFX-UP-002": {
+      "version": "1.0.0",
+      "name": "旧配置继承与优先级",
+      "source": "内置参考",
+      "dimension": "upgrade",
+      "mode": "自动子项"
+    },
+    "DFX-UP-003": {
+      "version": "1.0.0",
+      "name": "契约、异常码与新旧混部",
+      "source": "内置参考",
+      "dimension": "upgrade",
+      "mode": "自动子项"
+    },
+    "DFX-UP-004": {
+      "version": "1.0.0",
+      "name": "界面与使用习惯",
+      "source": "内置参考",
+      "dimension": "upgrade",
+      "mode": "自动子项"
+    },
+    "DFX-UP-005": {
+      "version": "1.0.0",
+      "name": "回退前提",
+      "source": "内置参考",
+      "dimension": "upgrade",
+      "mode": "自动子项"
+    }
+  },
+  "changes": [
+    {
+      "id": "R-639dbf2e97-C-dda313c4d1a0",
+      "path": "db/V2__site.sql",
+      "kind": "add",
+      "old_path": "db/V2__site.sql"
+    },
+    {
+      "id": "R-639dbf2e97-C-4b7f7beb3b4e",
+      "path": "service/SiteJob.java",
+      "kind": "add",
+      "old_path": "service/SiteJob.java"
+    },
+    {
+      "id": "R-639dbf2e97-C-97e6422b7e58",
+      "path": "service/application.properties",
+      "kind": "modify",
+      "old_path": "service/application.properties"
+    },
+    {
+      "id": "R-639dbf2e97-C-8e43cf20e9ba",
+      "path": "service/messages_en.properties",
+      "kind": "add",
+      "old_path": "service/messages_en.properties"
+    },
+    {
+      "id": "R-639dbf2e97-C-b228a41ec967",
+      "path": "service/messages_zh.properties",
+      "kind": "add",
+      "old_path": "service/messages_zh.properties"
+    }
+  ],
+  "summary": {
+    "total": 66,
+    "applicable": 66,
+    "evaluated": 5,
+    "unknown": 61,
+    "unfinished": 61,
+    "by_status": {
+      "已满足": 1,
+      "部分满足": 0,
+      "未满足": 4,
+      "不适用": 0,
+      "证据不足，待确认": 61
+    },
+    "by_attribution": {
+      "本次新增缺口": 4,
+      "无法归因": 61,
+      "本次新增覆盖": 1
+    },
+    "by_dimension": {
+      "audit": 4,
+      "diagnosis": 6,
+      "globalization": 7,
+      "ipv6": 9,
+      "performance": 5,
+      "reliability": 5,
+      "security": 15,
+      "upgrade": 9,
+      "evolution": 2,
+      "operations": 2,
+      "retention": 2
+    },
+    "flagged": 4,
+    "issues": 3
+  },
+  "scenarios": [
+    {
+      "scenario_id": "R-639dbf2e97-S-261ef9738a21",
+      "change_ids": [
+        "R-639dbf2e97-C-dda313c4d1a0"
+      ],
+      "change_fact": "新增 · 表结构含非空约束",
+      "path": "db/V2__site.sql",
+      "line": 1,
+      "symbol": "<file>",
+      "language": "sql",
+      "facts": [
+        {
+          "fact": "migration",
+          "label": "迁移脚本",
+          "evidence_ids": [
+            "R-639dbf2e97-E-2abe3dd794ff"
+          ]
+        },
+        {
+          "fact": "schema",
+          "label": "表、字段或索引变更",
+          "evidence_ids": [
+            "R-639dbf2e97-E-2abe3dd794ff"
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "R-639dbf2e97-E-2abe3dd794ff"
+      ],
+      "relations": [
+        {
+          "path": "db/V2__site.sql",
+          "line": 1,
+          "symbol": "<file>",
+          "relation": "当前路径",
+          "evidence_id": "R-639dbf2e97-E-2abe3dd794ff"
+        }
+      ],
+      "scope_reasons": [
+        "直接变更"
+      ]
+    },
+    {
+      "scenario_id": "R-639dbf2e97-S-568eadb5674f",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e"
+      ],
+      "change_fact": "新增 · 异步处理、通过 SFTP 获取第三方文件",
+      "path": "service/SiteJob.java",
+      "line": 26,
+      "symbol": "SiteJob.background",
+      "language": "java",
+      "facts": [
+        {
+          "fact": "async",
+          "label": "异步任务",
+          "evidence_ids": [
+            "R-639dbf2e97-E-f736f97195fa"
+          ]
+        },
+        {
+          "fact": "external",
+          "label": "外部连接或调用",
+          "evidence_ids": [
+            "R-639dbf2e97-E-da090212e041"
+          ]
+        },
+        {
+          "fact": "file",
+          "label": "文件传输或落地",
+          "evidence_ids": [
+            "R-639dbf2e97-E-da090212e041"
+          ]
+        },
+        {
+          "fact": "log",
+          "label": "日志事件",
+          "evidence_ids": [
+            "R-639dbf2e97-E-e2e1b65dbb8c"
+          ]
+        },
+        {
+          "fact": "third",
+          "label": "第三方或他人信息获取",
+          "evidence_ids": [
+            "R-639dbf2e97-E-da090212e041"
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "R-639dbf2e97-E-f736f97195fa"
+      ],
+      "relations": [
+        {
+          "path": "service/SiteJob.java",
+          "line": 26,
+          "symbol": "SiteJob.background",
+          "relation": "当前路径",
+          "evidence_id": "R-639dbf2e97-E-f736f97195fa"
+        }
+      ],
+      "scope_reasons": [
+        "直接变更"
+      ]
+    },
+    {
+      "scenario_id": "R-639dbf2e97-S-2ece94033fb0",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e",
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-97e6422b7e58",
+        "R-639dbf2e97-C-b228a41ec967"
+      ],
+      "change_fact": "新增 · 按站点时间调度、通过 SFTP 获取第三方文件、写入或更新状态、含中止分支",
+      "path": "service/SiteJob.java",
+      "line": 9,
+      "symbol": "SiteJob.syncDaily",
+      "language": "java",
+      "facts": [
+        {
+          "fact": "address",
+          "label": "地址与端口",
+          "evidence_ids": [
+            "R-639dbf2e97-E-82e753a40c09"
+          ]
+        },
+        {
+          "fact": "audit",
+          "label": "操作审计",
+          "evidence_ids": [
+            "R-639dbf2e97-E-69fed3c4015c"
+          ]
+        },
+        {
+          "fact": "credential",
+          "label": "凭据引用",
+          "evidence_ids": [
+            "R-639dbf2e97-E-82e753a40c09"
+          ]
+        },
+        {
+          "fact": "early",
+          "label": "返回或中止分支",
+          "evidence_ids": [
+            "R-639dbf2e97-E-1e4f4fdbf660"
+          ]
+        },
+        {
+          "fact": "external",
+          "label": "外部连接或调用",
+          "evidence_ids": [
+            "R-639dbf2e97-E-82e753a40c09"
+          ]
+        },
+        {
+          "fact": "failure",
+          "label": "异常路径",
+          "evidence_ids": [
+            "R-639dbf2e97-E-8cc4045a33d5"
+          ]
+        },
+        {
+          "fact": "file",
+          "label": "文件传输或落地",
+          "evidence_ids": [
+            "R-639dbf2e97-E-7fbda18863be"
+          ]
+        },
+        {
+          "fact": "log",
+          "label": "日志事件",
+          "evidence_ids": [
+            "R-639dbf2e97-E-322ee789f893"
+          ]
+        },
+        {
+          "fact": "schedule",
+          "label": "周期调度",
+          "evidence_ids": [
+            "R-639dbf2e97-E-b27701185618"
+          ]
+        },
+        {
+          "fact": "third",
+          "label": "第三方或他人信息获取",
+          "evidence_ids": [
+            "R-639dbf2e97-E-141973504d7b"
+          ]
+        },
+        {
+          "fact": "time",
+          "label": "时区或日历时间",
+          "evidence_ids": [
+            "R-639dbf2e97-E-b27701185618"
+          ]
+        },
+        {
+          "fact": "write",
+          "label": "数据写入或状态转换",
+          "evidence_ids": [
+            "R-639dbf2e97-E-1d195c5b98ed"
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "R-639dbf2e97-E-69fed3c4015c",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-c598e364bf13",
+        "R-639dbf2e97-E-bd5a25ac707d"
+      ],
+      "relations": [
+        {
+          "path": "service/SiteJob.java",
+          "line": 9,
+          "symbol": "SiteJob.syncDaily",
+          "relation": "当前路径",
+          "evidence_id": "R-639dbf2e97-E-69fed3c4015c"
+        },
+        {
+          "path": "service/application.properties",
+          "line": 1,
+          "symbol": "<file>",
+          "relation": "显式键或表名对应",
+          "evidence_id": "R-639dbf2e97-E-ce29d8f842f2"
+        },
+        {
+          "path": "service/messages_en.properties",
+          "line": 1,
+          "symbol": "<file>",
+          "relation": "显式键或表名对应",
+          "evidence_id": "R-639dbf2e97-E-c598e364bf13"
+        },
+        {
+          "path": "service/messages_zh.properties",
+          "line": 1,
+          "symbol": "<file>",
+          "relation": "对照资源",
+          "evidence_id": "R-639dbf2e97-E-bd5a25ac707d"
+        }
+      ],
+      "scope_reasons": [
+        "直接变更"
+      ]
+    },
+    {
+      "scenario_id": "R-639dbf2e97-S-3165fcec4011",
+      "change_ids": [
+        "R-639dbf2e97-C-97e6422b7e58"
+      ],
+      "change_fact": "调整 · 地址与端口、配置键或默认值、凭据引用、时区或日历时间",
+      "path": "service/application.properties",
+      "line": 1,
+      "symbol": "<file>",
+      "language": "config",
+      "facts": [
+        {
+          "fact": "address",
+          "label": "地址与端口",
+          "evidence_ids": [
+            "R-639dbf2e97-E-07f43d86c126"
+          ]
+        },
+        {
+          "fact": "config",
+          "label": "配置键或默认值",
+          "evidence_ids": [
+            "R-639dbf2e97-E-ce29d8f842f2",
+            "R-639dbf2e97-E-410536157f1c"
+          ]
+        },
+        {
+          "fact": "credential",
+          "label": "凭据引用",
+          "evidence_ids": [
+            "R-639dbf2e97-E-7eb954a0ffcc"
+          ]
+        },
+        {
+          "fact": "time",
+          "label": "时区或日历时间",
+          "evidence_ids": [
+            "R-639dbf2e97-E-4b10d4255d85"
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "R-639dbf2e97-E-4b10d4255d85",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-410536157f1c"
+      ],
+      "relations": [
+        {
+          "path": "service/application.properties",
+          "line": 1,
+          "symbol": "<file>",
+          "relation": "当前路径",
+          "evidence_id": "R-639dbf2e97-E-ce29d8f842f2"
+        },
+        {
+          "path": "service/application.properties",
+          "line": 1,
+          "symbol": "<file>",
+          "relation": "开发基线",
+          "evidence_id": "R-639dbf2e97-E-410536157f1c"
+        }
+      ],
+      "scope_reasons": [
+        "直接变更"
+      ]
+    },
+    {
+      "scenario_id": "R-639dbf2e97-S-1f8aedff6002",
+      "change_ids": [
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-b228a41ec967"
+      ],
+      "change_fact": "新增 · 语言资源",
+      "path": "service/messages_en.properties",
+      "line": 1,
+      "symbol": "<file>",
+      "language": "config",
+      "facts": [
+        {
+          "fact": "resource",
+          "label": "语言资源",
+          "evidence_ids": [
+            "R-639dbf2e97-E-c598e364bf13"
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "R-639dbf2e97-E-c598e364bf13",
+        "R-639dbf2e97-E-bd5a25ac707d"
+      ],
+      "relations": [
+        {
+          "path": "service/messages_en.properties",
+          "line": 1,
+          "symbol": "<file>",
+          "relation": "当前路径",
+          "evidence_id": "R-639dbf2e97-E-c598e364bf13"
+        },
+        {
+          "path": "service/messages_zh.properties",
+          "line": 1,
+          "symbol": "<file>",
+          "relation": "对照资源",
+          "evidence_id": "R-639dbf2e97-E-bd5a25ac707d"
+        }
+      ],
+      "scope_reasons": [
+        "直接变更"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "status": "未满足",
+      "observed_control": "异步入口未沿用该方法注解路径，需核对主体传递与任务终态。仅对该切点作结论，网关、其他审计服务和业务适用性待核。",
+      "support_ids": [],
+      "counter_ids": [
+        "R-639dbf2e97-E-f736f97195fa",
+        "R-639dbf2e97-E-954c85cc8128"
+      ],
+      "context_ids": [
+        "R-639dbf2e97-E-7df226870bf6",
+        "R-639dbf2e97-E-954c85cc8128",
+        "R-639dbf2e97-E-6ba28afa6a24",
+        "R-639dbf2e97-E-9d00bc42635c",
+        "R-639dbf2e97-E-22df512fbd6f",
+        "R-639dbf2e97-E-700d1b34be34",
+        "R-639dbf2e97-E-d8bc55a654a3",
+        "R-639dbf2e97-E-f428d4619ebe",
+        "R-639dbf2e97-E-e4a170fa4dda"
+      ],
+      "id": "R-639dbf2e97-D-812264db83e9",
+      "scenario_id": "R-639dbf2e97-S-568eadb5674f",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e"
+      ],
+      "change_fact": "新增 · 异步处理、通过 SFTP 获取第三方文件",
+      "path": "service/SiteJob.java",
+      "line": 26,
+      "symbol": "SiteJob.background",
+      "rule_id": "DFX-AUD-001",
+      "rule_version": "1.0.0",
+      "dimension": "audit",
+      "name": "入口绑定到统一操作审计",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "async",
+        "file",
+        "third"
+      ],
+      "trigger_reason": "异步任务、文件传输或落地、第三方或他人信息获取",
+      "expected_control": "对照已加载的注解切面核实操作绑定，单独识别异步旁路",
+      "attribution": "本次新增缺口",
+      "confidence": "高",
+      "review_state": "静态子项已核对",
+      "evidence_grade": "静态直接",
+      "evidence_ids": [
+        "R-639dbf2e97-E-f736f97195fa",
+        "R-639dbf2e97-E-da090212e041",
+        "R-639dbf2e97-E-954c85cc8128",
+        "R-639dbf2e97-E-7df226870bf6",
+        "R-639dbf2e97-E-6ba28afa6a24",
+        "R-639dbf2e97-E-9d00bc42635c",
+        "R-639dbf2e97-E-22df512fbd6f",
+        "R-639dbf2e97-E-700d1b34be34",
+        "R-639dbf2e97-E-d8bc55a654a3",
+        "R-639dbf2e97-E-f428d4619ebe",
+        "R-639dbf2e97-E-e4a170fa4dda"
+      ],
+      "risk": "高",
+      "priority": "P1",
+      "impact": "重要操作无法追溯到发起者与最终结果",
+      "recommendation": "复用已验证的统一审计入口，明确系统任务和异步执行者",
+      "next_check": "核对加载范围、代理条件、精确注解匹配、proceed 和审计写入证据；直接调用另作候选",
+      "acceptance": "写操作、敏感读取、传输、任务启停、登录退出和配置变更均有可复核的绑定或等效路径",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源",
+      "issue_id": "R-639dbf2e97-F-288e588120e4"
+    },
+    {
+      "status": "未满足",
+      "observed_control": "按唯一可见默认 INFO 阈值，直接日志 0 处可见、2 处低于阈值。需确认应用绑定、环境覆盖和采集过滤。",
+      "support_ids": [],
+      "counter_ids": [
+        "R-639dbf2e97-E-322ee789f893",
+        "R-639dbf2e97-E-53d4c5e17768"
+      ],
+      "context_ids": [
+        "R-639dbf2e97-E-ce29d8f842f2"
+      ],
+      "id": "R-639dbf2e97-D-f24753a9531d",
+      "scenario_id": "R-639dbf2e97-S-2ece94033fb0",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e",
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-97e6422b7e58",
+        "R-639dbf2e97-C-b228a41ec967"
+      ],
+      "change_fact": "新增 · 按站点时间调度、通过 SFTP 获取第三方文件、写入或更新状态、含中止分支",
+      "path": "service/SiteJob.java",
+      "line": 9,
+      "symbol": "SiteJob.syncDaily",
+      "rule_id": "DFX-LOG-001",
+      "rule_version": "1.0.0",
+      "dimension": "diagnosis",
+      "name": "默认日志级别可见性",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "early",
+        "external",
+        "failure",
+        "file",
+        "log",
+        "schedule",
+        "third",
+        "write"
+      ],
+      "trigger_reason": "返回或中止分支、外部连接或调用、异常路径、文件传输或落地、日志事件、周期调度、第三方或他人信息获取、数据写入或状态转换",
+      "expected_control": "判断已知默认阈值下本方法直接日志事件可见性",
+      "attribution": "本次新增缺口",
+      "confidence": "中",
+      "review_state": "静态子项已核对",
+      "evidence_grade": "静态直接",
+      "evidence_ids": [
+        "R-639dbf2e97-E-69fed3c4015c",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-c598e364bf13",
+        "R-639dbf2e97-E-bd5a25ac707d",
+        "R-639dbf2e97-E-1e4f4fdbf660",
+        "R-639dbf2e97-E-82e753a40c09",
+        "R-639dbf2e97-E-8cc4045a33d5",
+        "R-639dbf2e97-E-7fbda18863be",
+        "R-639dbf2e97-E-322ee789f893",
+        "R-639dbf2e97-E-b27701185618",
+        "R-639dbf2e97-E-141973504d7b",
+        "R-639dbf2e97-E-1d195c5b98ed",
+        "R-639dbf2e97-E-53d4c5e17768",
+        "R-639dbf2e97-E-410536157f1c"
+      ],
+      "risk": "中",
+      "priority": "P2",
+      "impact": "线上无法从直接日志复现关键决策",
+      "recommendation": "只在关键决策或终态补充必要的 INFO、WARN 或 ERROR 事件，已有可用记录时不重复打印",
+      "next_check": "对照默认 root 阈值与本地日志级别，检查生产 profile、包级覆盖、采集和外部配置",
+      "acceptance": "默认级别下可定位关键事件且不泄露数据",
+      "baseline_status": null,
+      "baseline_evidence_ids": [
+        "R-639dbf2e97-E-410536157f1c"
+      ],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "沿用基线默认级别，新增事件在该阈值下不可见",
+      "issue_id": "R-639dbf2e97-F-2b6f3d5551fe"
+    },
+    {
+      "status": "未满足",
+      "observed_control": "所选中英文资源的显式占位符不一致，核实格式化器及参数绑定",
+      "support_ids": [],
+      "counter_ids": [
+        "R-639dbf2e97-EX-61f755e39755",
+        "R-639dbf2e97-EX-1c83551af425"
+      ],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-858c03bc8885",
+      "scenario_id": "R-639dbf2e97-S-1f8aedff6002",
+      "change_ids": [
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-b228a41ec967"
+      ],
+      "change_fact": "新增 · 语言资源",
+      "path": "service/messages_en.properties",
+      "line": 1,
+      "symbol": "<file>",
+      "rule_id": "DFX-I18N-001",
+      "rule_version": "1.0.0",
+      "dimension": "globalization",
+      "name": "资源键与占位符",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "resource"
+      ],
+      "trigger_reason": "语言资源",
+      "expected_control": "对照中英文键、占位符和回退语言",
+      "attribution": "本次新增缺口",
+      "confidence": "高",
+      "review_state": "静态子项已核对",
+      "evidence_grade": "静态直接",
+      "evidence_ids": [
+        "R-639dbf2e97-E-c598e364bf13",
+        "R-639dbf2e97-E-bd5a25ac707d",
+        "R-639dbf2e97-EX-61f755e39755",
+        "R-639dbf2e97-EX-1c83551af425"
+      ],
+      "risk": "中",
+      "priority": "P2",
+      "impact": "界面或告警可能丢失关键信息",
+      "recommendation": "两种语言共用键及参数契约，声明缺失时回退",
+      "next_check": "区分展示文本、内部日志与固定协议，逐键比对可解析的资源对",
+      "acceptance": "中英文和回退语言正确替换同一组参数",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源",
+      "issue_id": "R-639dbf2e97-F-772979c9549d"
+    },
+    {
+      "status": "未满足",
+      "observed_control": "按唯一可见默认 INFO 阈值，直接日志 0 处可见、1 处低于阈值。需确认应用绑定、环境覆盖和采集过滤。",
+      "support_ids": [],
+      "counter_ids": [
+        "R-639dbf2e97-E-e2e1b65dbb8c"
+      ],
+      "context_ids": [
+        "R-639dbf2e97-E-ce29d8f842f2"
+      ],
+      "id": "R-639dbf2e97-D-3b1279c2591a",
+      "scenario_id": "R-639dbf2e97-S-568eadb5674f",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e"
+      ],
+      "change_fact": "新增 · 异步处理、通过 SFTP 获取第三方文件",
+      "path": "service/SiteJob.java",
+      "line": 26,
+      "symbol": "SiteJob.background",
+      "rule_id": "DFX-LOG-001",
+      "rule_version": "1.0.0",
+      "dimension": "diagnosis",
+      "name": "默认日志级别可见性",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "async",
+        "external",
+        "file",
+        "log",
+        "third"
+      ],
+      "trigger_reason": "异步任务、外部连接或调用、文件传输或落地、日志事件、第三方或他人信息获取",
+      "expected_control": "判断已知默认阈值下本方法直接日志事件可见性",
+      "attribution": "本次新增缺口",
+      "confidence": "中",
+      "review_state": "静态子项已核对",
+      "evidence_grade": "静态直接",
+      "evidence_ids": [
+        "R-639dbf2e97-E-f736f97195fa",
+        "R-639dbf2e97-E-da090212e041",
+        "R-639dbf2e97-E-e2e1b65dbb8c",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-410536157f1c"
+      ],
+      "risk": "中",
+      "priority": "P2",
+      "impact": "线上无法从直接日志复现关键决策",
+      "recommendation": "只在关键决策或终态补充必要的 INFO、WARN 或 ERROR 事件，已有可用记录时不重复打印",
+      "next_check": "对照默认 root 阈值与本地日志级别，检查生产 profile、包级覆盖、采集和外部配置",
+      "acceptance": "默认级别下可定位关键事件且不泄露数据",
+      "baseline_status": null,
+      "baseline_evidence_ids": [
+        "R-639dbf2e97-E-410536157f1c"
+      ],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "沿用基线默认级别，新增事件在该阈值下不可见",
+      "issue_id": "R-639dbf2e97-F-2b6f3d5551fe"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "可见局部机制，生效和分支完整性待核。存在关联或公共实现候选，未据此确认覆盖。",
+      "support_ids": [
+        "R-639dbf2e97-E-69fed3c4015c"
+      ],
+      "counter_ids": [],
+      "context_ids": [
+        "R-639dbf2e97-E-7df226870bf6"
+      ],
+      "id": "R-639dbf2e97-D-a01f53c5dad7",
+      "scenario_id": "R-639dbf2e97-S-2ece94033fb0",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e",
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-97e6422b7e58",
+        "R-639dbf2e97-C-b228a41ec967"
+      ],
+      "change_fact": "新增 · 按站点时间调度、通过 SFTP 获取第三方文件、写入或更新状态、含中止分支",
+      "path": "service/SiteJob.java",
+      "line": 9,
+      "symbol": "SiteJob.syncDaily",
+      "rule_id": "DFX-AUD-002",
+      "rule_version": "1.0.0",
+      "dimension": "audit",
+      "name": "操作内容与最终结果",
+      "mode": "候选提取",
+      "trigger_facts": [
+        "audit",
+        "file",
+        "schedule",
+        "third",
+        "write"
+      ],
+      "trigger_reason": "操作审计、文件传输或落地、周期调度、第三方或他人信息获取、数据写入或状态转换",
+      "expected_control": "区分运行、操作与安全审计，按敏感性确认普通查询的记录要求",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-69fed3c4015c",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-c598e364bf13",
+        "R-639dbf2e97-E-bd5a25ac707d",
+        "R-639dbf2e97-E-7fbda18863be",
+        "R-639dbf2e97-E-b27701185618",
+        "R-639dbf2e97-E-141973504d7b",
+        "R-639dbf2e97-E-1d195c5b98ed",
+        "R-639dbf2e97-E-7df226870bf6"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "审计记录与业务终态不一致",
+      "recommendation": "保留操作主体与任务关联，区分已受理、成功、回滚和失败",
+      "next_check": "核对操作者、时间、来源、对象、动作、结果、失败原因、脱敏摘要、关联标识、事务提交和异步终态",
+      "acceptance": "正常、提前返回、拒绝、异常、重试和补偿均对应正确主体与最终结果",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "触发条件已定位，尚需核对端到端契约和运行材料。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-7d354f0ed30f",
+      "scenario_id": "R-639dbf2e97-S-2ece94033fb0",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e",
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-97e6422b7e58",
+        "R-639dbf2e97-C-b228a41ec967"
+      ],
+      "change_fact": "新增 · 按站点时间调度、通过 SFTP 获取第三方文件、写入或更新状态、含中止分支",
+      "path": "service/SiteJob.java",
+      "line": 9,
+      "symbol": "SiteJob.syncDaily",
+      "rule_id": "DFX-IP-001",
+      "rule_version": "1.0.0",
+      "dimension": "ipv6",
+      "name": "地址输入、比较和去重",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "address",
+        "external"
+      ],
+      "trigger_reason": "地址与端口、外部连接或调用",
+      "expected_control": "区分 IP、域名、URI、端点、前缀、Zone ID 和映射语义",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-69fed3c4015c",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-c598e364bf13",
+        "R-639dbf2e97-E-bd5a25ac707d",
+        "R-639dbf2e97-E-82e753a40c09"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "同一地址被误分或不同端点被误合并",
+      "recommendation": "按地址值比较，并保留业务需要的作用域和映射策略",
+      "next_check": "核对字段契约、值解析、比较、去重及缓存键",
+      "acceptance": "完整、压缩、大小写、作用域、映射、回环及未指定地址均按契约处理",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "触发条件已定位，尚需核对端到端契约和运行材料。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-2ac95cacd2f8",
+      "scenario_id": "R-639dbf2e97-S-2ece94033fb0",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e",
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-97e6422b7e58",
+        "R-639dbf2e97-C-b228a41ec967"
+      ],
+      "change_fact": "新增 · 按站点时间调度、通过 SFTP 获取第三方文件、写入或更新状态、含中止分支",
+      "path": "service/SiteJob.java",
+      "line": 9,
+      "symbol": "SiteJob.syncDaily",
+      "rule_id": "DFX-IP-002",
+      "rule_version": "1.0.0",
+      "dimension": "ipv6",
+      "name": "地址存储与历史兼容",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "address",
+        "external"
+      ],
+      "trigger_reason": "地址与端口、外部连接或调用",
+      "expected_control": "检查字段容量、规范文本或二进制、唯一索引和 IPv4 旧数据",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-69fed3c4015c",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-c598e364bf13",
+        "R-639dbf2e97-E-bd5a25ac707d",
+        "R-639dbf2e97-E-82e753a40c09"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "扩展地址截断或去重不一致",
+      "recommendation": "区分纯地址和带端口前缀作用域的存储契约",
+      "next_check": "追 ORM、迁移、数据库查询和展示",
+      "acceptance": "两类历史和新增地址可往返，索引与业务比较一致",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "存在连接或监听，按客户端参数约定核对端口、作用域、DNS、双栈回退",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [
+        "R-639dbf2e97-EX-f5a71b24e3ce",
+        "R-639dbf2e97-EX-80e955e93b37"
+      ],
+      "id": "R-639dbf2e97-D-66d28d4e10ba",
+      "scenario_id": "R-639dbf2e97-S-2ece94033fb0",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e",
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-97e6422b7e58",
+        "R-639dbf2e97-C-b228a41ec967"
+      ],
+      "change_fact": "新增 · 按站点时间调度、通过 SFTP 获取第三方文件、写入或更新状态、含中止分支",
+      "path": "service/SiteJob.java",
+      "line": 9,
+      "symbol": "SiteJob.syncDaily",
+      "rule_id": "DFX-IP-003",
+      "rule_version": "1.0.0",
+      "dimension": "ipv6",
+      "name": "连接语法与双栈",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "address",
+        "external"
+      ],
+      "trigger_reason": "地址与端口、外部连接或调用",
+      "expected_control": "按协议核对主机、端口、DNS、监听、双栈选择及失败回退",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-69fed3c4015c",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-c598e364bf13",
+        "R-639dbf2e97-E-bd5a25ac707d",
+        "R-639dbf2e97-E-82e753a40c09",
+        "R-639dbf2e97-EX-f5a71b24e3ce",
+        "R-639dbf2e97-EX-80e955e93b37"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "连接语法错误或单栈回退失败",
+      "recommendation": "由协议适配器处理方括号，区分直连、URI 与独立参数",
+      "next_check": "区分 URI、SSH 直连、SCP/SFTP 主机路径与库的独立 host 参数",
+      "acceptance": "分别核对直连 SSH、SSH URI、SFTP、HTTP、Socket 和连接池的参数边界",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "可见局部机制，生效和分支完整性待核。推演提前返回或中止、异常传播或捕获、未调度、跳过与执行失败、外部超时或异常结果、写入失败或状态不一致。",
+      "support_ids": [
+        "R-639dbf2e97-E-322ee789f893"
+      ],
+      "counter_ids": [],
+      "context_ids": [
+        "R-639dbf2e97-E-1e4f4fdbf660",
+        "R-639dbf2e97-E-8cc4045a33d5",
+        "R-639dbf2e97-E-b27701185618",
+        "R-639dbf2e97-E-82e753a40c09",
+        "R-639dbf2e97-E-1d195c5b98ed"
+      ],
+      "id": "R-639dbf2e97-D-57b61f5a01db",
+      "scenario_id": "R-639dbf2e97-S-2ece94033fb0",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e",
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-97e6422b7e58",
+        "R-639dbf2e97-C-b228a41ec967"
+      ],
+      "change_fact": "新增 · 按站点时间调度、通过 SFTP 获取第三方文件、写入或更新状态、含中止分支",
+      "path": "service/SiteJob.java",
+      "line": 9,
+      "symbol": "SiteJob.syncDaily",
+      "rule_id": "DFX-LOG-002",
+      "rule_version": "1.0.0",
+      "dimension": "diagnosis",
+      "name": "失败路径与根因",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "early",
+        "external",
+        "failure",
+        "file",
+        "log",
+        "schedule",
+        "third",
+        "write"
+      ],
+      "trigger_reason": "返回或中止分支、外部连接或调用、异常路径、文件传输或落地、日志事件、周期调度、第三方或他人信息获取、数据写入或状态转换",
+      "expected_control": "定位失败阶段、对象、原因、重试、最终结果与上下游关联",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-69fed3c4015c",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-c598e364bf13",
+        "R-639dbf2e97-E-bd5a25ac707d",
+        "R-639dbf2e97-E-1e4f4fdbf660",
+        "R-639dbf2e97-E-82e753a40c09",
+        "R-639dbf2e97-E-8cc4045a33d5",
+        "R-639dbf2e97-E-7fbda18863be",
+        "R-639dbf2e97-E-322ee789f893",
+        "R-639dbf2e97-E-b27701185618",
+        "R-639dbf2e97-E-141973504d7b",
+        "R-639dbf2e97-E-1d195c5b98ed"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "无法识别失败对象或区分失败阶段",
+      "recommendation": "补足缺失的脱敏对象标识、阶段、TraceId 或任务 ID、原因分类、尝试次数及终态，保留原始异常链",
+      "next_check": "回查提前返回、异常链、统一处理器、状态与超时，区分未调度和执行失败",
+      "acceptance": "分别推演外呼超时、结果异常、数据库失败、部分成功、调度缺失与状态分歧",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源",
+      "diagnostic": {
+        "branches": [
+          "提前返回或中止",
+          "异常传播或捕获",
+          "未调度、跳过与执行失败",
+          "外部超时或异常结果",
+          "写入失败或状态不一致"
+        ],
+        "branch_ids": [
+          "R-639dbf2e97-E-1e4f4fdbf660",
+          "R-639dbf2e97-E-8cc4045a33d5",
+          "R-639dbf2e97-E-b27701185618",
+          "R-639dbf2e97-E-82e753a40c09",
+          "R-639dbf2e97-E-1d195c5b98ed"
+        ],
+        "weak": [],
+        "position": "service/SiteJob.java:12 SiteJob.syncDaily",
+        "event": "关联业务终态与失败阶段，按批次统计成功和失败",
+        "fields": [
+          "脱敏对象标识",
+          "TraceId 或任务 ID",
+          "阶段",
+          "原因类别",
+          "耗时",
+          "尝试次数",
+          "最终结果"
+        ],
+        "level": "成功或受控跳过 INFO，可恢复异常 WARN，最终失败 ERROR。已有等效事件时无需重复。",
+        "forbidden": [
+          "口令",
+          "令牌",
+          "连接串",
+          "原始报文",
+          "个人数据",
+          "未脱敏参数"
+        ]
+      }
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "需补匹配链或外部材料，不能据此认定缺失。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-e807517bc9a8",
+      "scenario_id": "R-639dbf2e97-S-2ece94033fb0",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e",
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-97e6422b7e58",
+        "R-639dbf2e97-C-b228a41ec967"
+      ],
+      "change_fact": "新增 · 按站点时间调度、通过 SFTP 获取第三方文件、写入或更新状态、含中止分支",
+      "path": "service/SiteJob.java",
+      "line": 9,
+      "symbol": "SiteJob.syncDaily",
+      "rule_id": "DFX-PERF-001",
+      "rule_version": "1.0.0",
+      "dimension": "performance",
+      "name": "磁盘容量、临时文件和清理",
+      "mode": "候选提取",
+      "trigger_facts": [
+        "file"
+      ],
+      "trigger_reason": "文件传输或落地",
+      "expected_control": "核对临时目录、峰值容量、配额和异常清理",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-69fed3c4015c",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-c598e364bf13",
+        "R-639dbf2e97-E-bd5a25ac707d",
+        "R-639dbf2e97-E-7fbda18863be"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "磁盘不足导致业务受阻",
+      "recommendation": "限制并发和临时文件量，正常与失败路径都负责清理",
+      "next_check": "按批次大小、并发、解压和保留窗口核算空间",
+      "acceptance": "大文件、空间不足和中断场景下清理与告警符合约定",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "需补匹配链或外部材料，不能据此认定缺失。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-fc9d0c4676c6",
+      "scenario_id": "R-639dbf2e97-S-2ece94033fb0",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e",
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-97e6422b7e58",
+        "R-639dbf2e97-C-b228a41ec967"
+      ],
+      "change_fact": "新增 · 按站点时间调度、通过 SFTP 获取第三方文件、写入或更新状态、含中止分支",
+      "path": "service/SiteJob.java",
+      "line": 9,
+      "symbol": "SiteJob.syncDaily",
+      "rule_id": "DFX-REL-001",
+      "rule_version": "1.0.0",
+      "dimension": "reliability",
+      "name": "互斥、幂等和漏执行",
+      "mode": "候选提取",
+      "trigger_facts": [
+        "external",
+        "schedule",
+        "write"
+      ],
+      "trigger_reason": "外部连接或调用、周期调度、数据写入或状态转换",
+      "expected_control": "核对业务键、互斥、并发更新与重复投递",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-69fed3c4015c",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-c598e364bf13",
+        "R-639dbf2e97-E-bd5a25ac707d",
+        "R-639dbf2e97-E-82e753a40c09",
+        "R-639dbf2e97-E-b27701185618",
+        "R-639dbf2e97-E-1d195c5b98ed"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "重复写入或遗漏任务",
+      "recommendation": "沿用业务键去重，明确多实例竞争和补跑窗口",
+      "next_check": "追唯一约束、幂等记录、锁、确认位点及漏调度补跑",
+      "acceptance": "并发、重试、重启和补跑均符合业务次数约定",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "需补匹配链或外部材料，不能据此认定缺失。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-cd3366aafbab",
+      "scenario_id": "R-639dbf2e97-S-2ece94033fb0",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e",
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-97e6422b7e58",
+        "R-639dbf2e97-C-b228a41ec967"
+      ],
+      "change_fact": "新增 · 按站点时间调度、通过 SFTP 获取第三方文件、写入或更新状态、含中止分支",
+      "path": "service/SiteJob.java",
+      "line": 9,
+      "symbol": "SiteJob.syncDaily",
+      "rule_id": "DFX-REL-002",
+      "rule_version": "1.0.0",
+      "dimension": "reliability",
+      "name": "超时、重试和失败恢复",
+      "mode": "候选提取",
+      "trigger_facts": [
+        "external",
+        "failure",
+        "file",
+        "schedule",
+        "write"
+      ],
+      "trigger_reason": "外部连接或调用、异常路径、文件传输或落地、周期调度、数据写入或状态转换",
+      "expected_control": "核对总预算、有限重试、熔断降级及补偿",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-69fed3c4015c",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-c598e364bf13",
+        "R-639dbf2e97-E-bd5a25ac707d",
+        "R-639dbf2e97-E-82e753a40c09",
+        "R-639dbf2e97-E-8cc4045a33d5",
+        "R-639dbf2e97-E-7fbda18863be",
+        "R-639dbf2e97-E-b27701185618",
+        "R-639dbf2e97-E-1d195c5b98ed"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "线程被长期占用或部分失败未恢复",
+      "recommendation": "限制连接和读取时长，按幂等性重试并记录恢复结果",
+      "next_check": "回查客户端配置、重试边界与最终失败路径",
+      "acceptance": "慢响应、断连、部分失败与重试耗尽时可在预算内收敛",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "需补匹配链或外部材料，不能据此认定缺失。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-ec34a85f564b",
+      "scenario_id": "R-639dbf2e97-S-2ece94033fb0",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e",
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-97e6422b7e58",
+        "R-639dbf2e97-C-b228a41ec967"
+      ],
+      "change_fact": "新增 · 按站点时间调度、通过 SFTP 获取第三方文件、写入或更新状态、含中止分支",
+      "path": "service/SiteJob.java",
+      "line": 9,
+      "symbol": "SiteJob.syncDaily",
+      "rule_id": "DFX-REL-003",
+      "rule_version": "1.0.0",
+      "dimension": "reliability",
+      "name": "事务与部分失败",
+      "mode": "候选提取",
+      "trigger_facts": [
+        "write"
+      ],
+      "trigger_reason": "数据写入或状态转换",
+      "expected_control": "核对事务生效、批量原子性、状态和发送一致性",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-69fed3c4015c",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-c598e364bf13",
+        "R-639dbf2e97-E-bd5a25ac707d",
+        "R-639dbf2e97-E-1d195c5b98ed"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "状态与实际写入结果不符",
+      "recommendation": "按业务原子单元提交，保留失败恢复依据",
+      "next_check": "追代理调用、提交回滚、分批、异步发出与补偿边界",
+      "acceptance": "失败、中断、重试和补偿后数据与任务终态一致",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "需补匹配链或外部材料，不能据此认定缺失。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-86d535f37fe9",
+      "scenario_id": "R-639dbf2e97-S-2ece94033fb0",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e",
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-97e6422b7e58",
+        "R-639dbf2e97-C-b228a41ec967"
+      ],
+      "change_fact": "新增 · 按站点时间调度、通过 SFTP 获取第三方文件、写入或更新状态、含中止分支",
+      "path": "service/SiteJob.java",
+      "line": 9,
+      "symbol": "SiteJob.syncDaily",
+      "rule_id": "DFX-SEC-001",
+      "rule_version": "1.0.0",
+      "dimension": "security",
+      "name": "输入与外部数据校验",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "file",
+        "third"
+      ],
+      "trigger_reason": "文件传输或落地、第三方或他人信息获取",
+      "expected_control": "服务端执行必填、空串、类型、长度、枚举、数值边界、格式、集合规模、关联及业务校验",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-69fed3c4015c",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-c598e364bf13",
+        "R-639dbf2e97-E-bd5a25ac707d",
+        "R-639dbf2e97-E-7fbda18863be",
+        "R-639dbf2e97-E-141973504d7b"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "非法输入或返回值造成错误状态",
+      "recommendation": "复用已生效的请求与外部文件行级校验，阻止错误值进入业务状态",
+      "next_check": "追 DTO 绑定、校验组和调用次序，比较前后约束与外部响应落库路径",
+      "acceptance": "空值、边界值、超量集合与异常行均按契约处理，并报告行号",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "需补匹配链或外部材料，不能据此认定缺失。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-71ce0d2fac7c",
+      "scenario_id": "R-639dbf2e97-S-2ece94033fb0",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e",
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-97e6422b7e58",
+        "R-639dbf2e97-C-b228a41ec967"
+      ],
+      "change_fact": "新增 · 按站点时间调度、通过 SFTP 获取第三方文件、写入或更新状态、含中止分支",
+      "path": "service/SiteJob.java",
+      "line": 9,
+      "symbol": "SiteJob.syncDaily",
+      "rule_id": "DFX-SEC-002",
+      "rule_version": "1.0.0",
+      "dimension": "security",
+      "name": "身份和资源权限",
+      "mode": "候选提取",
+      "trigger_facts": [
+        "third"
+      ],
+      "trigger_reason": "第三方或他人信息获取",
+      "expected_control": "确认身份、会话、租户、角色、资源范围和访问目的",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-69fed3c4015c",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-c598e364bf13",
+        "R-639dbf2e97-E-bd5a25ac707d",
+        "R-639dbf2e97-E-141973504d7b"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "调用方可能越过职责范围",
+      "recommendation": "让公共鉴权覆盖新增路由并复用资源级授权",
+      "next_check": "核对过滤链、拦截器匹配范围、调用主体与资源归属检查",
+      "acceptance": "普通、管理、跨租户和系统任务按授权矩阵判定",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "可见局部机制，生效和分支完整性待核。存在关联或公共实现候选，未据此确认覆盖。",
+      "support_ids": [
+        "R-639dbf2e97-E-b27701185618"
+      ],
+      "counter_ids": [],
+      "context_ids": [
+        "R-639dbf2e97-E-7eb954a0ffcc"
+      ],
+      "id": "R-639dbf2e97-D-880bdec3a174",
+      "scenario_id": "R-639dbf2e97-S-2ece94033fb0",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e",
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-97e6422b7e58",
+        "R-639dbf2e97-C-b228a41ec967"
+      ],
+      "change_fact": "新增 · 按站点时间调度、通过 SFTP 获取第三方文件、写入或更新状态、含中止分支",
+      "path": "service/SiteJob.java",
+      "line": 9,
+      "symbol": "SiteJob.syncDaily",
+      "rule_id": "DFX-SEC-003",
+      "rule_version": "1.0.0",
+      "dimension": "security",
+      "name": "认证与凭据生命周期",
+      "mode": "候选提取",
+      "trigger_facts": [
+        "credential",
+        "external"
+      ],
+      "trigger_reason": "凭据引用、外部连接或调用",
+      "expected_control": "区分用户口令存储和业务连接凭据，核对获取、传输、轮换与清理",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-69fed3c4015c",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-c598e364bf13",
+        "R-639dbf2e97-E-bd5a25ac707d",
+        "R-639dbf2e97-E-82e753a40c09",
+        "R-639dbf2e97-E-b27701185618",
+        "R-639dbf2e97-E-7eb954a0ffcc"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "连接凭据暴露或轮换中断",
+      "recommendation": "使用受控凭据提供者，轮换后按约定重建连接",
+      "next_check": "追踪受控引用、证书校验、访问范围、失败清理和变更恢复",
+      "acceptance": "轮换、吊销和异常退出后仅保留必要的受控引用",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "需补匹配链或外部材料，不能据此认定缺失。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-f2b5568175bd",
+      "scenario_id": "R-639dbf2e97-S-2ece94033fb0",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e",
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-97e6422b7e58",
+        "R-639dbf2e97-C-b228a41ec967"
+      ],
+      "change_fact": "新增 · 按站点时间调度、通过 SFTP 获取第三方文件、写入或更新状态、含中止分支",
+      "path": "service/SiteJob.java",
+      "line": 9,
+      "symbol": "SiteJob.syncDaily",
+      "rule_id": "DFX-SEC-004",
+      "rule_version": "1.0.0",
+      "dimension": "security",
+      "name": "用途、字段与脱敏",
+      "mode": "候选提取",
+      "trigger_facts": [
+        "credential",
+        "failure",
+        "file",
+        "log",
+        "third"
+      ],
+      "trigger_reason": "凭据引用、异常路径、文件传输或落地、日志事件、第三方或他人信息获取",
+      "expected_control": "按业务目的最小化请求、返回值、审计、异常、缓存、临时文件和导出字段",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-69fed3c4015c",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-c598e364bf13",
+        "R-639dbf2e97-E-bd5a25ac707d",
+        "R-639dbf2e97-E-82e753a40c09",
+        "R-639dbf2e97-E-8cc4045a33d5",
+        "R-639dbf2e97-E-7fbda18863be",
+        "R-639dbf2e97-E-322ee789f893",
+        "R-639dbf2e97-E-141973504d7b"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "敏感数据传播到非必要系统",
+      "recommendation": "仅记录受控标识和分类结果，按场景裁剪数据",
+      "next_check": "核对字段白名单、脱敏顺序及异常兜底",
+      "acceptance": "各终态的输出均不含原始凭据、个人信息和完整载荷",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "可见局部机制，生效和分支完整性待核。",
+      "support_ids": [
+        "R-639dbf2e97-E-7fbda18863be"
+      ],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-5bbf208d29ea",
+      "scenario_id": "R-639dbf2e97-S-2ece94033fb0",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e",
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-97e6422b7e58",
+        "R-639dbf2e97-C-b228a41ec967"
+      ],
+      "change_fact": "新增 · 按站点时间调度、通过 SFTP 获取第三方文件、写入或更新状态、含中止分支",
+      "path": "service/SiteJob.java",
+      "line": 9,
+      "symbol": "SiteJob.syncDaily",
+      "rule_id": "DFX-SEC-005",
+      "rule_version": "1.0.0",
+      "dimension": "security",
+      "name": "文件和运行身份",
+      "mode": "候选提取",
+      "trigger_facts": [
+        "file"
+      ],
+      "trigger_reason": "文件传输或落地",
+      "expected_control": "约束属主、属组、创建权限、运行账号及后续授权",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-69fed3c4015c",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-c598e364bf13",
+        "R-639dbf2e97-E-bd5a25ac707d",
+        "R-639dbf2e97-E-7fbda18863be"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "落地数据的实际可见范围扩大",
+      "recommendation": "使用受控目录和最小权限创建临时文件并核对最终属主",
+      "next_check": "核实安全创建、复制、解压、移动、升级继承与系统默认权限",
+      "acceptance": "创建、中断、迁移和清理阶段的权限满足部署约定",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "需补匹配链或外部材料，不能据此认定缺失。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-c0c9b40d5c5c",
+      "scenario_id": "R-639dbf2e97-S-2ece94033fb0",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e",
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-97e6422b7e58",
+        "R-639dbf2e97-C-b228a41ec967"
+      ],
+      "change_fact": "新增 · 按站点时间调度、通过 SFTP 获取第三方文件、写入或更新状态、含中止分支",
+      "path": "service/SiteJob.java",
+      "line": 9,
+      "symbol": "SiteJob.syncDaily",
+      "rule_id": "DFX-SEC-006",
+      "rule_version": "1.0.0",
+      "dimension": "security",
+      "name": "数据和命令参数边界",
+      "mode": "候选提取",
+      "trigger_facts": [
+        "write"
+      ],
+      "trigger_reason": "数据写入或状态转换",
+      "expected_control": "区分固定组合与输入参与的语法构造，值参数化，动态标识受控映射，命令与参数隔离",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-69fed3c4015c",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-c598e364bf13",
+        "R-639dbf2e97-E-bd5a25ac707d",
+        "R-639dbf2e97-E-1d195c5b98ed"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "执行行为超出预期契约",
+      "recommendation": "按驱动能力绑定参数，对动态标识使用受控映射",
+      "next_check": "只读核对 ORM、驱动绑定、排序映射与进程 API 入参",
+      "acceptance": "常规与边界业务参数均作为数据处理，未支持的标识被拒绝",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "需补匹配链或外部材料，不能据此认定缺失。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-41db5a8e515c",
+      "scenario_id": "R-639dbf2e97-S-2ece94033fb0",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e",
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-97e6422b7e58",
+        "R-639dbf2e97-C-b228a41ec967"
+      ],
+      "change_fact": "新增 · 按站点时间调度、通过 SFTP 获取第三方文件、写入或更新状态、含中止分支",
+      "path": "service/SiteJob.java",
+      "line": 9,
+      "symbol": "SiteJob.syncDaily",
+      "rule_id": "DFX-SEC-007",
+      "rule_version": "1.0.0",
+      "dimension": "security",
+      "name": "Web 交互边界",
+      "mode": "候选提取",
+      "trigger_facts": [
+        "external"
+      ],
+      "trigger_reason": "外部连接或调用",
+      "expected_control": "按会话与交互方式核实跨域、CSRF、输出编码、文件类型、外呼目标与异常披露",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-69fed3c4015c",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-c598e364bf13",
+        "R-639dbf2e97-E-bd5a25ac707d",
+        "R-639dbf2e97-E-82e753a40c09"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "暴露不必要信息或放宽交互边界",
+      "recommendation": "按客户端类型收敛来源与外呼目标，统一错误映射和输出编码",
+      "next_check": "对照网关和应用路由配置，核实浏览器、服务间调用及跳转约定",
+      "acceptance": "授权来源、正常文件、错误响应与不支持的目标均符合公开契约",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "发现时区来源，确认是否按站点加载及转换。发现本地时间或周期调度，核实缺失或重复时刻采用的跳过、顺延和去重策略",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [
+        "R-639dbf2e97-EX-b6fd59b5f00c",
+        "R-639dbf2e97-EX-f139f2e95b2b"
+      ],
+      "id": "R-639dbf2e97-D-877a194db239",
+      "scenario_id": "R-639dbf2e97-S-2ece94033fb0",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e",
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-97e6422b7e58",
+        "R-639dbf2e97-C-b228a41ec967"
+      ],
+      "change_fact": "新增 · 按站点时间调度、通过 SFTP 获取第三方文件、写入或更新状态、含中止分支",
+      "path": "service/SiteJob.java",
+      "line": 9,
+      "symbol": "SiteJob.syncDaily",
+      "rule_id": "DFX-TIME-003",
+      "rule_version": "1.0.0",
+      "dimension": "globalization",
+      "name": "站点时间与夏令时",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "schedule",
+        "time"
+      ],
+      "trigger_reason": "周期调度、时区或日历时间",
+      "expected_control": "区分绝对时刻、站点自然日、时长与周期调度，核对跳时及重复时刻",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-69fed3c4015c",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-c598e364bf13",
+        "R-639dbf2e97-E-bd5a25ac707d",
+        "R-639dbf2e97-E-b27701185618",
+        "R-639dbf2e97-EX-b6fd59b5f00c",
+        "R-639dbf2e97-EX-f139f2e95b2b"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "任务可能漏执行或重复入库",
+      "recommendation": "明确缺失时刻的跳过或顺延策略，重复时刻按业务键去重",
+      "next_check": "追时区来源、客户端与数据库转换、秒毫秒及自然日边界",
+      "acceptance": "覆盖 23 或 25 小时日、跨月年、闰日及本地时间缺失或重复",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "触发条件已定位，尚需核对端到端契约和运行材料。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-4ca78e443b9d",
+      "scenario_id": "R-639dbf2e97-S-2ece94033fb0",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e",
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-97e6422b7e58",
+        "R-639dbf2e97-C-b228a41ec967"
+      ],
+      "change_fact": "新增 · 按站点时间调度、通过 SFTP 获取第三方文件、写入或更新状态、含中止分支",
+      "path": "service/SiteJob.java",
+      "line": 9,
+      "symbol": "SiteJob.syncDaily",
+      "rule_id": "DFX-UP-003",
+      "rule_version": "1.0.0",
+      "dimension": "upgrade",
+      "name": "契约、异常码与新旧混部",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "write"
+      ],
+      "trigger_reason": "数据写入或状态转换",
+      "expected_control": "核对请求响应、异常码、枚举、序列化、缓存和生产消费顺序",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "需要环境验证",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-69fed3c4015c",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-c598e364bf13",
+        "R-639dbf2e97-E-bd5a25ac707d",
+        "R-639dbf2e97-E-1d195c5b98ed"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "新旧实例不能共同读写",
+      "recommendation": "保留兼容字段和旧错误码，注明升级顺序",
+      "next_check": "对照发布版接口、读写方、旧文件及灰度矩阵",
+      "acceptance": "新旧调用与读写组合符合历史契约",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "非空约束，检查存量空值、默认值、回填顺序及写入兼容。建表或建索引线索，需独立确认新装脚本和存量升级路径",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [
+        "R-639dbf2e97-EX-96e9320d07d0",
+        "R-639dbf2e97-EX-ed2bbb6760e4"
+      ],
+      "id": "R-639dbf2e97-D-55746466ef1d",
+      "scenario_id": "R-639dbf2e97-S-261ef9738a21",
+      "change_ids": [
+        "R-639dbf2e97-C-dda313c4d1a0"
+      ],
+      "change_fact": "新增 · 表结构含非空约束",
+      "path": "db/V2__site.sql",
+      "line": 1,
+      "symbol": "<file>",
+      "rule_id": "DFX-UP-001",
+      "rule_version": "1.0.0",
+      "dimension": "upgrade",
+      "name": "历史数据与结构迁移",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "migration",
+        "schema"
+      ],
+      "trigger_reason": "迁移脚本、表、字段或索引变更",
+      "expected_control": "分别核实新装、旧表演进、回填、约束、索引、顺序和可重入",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "需要环境验证",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-2abe3dd794ff",
+        "R-639dbf2e97-EX-96e9320d07d0",
+        "R-639dbf2e97-EX-ed2bbb6760e4"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "历史数据或大表升级受阻",
+      "recommendation": "先兼容历史数据和回填，再启用约束，声明中断恢复点",
+      "next_check": "对照发布版建表、迁移、初始化、唯一冲突与历史空值",
+      "acceptance": "空库、有历史数据、大表、重复执行和中断恢复均有可核验结果",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "触发条件已定位，尚需核对端到端契约和运行材料。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-9042331c46a6",
+      "scenario_id": "R-639dbf2e97-S-261ef9738a21",
+      "change_ids": [
+        "R-639dbf2e97-C-dda313c4d1a0"
+      ],
+      "change_fact": "新增 · 表结构含非空约束",
+      "path": "db/V2__site.sql",
+      "line": 1,
+      "symbol": "<file>",
+      "rule_id": "DFX-UP-003",
+      "rule_version": "1.0.0",
+      "dimension": "upgrade",
+      "name": "契约、异常码与新旧混部",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "schema"
+      ],
+      "trigger_reason": "表、字段或索引变更",
+      "expected_control": "核对请求响应、异常码、枚举、序列化、缓存和生产消费顺序",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "需要环境验证",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-2abe3dd794ff"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "新旧实例不能共同读写",
+      "recommendation": "保留兼容字段和旧错误码，注明升级顺序",
+      "next_check": "对照发布版接口、读写方、旧文件及灰度矩阵",
+      "acceptance": "新旧调用与读写组合符合历史契约",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "触发条件已定位，尚需核对端到端契约和运行材料。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-ec150444e058",
+      "scenario_id": "R-639dbf2e97-S-261ef9738a21",
+      "change_ids": [
+        "R-639dbf2e97-C-dda313c4d1a0"
+      ],
+      "change_fact": "新增 · 表结构含非空约束",
+      "path": "db/V2__site.sql",
+      "line": 1,
+      "symbol": "<file>",
+      "rule_id": "DFX-UP-005",
+      "rule_version": "1.0.0",
+      "dimension": "upgrade",
+      "name": "回退前提",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "migration",
+        "schema"
+      ],
+      "trigger_reason": "迁移脚本、表、字段或索引变更",
+      "expected_control": "确认旧程序可读新数据、配置可恢复、不可逆边界明确",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "需要环境验证",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-2abe3dd794ff"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "升级失败后业务无法恢复",
+      "recommendation": "声明不可逆点与版本恢复前提，保留数据和配置恢复依据",
+      "next_check": "对照回退步骤、快照和新旧格式兼容性",
+      "acceptance": "中断、失败与回退时均有可核验一致性检查",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "需补匹配链或外部材料，不能据此认定缺失。存在关联或公共实现候选，未据此确认覆盖。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [
+        "R-639dbf2e97-E-7df226870bf6"
+      ],
+      "id": "R-639dbf2e97-D-d4701447e2bc",
+      "scenario_id": "R-639dbf2e97-S-568eadb5674f",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e"
+      ],
+      "change_fact": "新增 · 异步处理、通过 SFTP 获取第三方文件",
+      "path": "service/SiteJob.java",
+      "line": 26,
+      "symbol": "SiteJob.background",
+      "rule_id": "DFX-AUD-002",
+      "rule_version": "1.0.0",
+      "dimension": "audit",
+      "name": "操作内容与最终结果",
+      "mode": "候选提取",
+      "trigger_facts": [
+        "async",
+        "file",
+        "third"
+      ],
+      "trigger_reason": "异步任务、文件传输或落地、第三方或他人信息获取",
+      "expected_control": "区分运行、操作与安全审计，按敏感性确认普通查询的记录要求",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-f736f97195fa",
+        "R-639dbf2e97-E-da090212e041",
+        "R-639dbf2e97-E-7df226870bf6"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "审计记录与业务终态不一致",
+      "recommendation": "保留操作主体与任务关联，区分已受理、成功、回滚和失败",
+      "next_check": "核对操作者、时间、来源、对象、动作、结果、失败原因、脱敏摘要、关联标识、事务提交和异步终态",
+      "acceptance": "正常、提前返回、拒绝、异常、重试和补偿均对应正确主体与最终结果",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "触发条件已定位，尚需核对端到端契约和运行材料。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-5f23763e2a20",
+      "scenario_id": "R-639dbf2e97-S-568eadb5674f",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e"
+      ],
+      "change_fact": "新增 · 异步处理、通过 SFTP 获取第三方文件",
+      "path": "service/SiteJob.java",
+      "line": 26,
+      "symbol": "SiteJob.background",
+      "rule_id": "DFX-IP-001",
+      "rule_version": "1.0.0",
+      "dimension": "ipv6",
+      "name": "地址输入、比较和去重",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "external"
+      ],
+      "trigger_reason": "外部连接或调用",
+      "expected_control": "区分 IP、域名、URI、端点、前缀、Zone ID 和映射语义",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-f736f97195fa",
+        "R-639dbf2e97-E-da090212e041"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "同一地址被误分或不同端点被误合并",
+      "recommendation": "按地址值比较，并保留业务需要的作用域和映射策略",
+      "next_check": "核对字段契约、值解析、比较、去重及缓存键",
+      "acceptance": "完整、压缩、大小写、作用域、映射、回环及未指定地址均按契约处理",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "触发条件已定位，尚需核对端到端契约和运行材料。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-81bc9b0a8287",
+      "scenario_id": "R-639dbf2e97-S-568eadb5674f",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e"
+      ],
+      "change_fact": "新增 · 异步处理、通过 SFTP 获取第三方文件",
+      "path": "service/SiteJob.java",
+      "line": 26,
+      "symbol": "SiteJob.background",
+      "rule_id": "DFX-IP-002",
+      "rule_version": "1.0.0",
+      "dimension": "ipv6",
+      "name": "地址存储与历史兼容",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "external"
+      ],
+      "trigger_reason": "外部连接或调用",
+      "expected_control": "检查字段容量、规范文本或二进制、唯一索引和 IPv4 旧数据",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-f736f97195fa",
+        "R-639dbf2e97-E-da090212e041"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "扩展地址截断或去重不一致",
+      "recommendation": "区分纯地址和带端口前缀作用域的存储契约",
+      "next_check": "追 ORM、迁移、数据库查询和展示",
+      "acceptance": "两类历史和新增地址可往返，索引与业务比较一致",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "存在连接或监听，按客户端参数约定核对端口、作用域、DNS、双栈回退",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [
+        "R-639dbf2e97-EX-69c46ea28325"
+      ],
+      "id": "R-639dbf2e97-D-dc5b5eedb51d",
+      "scenario_id": "R-639dbf2e97-S-568eadb5674f",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e"
+      ],
+      "change_fact": "新增 · 异步处理、通过 SFTP 获取第三方文件",
+      "path": "service/SiteJob.java",
+      "line": 26,
+      "symbol": "SiteJob.background",
+      "rule_id": "DFX-IP-003",
+      "rule_version": "1.0.0",
+      "dimension": "ipv6",
+      "name": "连接语法与双栈",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "external"
+      ],
+      "trigger_reason": "外部连接或调用",
+      "expected_control": "按协议核对主机、端口、DNS、监听、双栈选择及失败回退",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-f736f97195fa",
+        "R-639dbf2e97-E-da090212e041",
+        "R-639dbf2e97-EX-69c46ea28325"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "连接语法错误或单栈回退失败",
+      "recommendation": "由协议适配器处理方括号，区分直连、URI 与独立参数",
+      "next_check": "区分 URI、SSH 直连、SCP/SFTP 主机路径与库的独立 host 参数",
+      "acceptance": "分别核对直连 SSH、SSH URI、SFTP、HTTP、Socket 和连接池的参数边界",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "需补匹配链或外部材料，不能据此认定缺失。推演异步未执行或执行失败、外部超时或异常结果。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [
+        "R-639dbf2e97-E-f736f97195fa",
+        "R-639dbf2e97-E-da090212e041"
+      ],
+      "id": "R-639dbf2e97-D-bc1490fe8b68",
+      "scenario_id": "R-639dbf2e97-S-568eadb5674f",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e"
+      ],
+      "change_fact": "新增 · 异步处理、通过 SFTP 获取第三方文件",
+      "path": "service/SiteJob.java",
+      "line": 26,
+      "symbol": "SiteJob.background",
+      "rule_id": "DFX-LOG-002",
+      "rule_version": "1.0.0",
+      "dimension": "diagnosis",
+      "name": "失败路径与根因",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "async",
+        "external",
+        "file",
+        "log",
+        "third"
+      ],
+      "trigger_reason": "异步任务、外部连接或调用、文件传输或落地、日志事件、第三方或他人信息获取",
+      "expected_control": "定位失败阶段、对象、原因、重试、最终结果与上下游关联",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-f736f97195fa",
+        "R-639dbf2e97-E-da090212e041",
+        "R-639dbf2e97-E-e2e1b65dbb8c"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "无法识别失败对象或区分失败阶段",
+      "recommendation": "补足缺失的脱敏对象标识、阶段、TraceId 或任务 ID、原因分类、尝试次数及终态，保留原始异常链",
+      "next_check": "回查提前返回、异常链、统一处理器、状态与超时，区分未调度和执行失败",
+      "acceptance": "分别推演外呼超时、结果异常、数据库失败、部分成功、调度缺失与状态分歧",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源",
+      "diagnostic": {
+        "branches": [
+          "异步未执行或执行失败",
+          "外部超时或异常结果"
+        ],
+        "branch_ids": [
+          "R-639dbf2e97-E-f736f97195fa",
+          "R-639dbf2e97-E-da090212e041"
+        ],
+        "weak": [],
+        "position": "service/SiteJob.java:26 SiteJob.background",
+        "event": "关联业务终态与失败阶段，按批次统计成功和失败",
+        "fields": [
+          "脱敏对象标识",
+          "TraceId 或任务 ID",
+          "阶段",
+          "原因类别",
+          "耗时",
+          "尝试次数",
+          "最终结果"
+        ],
+        "level": "成功或受控跳过 INFO，可恢复异常 WARN，最终失败 ERROR。已有等效事件时无需重复。",
+        "forbidden": [
+          "口令",
+          "令牌",
+          "连接串",
+          "原始报文",
+          "个人数据",
+          "未脱敏参数"
+        ]
+      }
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "需补匹配链或外部材料，不能据此认定缺失。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-3f36bc76a935",
+      "scenario_id": "R-639dbf2e97-S-568eadb5674f",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e"
+      ],
+      "change_fact": "新增 · 异步处理、通过 SFTP 获取第三方文件",
+      "path": "service/SiteJob.java",
+      "line": 26,
+      "symbol": "SiteJob.background",
+      "rule_id": "DFX-PERF-001",
+      "rule_version": "1.0.0",
+      "dimension": "performance",
+      "name": "磁盘容量、临时文件和清理",
+      "mode": "候选提取",
+      "trigger_facts": [
+        "file"
+      ],
+      "trigger_reason": "文件传输或落地",
+      "expected_control": "核对临时目录、峰值容量、配额和异常清理",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-f736f97195fa",
+        "R-639dbf2e97-E-da090212e041"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "磁盘不足导致业务受阻",
+      "recommendation": "限制并发和临时文件量，正常与失败路径都负责清理",
+      "next_check": "按批次大小、并发、解压和保留窗口核算空间",
+      "acceptance": "大文件、空间不足和中断场景下清理与告警符合约定",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "需补匹配链或外部材料，不能据此认定缺失。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-b2543af5f36d",
+      "scenario_id": "R-639dbf2e97-S-568eadb5674f",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e"
+      ],
+      "change_fact": "新增 · 异步处理、通过 SFTP 获取第三方文件",
+      "path": "service/SiteJob.java",
+      "line": 26,
+      "symbol": "SiteJob.background",
+      "rule_id": "DFX-REL-001",
+      "rule_version": "1.0.0",
+      "dimension": "reliability",
+      "name": "互斥、幂等和漏执行",
+      "mode": "候选提取",
+      "trigger_facts": [
+        "async",
+        "external"
+      ],
+      "trigger_reason": "异步任务、外部连接或调用",
+      "expected_control": "核对业务键、互斥、并发更新与重复投递",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-f736f97195fa",
+        "R-639dbf2e97-E-da090212e041"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "重复写入或遗漏任务",
+      "recommendation": "沿用业务键去重，明确多实例竞争和补跑窗口",
+      "next_check": "追唯一约束、幂等记录、锁、确认位点及漏调度补跑",
+      "acceptance": "并发、重试、重启和补跑均符合业务次数约定",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "需补匹配链或外部材料，不能据此认定缺失。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-081fa52f6fc3",
+      "scenario_id": "R-639dbf2e97-S-568eadb5674f",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e"
+      ],
+      "change_fact": "新增 · 异步处理、通过 SFTP 获取第三方文件",
+      "path": "service/SiteJob.java",
+      "line": 26,
+      "symbol": "SiteJob.background",
+      "rule_id": "DFX-REL-002",
+      "rule_version": "1.0.0",
+      "dimension": "reliability",
+      "name": "超时、重试和失败恢复",
+      "mode": "候选提取",
+      "trigger_facts": [
+        "async",
+        "external",
+        "file"
+      ],
+      "trigger_reason": "异步任务、外部连接或调用、文件传输或落地",
+      "expected_control": "核对总预算、有限重试、熔断降级及补偿",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-f736f97195fa",
+        "R-639dbf2e97-E-da090212e041"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "线程被长期占用或部分失败未恢复",
+      "recommendation": "限制连接和读取时长，按幂等性重试并记录恢复结果",
+      "next_check": "回查客户端配置、重试边界与最终失败路径",
+      "acceptance": "慢响应、断连、部分失败与重试耗尽时可在预算内收敛",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "需补匹配链或外部材料，不能据此认定缺失。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-5988816f9ac8",
+      "scenario_id": "R-639dbf2e97-S-568eadb5674f",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e"
+      ],
+      "change_fact": "新增 · 异步处理、通过 SFTP 获取第三方文件",
+      "path": "service/SiteJob.java",
+      "line": 26,
+      "symbol": "SiteJob.background",
+      "rule_id": "DFX-SEC-001",
+      "rule_version": "1.0.0",
+      "dimension": "security",
+      "name": "输入与外部数据校验",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "file",
+        "third"
+      ],
+      "trigger_reason": "文件传输或落地、第三方或他人信息获取",
+      "expected_control": "服务端执行必填、空串、类型、长度、枚举、数值边界、格式、集合规模、关联及业务校验",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-f736f97195fa",
+        "R-639dbf2e97-E-da090212e041"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "非法输入或返回值造成错误状态",
+      "recommendation": "复用已生效的请求与外部文件行级校验，阻止错误值进入业务状态",
+      "next_check": "追 DTO 绑定、校验组和调用次序，比较前后约束与外部响应落库路径",
+      "acceptance": "空值、边界值、超量集合与异常行均按契约处理，并报告行号",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "需补匹配链或外部材料，不能据此认定缺失。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-c0622319ff5c",
+      "scenario_id": "R-639dbf2e97-S-568eadb5674f",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e"
+      ],
+      "change_fact": "新增 · 异步处理、通过 SFTP 获取第三方文件",
+      "path": "service/SiteJob.java",
+      "line": 26,
+      "symbol": "SiteJob.background",
+      "rule_id": "DFX-SEC-002",
+      "rule_version": "1.0.0",
+      "dimension": "security",
+      "name": "身份和资源权限",
+      "mode": "候选提取",
+      "trigger_facts": [
+        "third"
+      ],
+      "trigger_reason": "第三方或他人信息获取",
+      "expected_control": "确认身份、会话、租户、角色、资源范围和访问目的",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-f736f97195fa",
+        "R-639dbf2e97-E-da090212e041"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "调用方可能越过职责范围",
+      "recommendation": "让公共鉴权覆盖新增路由并复用资源级授权",
+      "next_check": "核对过滤链、拦截器匹配范围、调用主体与资源归属检查",
+      "acceptance": "普通、管理、跨租户和系统任务按授权矩阵判定",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "需补匹配链或外部材料，不能据此认定缺失。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-bafd05aeed3e",
+      "scenario_id": "R-639dbf2e97-S-568eadb5674f",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e"
+      ],
+      "change_fact": "新增 · 异步处理、通过 SFTP 获取第三方文件",
+      "path": "service/SiteJob.java",
+      "line": 26,
+      "symbol": "SiteJob.background",
+      "rule_id": "DFX-SEC-003",
+      "rule_version": "1.0.0",
+      "dimension": "security",
+      "name": "认证与凭据生命周期",
+      "mode": "候选提取",
+      "trigger_facts": [
+        "external"
+      ],
+      "trigger_reason": "外部连接或调用",
+      "expected_control": "区分用户口令存储和业务连接凭据，核对获取、传输、轮换与清理",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-f736f97195fa",
+        "R-639dbf2e97-E-da090212e041"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "连接凭据暴露或轮换中断",
+      "recommendation": "使用受控凭据提供者，轮换后按约定重建连接",
+      "next_check": "追踪受控引用、证书校验、访问范围、失败清理和变更恢复",
+      "acceptance": "轮换、吊销和异常退出后仅保留必要的受控引用",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "需补匹配链或外部材料，不能据此认定缺失。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-7af8df747dd4",
+      "scenario_id": "R-639dbf2e97-S-568eadb5674f",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e"
+      ],
+      "change_fact": "新增 · 异步处理、通过 SFTP 获取第三方文件",
+      "path": "service/SiteJob.java",
+      "line": 26,
+      "symbol": "SiteJob.background",
+      "rule_id": "DFX-SEC-004",
+      "rule_version": "1.0.0",
+      "dimension": "security",
+      "name": "用途、字段与脱敏",
+      "mode": "候选提取",
+      "trigger_facts": [
+        "file",
+        "log",
+        "third"
+      ],
+      "trigger_reason": "文件传输或落地、日志事件、第三方或他人信息获取",
+      "expected_control": "按业务目的最小化请求、返回值、审计、异常、缓存、临时文件和导出字段",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-f736f97195fa",
+        "R-639dbf2e97-E-da090212e041",
+        "R-639dbf2e97-E-e2e1b65dbb8c"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "敏感数据传播到非必要系统",
+      "recommendation": "仅记录受控标识和分类结果，按场景裁剪数据",
+      "next_check": "核对字段白名单、脱敏顺序及异常兜底",
+      "acceptance": "各终态的输出均不含原始凭据、个人信息和完整载荷",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "需补匹配链或外部材料，不能据此认定缺失。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-87ba84955eed",
+      "scenario_id": "R-639dbf2e97-S-568eadb5674f",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e"
+      ],
+      "change_fact": "新增 · 异步处理、通过 SFTP 获取第三方文件",
+      "path": "service/SiteJob.java",
+      "line": 26,
+      "symbol": "SiteJob.background",
+      "rule_id": "DFX-SEC-005",
+      "rule_version": "1.0.0",
+      "dimension": "security",
+      "name": "文件和运行身份",
+      "mode": "候选提取",
+      "trigger_facts": [
+        "file"
+      ],
+      "trigger_reason": "文件传输或落地",
+      "expected_control": "约束属主、属组、创建权限、运行账号及后续授权",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-f736f97195fa",
+        "R-639dbf2e97-E-da090212e041"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "落地数据的实际可见范围扩大",
+      "recommendation": "使用受控目录和最小权限创建临时文件并核对最终属主",
+      "next_check": "核实安全创建、复制、解压、移动、升级继承与系统默认权限",
+      "acceptance": "创建、中断、迁移和清理阶段的权限满足部署约定",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "需补匹配链或外部材料，不能据此认定缺失。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-e41c4b491b70",
+      "scenario_id": "R-639dbf2e97-S-568eadb5674f",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e"
+      ],
+      "change_fact": "新增 · 异步处理、通过 SFTP 获取第三方文件",
+      "path": "service/SiteJob.java",
+      "line": 26,
+      "symbol": "SiteJob.background",
+      "rule_id": "DFX-SEC-007",
+      "rule_version": "1.0.0",
+      "dimension": "security",
+      "name": "Web 交互边界",
+      "mode": "候选提取",
+      "trigger_facts": [
+        "external"
+      ],
+      "trigger_reason": "外部连接或调用",
+      "expected_control": "按会话与交互方式核实跨域、CSRF、输出编码、文件类型、外呼目标与异常披露",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-f736f97195fa",
+        "R-639dbf2e97-E-da090212e041"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "暴露不必要信息或放宽交互边界",
+      "recommendation": "按客户端类型收敛来源与外呼目标，统一错误映射和输出编码",
+      "next_check": "对照网关和应用路由配置，核实浏览器、服务间调用及跳转约定",
+      "acceptance": "授权来源、正常文件、错误响应与不支持的目标均符合公开契约",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "触发条件已定位，尚需核对端到端契约和运行材料。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-5f93dd1d7980",
+      "scenario_id": "R-639dbf2e97-S-568eadb5674f",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e"
+      ],
+      "change_fact": "新增 · 异步处理、通过 SFTP 获取第三方文件",
+      "path": "service/SiteJob.java",
+      "line": 26,
+      "symbol": "SiteJob.background",
+      "rule_id": "DFX-TIME-003",
+      "rule_version": "1.0.0",
+      "dimension": "globalization",
+      "name": "站点时间与夏令时",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "async"
+      ],
+      "trigger_reason": "异步任务",
+      "expected_control": "区分绝对时刻、站点自然日、时长与周期调度，核对跳时及重复时刻",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-f736f97195fa"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "任务可能漏执行或重复入库",
+      "recommendation": "明确缺失时刻的跳过或顺延策略，重复时刻按业务键去重",
+      "next_check": "追时区来源、客户端与数据库转换、秒毫秒及自然日边界",
+      "acceptance": "覆盖 23 或 25 小时日、跨月年、闰日及本地时间缺失或重复",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "需补匹配链或外部材料，不能据此认定缺失。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-432d56bc2d02",
+      "scenario_id": "R-639dbf2e97-S-3165fcec4011",
+      "change_ids": [
+        "R-639dbf2e97-C-97e6422b7e58"
+      ],
+      "change_fact": "调整 · 地址与端口、配置键或默认值、凭据引用、时区或日历时间",
+      "path": "service/application.properties",
+      "line": 1,
+      "symbol": "<file>",
+      "rule_id": "DFX-EVO-001",
+      "rule_version": "1.0.0",
+      "dimension": "evolution",
+      "name": "公共机制影响面",
+      "mode": "候选提取",
+      "trigger_facts": [
+        "config"
+      ],
+      "trigger_reason": "配置键或默认值",
+      "expected_control": "反查存量入口和旁路，核对不同模块的配置覆盖变化",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-4b10d4255d85",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-410536157f1c"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "存量入口的行为随默认策略改变",
+      "recommendation": "保留并核对每类入口的变更前后覆盖表",
+      "next_check": "比对调用者、切点、过滤链、灰度配置与依赖注入",
+      "acceptance": "代表性存量入口和绕过路径均纳入回归范围",
+      "baseline_status": "证据不足，待确认",
+      "baseline_evidence_ids": [],
+      "baseline_observation": "需补匹配链或外部材料，不能据此认定缺失。",
+      "exposure": "存量路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "IPv6 纯地址。核对输入契约及比较规则",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [
+        "R-639dbf2e97-EX-142b43ee797f"
+      ],
+      "id": "R-639dbf2e97-D-90dc88d438dd",
+      "scenario_id": "R-639dbf2e97-S-3165fcec4011",
+      "change_ids": [
+        "R-639dbf2e97-C-97e6422b7e58"
+      ],
+      "change_fact": "调整 · 地址与端口、配置键或默认值、凭据引用、时区或日历时间",
+      "path": "service/application.properties",
+      "line": 1,
+      "symbol": "<file>",
+      "rule_id": "DFX-IP-001",
+      "rule_version": "1.0.0",
+      "dimension": "ipv6",
+      "name": "地址输入、比较和去重",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "address"
+      ],
+      "trigger_reason": "地址与端口",
+      "expected_control": "区分 IP、域名、URI、端点、前缀、Zone ID 和映射语义",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-4b10d4255d85",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-410536157f1c",
+        "R-639dbf2e97-E-07f43d86c126",
+        "R-639dbf2e97-EX-142b43ee797f"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "同一地址被误分或不同端点被误合并",
+      "recommendation": "按地址值比较，并保留业务需要的作用域和映射策略",
+      "next_check": "核对字段契约、值解析、比较、去重及缓存键",
+      "acceptance": "完整、压缩、大小写、作用域、映射、回环及未指定地址均按契约处理",
+      "baseline_status": "证据不足，待确认",
+      "baseline_evidence_ids": [],
+      "baseline_observation": "触发条件已定位，尚需核对端到端契约和运行材料。",
+      "exposure": "存量路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "触发条件已定位，尚需核对端到端契约和运行材料。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-5ae79b138472",
+      "scenario_id": "R-639dbf2e97-S-3165fcec4011",
+      "change_ids": [
+        "R-639dbf2e97-C-97e6422b7e58"
+      ],
+      "change_fact": "调整 · 地址与端口、配置键或默认值、凭据引用、时区或日历时间",
+      "path": "service/application.properties",
+      "line": 1,
+      "symbol": "<file>",
+      "rule_id": "DFX-IP-002",
+      "rule_version": "1.0.0",
+      "dimension": "ipv6",
+      "name": "地址存储与历史兼容",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "address"
+      ],
+      "trigger_reason": "地址与端口",
+      "expected_control": "检查字段容量、规范文本或二进制、唯一索引和 IPv4 旧数据",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-4b10d4255d85",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-410536157f1c",
+        "R-639dbf2e97-E-07f43d86c126"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "扩展地址截断或去重不一致",
+      "recommendation": "区分纯地址和带端口前缀作用域的存储契约",
+      "next_check": "追 ORM、迁移、数据库查询和展示",
+      "acceptance": "两类历史和新增地址可往返，索引与业务比较一致",
+      "baseline_status": "证据不足，待确认",
+      "baseline_evidence_ids": [],
+      "baseline_observation": "触发条件已定位，尚需核对端到端契约和运行材料。",
+      "exposure": "存量路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "存在连接或监听，按客户端参数约定核对端口、作用域、DNS、双栈回退",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [
+        "R-639dbf2e97-EX-98cc89050c74"
+      ],
+      "id": "R-639dbf2e97-D-8cf425a3ca6d",
+      "scenario_id": "R-639dbf2e97-S-3165fcec4011",
+      "change_ids": [
+        "R-639dbf2e97-C-97e6422b7e58"
+      ],
+      "change_fact": "调整 · 地址与端口、配置键或默认值、凭据引用、时区或日历时间",
+      "path": "service/application.properties",
+      "line": 1,
+      "symbol": "<file>",
+      "rule_id": "DFX-IP-003",
+      "rule_version": "1.0.0",
+      "dimension": "ipv6",
+      "name": "连接语法与双栈",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "address"
+      ],
+      "trigger_reason": "地址与端口",
+      "expected_control": "按协议核对主机、端口、DNS、监听、双栈选择及失败回退",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-4b10d4255d85",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-410536157f1c",
+        "R-639dbf2e97-E-07f43d86c126",
+        "R-639dbf2e97-EX-98cc89050c74"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "连接语法错误或单栈回退失败",
+      "recommendation": "由协议适配器处理方括号，区分直连、URI 与独立参数",
+      "next_check": "区分 URI、SSH 直连、SCP/SFTP 主机路径与库的独立 host 参数",
+      "acceptance": "分别核对直连 SSH、SSH URI、SFTP、HTTP、Socket 和连接池的参数边界",
+      "baseline_status": "证据不足，待确认",
+      "baseline_evidence_ids": [],
+      "baseline_observation": "触发条件已定位，尚需核对端到端契约和运行材料。",
+      "exposure": "存量路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "可见局部机制，生效和分支完整性待核。",
+      "support_ids": [
+        "R-639dbf2e97-E-7eb954a0ffcc"
+      ],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-5c21fa20cd73",
+      "scenario_id": "R-639dbf2e97-S-3165fcec4011",
+      "change_ids": [
+        "R-639dbf2e97-C-97e6422b7e58"
+      ],
+      "change_fact": "调整 · 地址与端口、配置键或默认值、凭据引用、时区或日历时间",
+      "path": "service/application.properties",
+      "line": 1,
+      "symbol": "<file>",
+      "rule_id": "DFX-SEC-003",
+      "rule_version": "1.0.0",
+      "dimension": "security",
+      "name": "认证与凭据生命周期",
+      "mode": "候选提取",
+      "trigger_facts": [
+        "credential"
+      ],
+      "trigger_reason": "凭据引用",
+      "expected_control": "区分用户口令存储和业务连接凭据，核对获取、传输、轮换与清理",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-4b10d4255d85",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-410536157f1c",
+        "R-639dbf2e97-E-7eb954a0ffcc"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "连接凭据暴露或轮换中断",
+      "recommendation": "使用受控凭据提供者，轮换后按约定重建连接",
+      "next_check": "追踪受控引用、证书校验、访问范围、失败清理和变更恢复",
+      "acceptance": "轮换、吊销和异常退出后仅保留必要的受控引用",
+      "baseline_status": "证据不足，待确认",
+      "baseline_evidence_ids": [],
+      "baseline_observation": "需补匹配链或外部材料，不能据此认定缺失。",
+      "exposure": "存量路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "需补匹配链或外部材料，不能据此认定缺失。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-cbca3240c604",
+      "scenario_id": "R-639dbf2e97-S-3165fcec4011",
+      "change_ids": [
+        "R-639dbf2e97-C-97e6422b7e58"
+      ],
+      "change_fact": "调整 · 地址与端口、配置键或默认值、凭据引用、时区或日历时间",
+      "path": "service/application.properties",
+      "line": 1,
+      "symbol": "<file>",
+      "rule_id": "DFX-SEC-004",
+      "rule_version": "1.0.0",
+      "dimension": "security",
+      "name": "用途、字段与脱敏",
+      "mode": "候选提取",
+      "trigger_facts": [
+        "credential"
+      ],
+      "trigger_reason": "凭据引用",
+      "expected_control": "按业务目的最小化请求、返回值、审计、异常、缓存、临时文件和导出字段",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-4b10d4255d85",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-410536157f1c",
+        "R-639dbf2e97-E-7eb954a0ffcc"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "敏感数据传播到非必要系统",
+      "recommendation": "仅记录受控标识和分类结果，按场景裁剪数据",
+      "next_check": "核对字段白名单、脱敏顺序及异常兜底",
+      "acceptance": "各终态的输出均不含原始凭据、个人信息和完整载荷",
+      "baseline_status": "证据不足，待确认",
+      "baseline_evidence_ids": [],
+      "baseline_observation": "需补匹配链或外部材料，不能据此认定缺失。",
+      "exposure": "存量路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "发现时区来源，确认是否按站点加载及转换",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [
+        "R-639dbf2e97-EX-d6a7f5421c88"
+      ],
+      "id": "R-639dbf2e97-D-cbdb3b28b98b",
+      "scenario_id": "R-639dbf2e97-S-3165fcec4011",
+      "change_ids": [
+        "R-639dbf2e97-C-97e6422b7e58"
+      ],
+      "change_fact": "调整 · 地址与端口、配置键或默认值、凭据引用、时区或日历时间",
+      "path": "service/application.properties",
+      "line": 1,
+      "symbol": "<file>",
+      "rule_id": "DFX-TIME-003",
+      "rule_version": "1.0.0",
+      "dimension": "globalization",
+      "name": "站点时间与夏令时",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "time"
+      ],
+      "trigger_reason": "时区或日历时间",
+      "expected_control": "区分绝对时刻、站点自然日、时长与周期调度，核对跳时及重复时刻",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-4b10d4255d85",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-410536157f1c",
+        "R-639dbf2e97-EX-d6a7f5421c88"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "任务可能漏执行或重复入库",
+      "recommendation": "明确缺失时刻的跳过或顺延策略，重复时刻按业务键去重",
+      "next_check": "追时区来源、客户端与数据库转换、秒毫秒及自然日边界",
+      "acceptance": "覆盖 23 或 25 小时日、跨月年、闰日及本地时间缺失或重复",
+      "baseline_status": "证据不足，待确认",
+      "baseline_evidence_ids": [],
+      "baseline_observation": "触发条件已定位，尚需核对端到端契约和运行材料。",
+      "exposure": "存量路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "发布版同文件未检出该键，检查缺省行为和自定义值继承",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [
+        "R-639dbf2e97-EX-72baeb9a5b78",
+        "R-639dbf2e97-EX-389c16f178a5",
+        "R-639dbf2e97-EX-f56e96a54abd",
+        "R-639dbf2e97-EX-27d0b701fe06",
+        "R-639dbf2e97-EX-5765ada6fc68",
+        "R-639dbf2e97-EX-f139f2e95b2b"
+      ],
+      "id": "R-639dbf2e97-D-d5d32b828677",
+      "scenario_id": "R-639dbf2e97-S-3165fcec4011",
+      "change_ids": [
+        "R-639dbf2e97-C-97e6422b7e58"
+      ],
+      "change_fact": "调整 · 地址与端口、配置键或默认值、凭据引用、时区或日历时间",
+      "path": "service/application.properties",
+      "line": 1,
+      "symbol": "<file>",
+      "rule_id": "DFX-UP-002",
+      "rule_version": "1.0.0",
+      "dimension": "upgrade",
+      "name": "旧配置继承与优先级",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "config"
+      ],
+      "trigger_reason": "配置键或默认值",
+      "expected_control": "保留旧配置和自定义值，明确重命名、缺失、默认及优先级",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "需要环境验证",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-4b10d4255d85",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-410536157f1c",
+        "R-639dbf2e97-EX-72baeb9a5b78",
+        "R-639dbf2e97-EX-389c16f178a5",
+        "R-639dbf2e97-EX-f56e96a54abd",
+        "R-639dbf2e97-EX-27d0b701fe06",
+        "R-639dbf2e97-EX-5765ada6fc68",
+        "R-639dbf2e97-EX-f139f2e95b2b"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "升级后行为变化或启动受阻",
+      "recommendation": "支持旧键过渡、缺省兼容和自定义值保留",
+      "next_check": "对照发布版键、部署覆盖和配置绑定",
+      "acceptance": "缺失、旧值、自定义覆盖及回退场景沿用约定行为",
+      "baseline_status": "证据不足，待确认",
+      "baseline_evidence_ids": [],
+      "baseline_observation": "触发条件已定位，尚需核对端到端契约和运行材料。",
+      "exposure": "存量路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "触发条件已定位，尚需核对端到端契约和运行材料。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-43d3033e7cf9",
+      "scenario_id": "R-639dbf2e97-S-3165fcec4011",
+      "change_ids": [
+        "R-639dbf2e97-C-97e6422b7e58"
+      ],
+      "change_fact": "调整 · 地址与端口、配置键或默认值、凭据引用、时区或日历时间",
+      "path": "service/application.properties",
+      "line": 1,
+      "symbol": "<file>",
+      "rule_id": "DFX-UP-003",
+      "rule_version": "1.0.0",
+      "dimension": "upgrade",
+      "name": "契约、异常码与新旧混部",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "config"
+      ],
+      "trigger_reason": "配置键或默认值",
+      "expected_control": "核对请求响应、异常码、枚举、序列化、缓存和生产消费顺序",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "需要环境验证",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-4b10d4255d85",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-410536157f1c"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "新旧实例不能共同读写",
+      "recommendation": "保留兼容字段和旧错误码，注明升级顺序",
+      "next_check": "对照发布版接口、读写方、旧文件及灰度矩阵",
+      "acceptance": "新旧调用与读写组合符合历史契约",
+      "baseline_status": "证据不足，待确认",
+      "baseline_evidence_ids": [],
+      "baseline_observation": "触发条件已定位，尚需核对端到端契约和运行材料。",
+      "exposure": "存量路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "触发条件已定位，尚需核对端到端契约和运行材料。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-fa6cca84177c",
+      "scenario_id": "R-639dbf2e97-S-3165fcec4011",
+      "change_ids": [
+        "R-639dbf2e97-C-97e6422b7e58"
+      ],
+      "change_fact": "调整 · 地址与端口、配置键或默认值、凭据引用、时区或日历时间",
+      "path": "service/application.properties",
+      "line": 1,
+      "symbol": "<file>",
+      "rule_id": "DFX-UP-005",
+      "rule_version": "1.0.0",
+      "dimension": "upgrade",
+      "name": "回退前提",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "config"
+      ],
+      "trigger_reason": "配置键或默认值",
+      "expected_control": "确认旧程序可读新数据、配置可恢复、不可逆边界明确",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "需要环境验证",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-4b10d4255d85",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-410536157f1c"
+      ],
+      "risk": "高",
+      "priority": "待定",
+      "impact": "升级失败后业务无法恢复",
+      "recommendation": "声明不可逆点与版本恢复前提，保留数据和配置恢复依据",
+      "next_check": "对照回退步骤、快照和新旧格式兼容性",
+      "acceptance": "中断、失败与回退时均有可核验一致性检查",
+      "baseline_status": "证据不足，待确认",
+      "baseline_evidence_ids": [],
+      "baseline_observation": "触发条件已定位，尚需核对端到端契约和运行材料。",
+      "exposure": "存量路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "需补匹配链或外部材料，不能据此认定缺失。存在关联或公共实现候选，未据此确认覆盖。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [
+        "R-639dbf2e97-E-a3780bd117d2"
+      ],
+      "id": "R-639dbf2e97-D-cb9573122523",
+      "scenario_id": "R-639dbf2e97-S-2ece94033fb0",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e",
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-97e6422b7e58",
+        "R-639dbf2e97-C-b228a41ec967"
+      ],
+      "change_fact": "新增 · 按站点时间调度、通过 SFTP 获取第三方文件、写入或更新状态、含中止分支",
+      "path": "service/SiteJob.java",
+      "line": 9,
+      "symbol": "SiteJob.syncDaily",
+      "rule_id": "DFX-EVO-003",
+      "rule_version": "1.0.0",
+      "dimension": "evolution",
+      "name": "扩展与多实例",
+      "mode": "候选提取",
+      "trigger_facts": [
+        "schedule"
+      ],
+      "trigger_reason": "周期调度",
+      "expected_control": "核对接入成本、模块边界、横向扩容与灰度",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-69fed3c4015c",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-c598e364bf13",
+        "R-639dbf2e97-E-bd5a25ac707d",
+        "R-639dbf2e97-E-b27701185618",
+        "R-639dbf2e97-E-a3780bd117d2"
+      ],
+      "risk": "中",
+      "priority": "待定",
+      "impact": "下次演进可能传播到多个模块",
+      "recommendation": "将变化约束在明确的扩展边界并兼顾旧版本",
+      "next_check": "比较类型分支和共享状态的变化范围",
+      "acceptance": "用下一类型和双实例场景核对影响点",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "触发条件已定位，尚需核对端到端契约和运行材料。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-49ffc2f953d8",
+      "scenario_id": "R-639dbf2e97-S-2ece94033fb0",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e",
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-97e6422b7e58",
+        "R-639dbf2e97-C-b228a41ec967"
+      ],
+      "change_fact": "新增 · 按站点时间调度、通过 SFTP 获取第三方文件、写入或更新状态、含中止分支",
+      "path": "service/SiteJob.java",
+      "line": 9,
+      "symbol": "SiteJob.syncDaily",
+      "rule_id": "DFX-I18N-002",
+      "rule_version": "1.0.0",
+      "dimension": "globalization",
+      "name": "文本、编码与区域格式",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "file"
+      ],
+      "trigger_reason": "文件传输或落地",
+      "expected_control": "核对 Unicode、字符与字节、编码、大小写、排序和地区格式",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-69fed3c4015c",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-c598e364bf13",
+        "R-639dbf2e97-E-bd5a25ac707d",
+        "R-639dbf2e97-E-7fbda18863be"
+      ],
+      "risk": "中",
+      "priority": "待定",
+      "impact": "跨地区数据解析或显示不同",
+      "recommendation": "显式指定文件编码和显示区域，按字段契约度量长度",
+      "next_check": "追文件输入输出、字段容量、日期数字和货币格式",
+      "acceptance": "多字节、大小写、日期和数字的往返符合契约",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "可见局部机制，生效和分支完整性待核。存在关联或公共实现候选，未据此确认覆盖。",
+      "support_ids": [
+        "R-639dbf2e97-E-53d4c5e17768"
+      ],
+      "counter_ids": [],
+      "context_ids": [
+        "R-639dbf2e97-E-c598e364bf13"
+      ],
+      "id": "R-639dbf2e97-D-856f48379989",
+      "scenario_id": "R-639dbf2e97-S-2ece94033fb0",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e",
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-97e6422b7e58",
+        "R-639dbf2e97-C-b228a41ec967"
+      ],
+      "change_fact": "新增 · 按站点时间调度、通过 SFTP 获取第三方文件、写入或更新状态、含中止分支",
+      "path": "service/SiteJob.java",
+      "line": 9,
+      "symbol": "SiteJob.syncDaily",
+      "rule_id": "DFX-LOG-003",
+      "rule_version": "1.0.0",
+      "dimension": "diagnosis",
+      "name": "日志量和重复打印",
+      "mode": "候选提取",
+      "trigger_facts": [
+        "early",
+        "failure",
+        "log"
+      ],
+      "trigger_reason": "返回或中止分支、异常路径、日志事件",
+      "expected_control": "核实批量统计、循环打印、异常重复记录与级别",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-69fed3c4015c",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-c598e364bf13",
+        "R-639dbf2e97-E-bd5a25ac707d",
+        "R-639dbf2e97-E-1e4f4fdbf660",
+        "R-639dbf2e97-E-8cc4045a33d5",
+        "R-639dbf2e97-E-322ee789f893",
+        "R-639dbf2e97-E-53d4c5e17768"
+      ],
+      "risk": "中",
+      "priority": "待定",
+      "impact": "噪声掩盖主要故障或挤占磁盘",
+      "recommendation": "保留批量成功与失败数量，限制重复堆栈和明细",
+      "next_check": "比较循环体、重试、调用方和统一处理器的事件粒度",
+      "acceptance": "按最大批量估算事件量，一次失败可关联至一条完整根因",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "需补匹配链或外部材料，不能据此认定缺失。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-bdd30dc21ca9",
+      "scenario_id": "R-639dbf2e97-S-2ece94033fb0",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e",
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-97e6422b7e58",
+        "R-639dbf2e97-C-b228a41ec967"
+      ],
+      "change_fact": "新增 · 按站点时间调度、通过 SFTP 获取第三方文件、写入或更新状态、含中止分支",
+      "path": "service/SiteJob.java",
+      "line": 9,
+      "symbol": "SiteJob.syncDaily",
+      "rule_id": "DFX-OPS-001",
+      "rule_version": "1.0.0",
+      "dimension": "operations",
+      "name": "可观测性、健康度与可测试性",
+      "mode": "候选提取",
+      "trigger_facts": [
+        "external",
+        "schedule",
+        "write"
+      ],
+      "trigger_reason": "外部连接或调用、周期调度、数据写入或状态转换",
+      "expected_control": "核对依赖隔离、场景复现、配置生效、健康检查、指标、告警和调用链",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "需要环境验证",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-69fed3c4015c",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-c598e364bf13",
+        "R-639dbf2e97-E-bd5a25ac707d",
+        "R-639dbf2e97-E-82e753a40c09",
+        "R-639dbf2e97-E-b27701185618",
+        "R-639dbf2e97-E-1d195c5b98ed"
+      ],
+      "risk": "中",
+      "priority": "待定",
+      "impact": "运维定位和场景复现困难",
+      "recommendation": "以脱敏标识连接调用、延迟、重试、健康状态及最终告警",
+      "next_check": "追客户端与调度边界、指标维度和告警路由",
+      "acceptance": "依赖异常、未调度与执行失败能分别识别，可给出隔离验证场景",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "需补匹配链或外部材料，不能据此认定缺失。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-21c0d5bd2550",
+      "scenario_id": "R-639dbf2e97-S-2ece94033fb0",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e",
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-97e6422b7e58",
+        "R-639dbf2e97-C-b228a41ec967"
+      ],
+      "change_fact": "新增 · 按站点时间调度、通过 SFTP 获取第三方文件、写入或更新状态、含中止分支",
+      "path": "service/SiteJob.java",
+      "line": 9,
+      "symbol": "SiteJob.syncDaily",
+      "rule_id": "DFX-PERF-002",
+      "rule_version": "1.0.0",
+      "dimension": "performance",
+      "name": "批量性能和资源释放",
+      "mode": "候选提取",
+      "trigger_facts": [
+        "external",
+        "write"
+      ],
+      "trigger_reason": "外部连接或调用、数据写入或状态转换",
+      "expected_control": "核对大表锁、批量与循环外呼、连接释放、内存和线程队列上界",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-69fed3c4015c",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-c598e364bf13",
+        "R-639dbf2e97-E-bd5a25ac707d",
+        "R-639dbf2e97-E-82e753a40c09",
+        "R-639dbf2e97-E-1d195c5b98ed"
+      ],
+      "risk": "中",
+      "priority": "待定",
+      "impact": "大规模下延迟和资源占用失控",
+      "recommendation": "设置分页与队列上限，在异常路径也释放资源",
+      "next_check": "追分页、批次、连接归还、索引与部署规格",
+      "acceptance": "按目标数据量列出批次、连接、队列与回收边界",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "集中平台的路由匹配、保留和删除证明待补。应用滚动不证明远端留存。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-52a0c1ad8ab8",
+      "scenario_id": "R-639dbf2e97-S-2ece94033fb0",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e",
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-97e6422b7e58",
+        "R-639dbf2e97-C-b228a41ec967"
+      ],
+      "change_fact": "新增 · 按站点时间调度、通过 SFTP 获取第三方文件、写入或更新状态、含中止分支",
+      "path": "service/SiteJob.java",
+      "line": 9,
+      "symbol": "SiteJob.syncDaily",
+      "rule_id": "DFX-RET-001",
+      "rule_version": "1.0.0",
+      "dimension": "retention",
+      "name": "集中留存与本地老化边界",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "audit",
+        "early",
+        "failure",
+        "log"
+      ],
+      "trigger_reason": "操作审计、返回或中止分支、异常路径、日志事件",
+      "expected_control": "单独核实应用、主机、容器、审计数据与外部平台留存",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "需要环境验证",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-69fed3c4015c",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-c598e364bf13",
+        "R-639dbf2e97-E-bd5a25ac707d",
+        "R-639dbf2e97-E-1e4f4fdbf660",
+        "R-639dbf2e97-E-8cc4045a33d5",
+        "R-639dbf2e97-E-322ee789f893"
+      ],
+      "risk": "中",
+      "priority": "待定",
+      "impact": "故障证据不足或空间持续增长",
+      "recommendation": "将日志路由映射到有明确时间、份数或容量限制的策略",
+      "next_check": "复用本次日志老化证据，核实写入目标、滚动、删除执行者和集中平台规则",
+      "acceptance": "按真实环境复核清理边界、失败告警和平台留存期限",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "触发条件已定位，尚需核对端到端契约和运行材料。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-b6702c03e64e",
+      "scenario_id": "R-639dbf2e97-S-1f8aedff6002",
+      "change_ids": [
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-b228a41ec967"
+      ],
+      "change_fact": "新增 · 语言资源",
+      "path": "service/messages_en.properties",
+      "line": 1,
+      "symbol": "<file>",
+      "rule_id": "DFX-I18N-002",
+      "rule_version": "1.0.0",
+      "dimension": "globalization",
+      "name": "文本、编码与区域格式",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "resource"
+      ],
+      "trigger_reason": "语言资源",
+      "expected_control": "核对 Unicode、字符与字节、编码、大小写、排序和地区格式",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-c598e364bf13",
+        "R-639dbf2e97-E-bd5a25ac707d"
+      ],
+      "risk": "中",
+      "priority": "待定",
+      "impact": "跨地区数据解析或显示不同",
+      "recommendation": "显式指定文件编码和显示区域，按字段契约度量长度",
+      "next_check": "追文件输入输出、字段容量、日期数字和货币格式",
+      "acceptance": "多字节、大小写、日期和数字的往返符合契约",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "需补匹配链或外部材料，不能据此认定缺失。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-ed8e31764c6b",
+      "scenario_id": "R-639dbf2e97-S-261ef9738a21",
+      "change_ids": [
+        "R-639dbf2e97-C-dda313c4d1a0"
+      ],
+      "change_fact": "新增 · 表结构含非空约束",
+      "path": "db/V2__site.sql",
+      "line": 1,
+      "symbol": "<file>",
+      "rule_id": "DFX-PERF-002",
+      "rule_version": "1.0.0",
+      "dimension": "performance",
+      "name": "批量性能和资源释放",
+      "mode": "候选提取",
+      "trigger_facts": [
+        "schema"
+      ],
+      "trigger_reason": "表、字段或索引变更",
+      "expected_control": "核对大表锁、批量与循环外呼、连接释放、内存和线程队列上界",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-2abe3dd794ff"
+      ],
+      "risk": "中",
+      "priority": "待定",
+      "impact": "大规模下延迟和资源占用失控",
+      "recommendation": "设置分页与队列上限，在异常路径也释放资源",
+      "next_check": "追分页、批次、连接归还、索引与部署规格",
+      "acceptance": "按目标数据量列出批次、连接、队列与回收边界",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "触发条件已定位，尚需核对端到端契约和运行材料。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-bd9379751e52",
+      "scenario_id": "R-639dbf2e97-S-261ef9738a21",
+      "change_ids": [
+        "R-639dbf2e97-C-dda313c4d1a0"
+      ],
+      "change_fact": "新增 · 表结构含非空约束",
+      "path": "db/V2__site.sql",
+      "line": 1,
+      "symbol": "<file>",
+      "rule_id": "DFX-UP-004",
+      "rule_version": "1.0.0",
+      "dimension": "upgrade",
+      "name": "界面与使用习惯",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "schema"
+      ],
+      "trigger_reason": "表、字段或索引变更",
+      "expected_control": "核对菜单、权限、操作习惯、个性化、收藏与迁移引导",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "需要环境验证",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-2abe3dd794ff"
+      ],
+      "risk": "中",
+      "priority": "待定",
+      "impact": "旧用户无法完成历史任务",
+      "recommendation": "提供兼容入口或迁移引导并保留用户偏好",
+      "next_check": "比对旧入口、前端资源和后台权限",
+      "acceptance": "从旧链接按原有权限可完成等价操作",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "触发条件已定位，尚需核对端到端契约和运行材料。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-325620d46484",
+      "scenario_id": "R-639dbf2e97-S-568eadb5674f",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e"
+      ],
+      "change_fact": "新增 · 异步处理、通过 SFTP 获取第三方文件",
+      "path": "service/SiteJob.java",
+      "line": 26,
+      "symbol": "SiteJob.background",
+      "rule_id": "DFX-I18N-002",
+      "rule_version": "1.0.0",
+      "dimension": "globalization",
+      "name": "文本、编码与区域格式",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "file"
+      ],
+      "trigger_reason": "文件传输或落地",
+      "expected_control": "核对 Unicode、字符与字节、编码、大小写、排序和地区格式",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-f736f97195fa",
+        "R-639dbf2e97-E-da090212e041"
+      ],
+      "risk": "中",
+      "priority": "待定",
+      "impact": "跨地区数据解析或显示不同",
+      "recommendation": "显式指定文件编码和显示区域，按字段契约度量长度",
+      "next_check": "追文件输入输出、字段容量、日期数字和货币格式",
+      "acceptance": "多字节、大小写、日期和数字的往返符合契约",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "需补匹配链或外部材料，不能据此认定缺失。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-5bbc53e5ad0f",
+      "scenario_id": "R-639dbf2e97-S-568eadb5674f",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e"
+      ],
+      "change_fact": "新增 · 异步处理、通过 SFTP 获取第三方文件",
+      "path": "service/SiteJob.java",
+      "line": 26,
+      "symbol": "SiteJob.background",
+      "rule_id": "DFX-LOG-003",
+      "rule_version": "1.0.0",
+      "dimension": "diagnosis",
+      "name": "日志量和重复打印",
+      "mode": "候选提取",
+      "trigger_facts": [
+        "log"
+      ],
+      "trigger_reason": "日志事件",
+      "expected_control": "核实批量统计、循环打印、异常重复记录与级别",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-f736f97195fa",
+        "R-639dbf2e97-E-e2e1b65dbb8c"
+      ],
+      "risk": "中",
+      "priority": "待定",
+      "impact": "噪声掩盖主要故障或挤占磁盘",
+      "recommendation": "保留批量成功与失败数量，限制重复堆栈和明细",
+      "next_check": "比较循环体、重试、调用方和统一处理器的事件粒度",
+      "acceptance": "按最大批量估算事件量，一次失败可关联至一条完整根因",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "需补匹配链或外部材料，不能据此认定缺失。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-f8631fcca8ac",
+      "scenario_id": "R-639dbf2e97-S-568eadb5674f",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e"
+      ],
+      "change_fact": "新增 · 异步处理、通过 SFTP 获取第三方文件",
+      "path": "service/SiteJob.java",
+      "line": 26,
+      "symbol": "SiteJob.background",
+      "rule_id": "DFX-OPS-001",
+      "rule_version": "1.0.0",
+      "dimension": "operations",
+      "name": "可观测性、健康度与可测试性",
+      "mode": "候选提取",
+      "trigger_facts": [
+        "async",
+        "external"
+      ],
+      "trigger_reason": "异步任务、外部连接或调用",
+      "expected_control": "核对依赖隔离、场景复现、配置生效、健康检查、指标、告警和调用链",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "需要环境验证",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-f736f97195fa",
+        "R-639dbf2e97-E-da090212e041"
+      ],
+      "risk": "中",
+      "priority": "待定",
+      "impact": "运维定位和场景复现困难",
+      "recommendation": "以脱敏标识连接调用、延迟、重试、健康状态及最终告警",
+      "next_check": "追客户端与调度边界、指标维度和告警路由",
+      "acceptance": "依赖异常、未调度与执行失败能分别识别，可给出隔离验证场景",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "需补匹配链或外部材料，不能据此认定缺失。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-eeae9142ad86",
+      "scenario_id": "R-639dbf2e97-S-568eadb5674f",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e"
+      ],
+      "change_fact": "新增 · 异步处理、通过 SFTP 获取第三方文件",
+      "path": "service/SiteJob.java",
+      "line": 26,
+      "symbol": "SiteJob.background",
+      "rule_id": "DFX-PERF-002",
+      "rule_version": "1.0.0",
+      "dimension": "performance",
+      "name": "批量性能和资源释放",
+      "mode": "候选提取",
+      "trigger_facts": [
+        "async",
+        "external"
+      ],
+      "trigger_reason": "异步任务、外部连接或调用",
+      "expected_control": "核对大表锁、批量与循环外呼、连接释放、内存和线程队列上界",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "候选",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-f736f97195fa",
+        "R-639dbf2e97-E-da090212e041"
+      ],
+      "risk": "中",
+      "priority": "待定",
+      "impact": "大规模下延迟和资源占用失控",
+      "recommendation": "设置分页与队列上限，在异常路径也释放资源",
+      "next_check": "追分页、批次、连接归还、索引与部署规格",
+      "acceptance": "按目标数据量列出批次、连接、队列与回收边界",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "集中平台的路由匹配、保留和删除证明待补。应用滚动不证明远端留存。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-695da3b4fa82",
+      "scenario_id": "R-639dbf2e97-S-568eadb5674f",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e"
+      ],
+      "change_fact": "新增 · 异步处理、通过 SFTP 获取第三方文件",
+      "path": "service/SiteJob.java",
+      "line": 26,
+      "symbol": "SiteJob.background",
+      "rule_id": "DFX-RET-001",
+      "rule_version": "1.0.0",
+      "dimension": "retention",
+      "name": "集中留存与本地老化边界",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "log"
+      ],
+      "trigger_reason": "日志事件",
+      "expected_control": "单独核实应用、主机、容器、审计数据与外部平台留存",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "需要环境验证",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-f736f97195fa",
+        "R-639dbf2e97-E-e2e1b65dbb8c"
+      ],
+      "risk": "中",
+      "priority": "待定",
+      "impact": "故障证据不足或空间持续增长",
+      "recommendation": "将日志路由映射到有明确时间、份数或容量限制的策略",
+      "next_check": "复用本次日志老化证据，核实写入目标、滚动、删除执行者和集中平台规则",
+      "acceptance": "按真实环境复核清理边界、失败告警和平台留存期限",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "证据不足，待确认",
+      "observed_control": "触发条件已定位，尚需核对端到端契约和运行材料。",
+      "support_ids": [],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-8438a43c61aa",
+      "scenario_id": "R-639dbf2e97-S-3165fcec4011",
+      "change_ids": [
+        "R-639dbf2e97-C-97e6422b7e58"
+      ],
+      "change_fact": "调整 · 地址与端口、配置键或默认值、凭据引用、时区或日历时间",
+      "path": "service/application.properties",
+      "line": 1,
+      "symbol": "<file>",
+      "rule_id": "DFX-UP-004",
+      "rule_version": "1.0.0",
+      "dimension": "upgrade",
+      "name": "界面与使用习惯",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "config"
+      ],
+      "trigger_reason": "配置键或默认值",
+      "expected_control": "核对菜单、权限、操作习惯、个性化、收藏与迁移引导",
+      "attribution": "无法归因",
+      "confidence": "低",
+      "review_state": "需要环境验证",
+      "evidence_grade": "静态线索",
+      "evidence_ids": [
+        "R-639dbf2e97-E-4b10d4255d85",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-410536157f1c"
+      ],
+      "risk": "中",
+      "priority": "待定",
+      "impact": "旧用户无法完成历史任务",
+      "recommendation": "提供兼容入口或迁移引导并保留用户偏好",
+      "next_check": "比对旧入口、前端资源和后台权限",
+      "acceptance": "从旧链接按原有权限可完成等价操作",
+      "baseline_status": "证据不足，待确认",
+      "baseline_evidence_ids": [],
+      "baseline_observation": "触发条件已定位，尚需核对端到端契约和运行材料。",
+      "exposure": "存量路径",
+      "root_version": "需另查公共根因来源"
+    },
+    {
+      "status": "已满足",
+      "observed_control": "入口注解与已声明的统一切面精确匹配，可见同包扫描、代理、运行期保留、放行和写入。仅确认静态绑定，运行与事务结果另核。",
+      "support_ids": [
+        "R-639dbf2e97-E-7df226870bf6",
+        "R-639dbf2e97-E-954c85cc8128",
+        "R-639dbf2e97-E-69fed3c4015c",
+        "R-639dbf2e97-E-6ba28afa6a24",
+        "R-639dbf2e97-E-9d00bc42635c",
+        "R-639dbf2e97-E-22df512fbd6f",
+        "R-639dbf2e97-E-700d1b34be34",
+        "R-639dbf2e97-E-d8bc55a654a3",
+        "R-639dbf2e97-E-f428d4619ebe",
+        "R-639dbf2e97-E-e4a170fa4dda"
+      ],
+      "counter_ids": [],
+      "context_ids": [],
+      "id": "R-639dbf2e97-D-009dc77c4818",
+      "scenario_id": "R-639dbf2e97-S-2ece94033fb0",
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e",
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-97e6422b7e58",
+        "R-639dbf2e97-C-b228a41ec967"
+      ],
+      "change_fact": "新增 · 按站点时间调度、通过 SFTP 获取第三方文件、写入或更新状态、含中止分支",
+      "path": "service/SiteJob.java",
+      "line": 9,
+      "symbol": "SiteJob.syncDaily",
+      "rule_id": "DFX-AUD-001",
+      "rule_version": "1.0.0",
+      "dimension": "audit",
+      "name": "入口绑定到统一操作审计",
+      "mode": "自动子项",
+      "trigger_facts": [
+        "audit",
+        "file",
+        "schedule",
+        "third",
+        "write"
+      ],
+      "trigger_reason": "操作审计、文件传输或落地、周期调度、第三方或他人信息获取、数据写入或状态转换",
+      "expected_control": "对照已加载的注解切面核实操作绑定，单独识别异步旁路",
+      "attribution": "本次新增覆盖",
+      "confidence": "高",
+      "review_state": "静态子项已核对",
+      "evidence_grade": "静态直接",
+      "evidence_ids": [
+        "R-639dbf2e97-E-69fed3c4015c",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-c598e364bf13",
+        "R-639dbf2e97-E-bd5a25ac707d",
+        "R-639dbf2e97-E-7fbda18863be",
+        "R-639dbf2e97-E-b27701185618",
+        "R-639dbf2e97-E-141973504d7b",
+        "R-639dbf2e97-E-1d195c5b98ed",
+        "R-639dbf2e97-E-7df226870bf6",
+        "R-639dbf2e97-E-954c85cc8128",
+        "R-639dbf2e97-E-6ba28afa6a24",
+        "R-639dbf2e97-E-9d00bc42635c",
+        "R-639dbf2e97-E-22df512fbd6f",
+        "R-639dbf2e97-E-700d1b34be34",
+        "R-639dbf2e97-E-d8bc55a654a3",
+        "R-639dbf2e97-E-f428d4619ebe",
+        "R-639dbf2e97-E-e4a170fa4dda"
+      ],
+      "risk": "高",
+      "priority": "无需整改",
+      "impact": "重要操作无法追溯到发起者与最终结果",
+      "recommendation": "复用已验证的统一审计入口，明确系统任务和异步执行者",
+      "next_check": "核对加载范围、代理条件、精确注解匹配、proceed 和审计写入证据；直接调用另作候选",
+      "acceptance": "写操作、敏感读取、传输、任务启停、登录退出和配置变更均有可复核的绑定或等效路径",
+      "baseline_status": null,
+      "baseline_evidence_ids": [],
+      "baseline_observation": null,
+      "exposure": "新增路径",
+      "root_version": "需另查公共根因来源"
+    }
+  ],
+  "evidence": {
+    "R-639dbf2e97-EX-96e9320d07d0": {
+      "id": "R-639dbf2e97-EX-96e9320d07d0",
+      "path": "db/V2__site.sql",
+      "line": 1,
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "side": "target",
+      "config_key": "",
+      "symbol": "",
+      "repo": "R-639dbf2e97"
+    },
+    "R-639dbf2e97-EX-ed2bbb6760e4": {
+      "id": "R-639dbf2e97-EX-ed2bbb6760e4",
+      "path": "db/V2__site.sql",
+      "line": 2,
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "side": "target",
+      "config_key": "",
+      "symbol": "",
+      "repo": "R-639dbf2e97"
+    },
+    "R-639dbf2e97-EX-ee27c3933efe": {
+      "id": "R-639dbf2e97-EX-ee27c3933efe",
+      "path": "service/SiteJob.java",
+      "line": 4,
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "side": "target",
+      "config_key": "",
+      "symbol": "",
+      "repo": "R-639dbf2e97"
+    },
+    "R-639dbf2e97-EX-b6fd59b5f00c": {
+      "id": "R-639dbf2e97-EX-b6fd59b5f00c",
+      "path": "service/SiteJob.java",
+      "line": 10,
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "side": "target",
+      "config_key": "",
+      "symbol": "",
+      "repo": "R-639dbf2e97"
+    },
+    "R-639dbf2e97-EX-f5a71b24e3ce": {
+      "id": "R-639dbf2e97-EX-f5a71b24e3ce",
+      "path": "service/SiteJob.java",
+      "line": 15,
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "side": "target",
+      "config_key": "",
+      "symbol": "",
+      "repo": "R-639dbf2e97"
+    },
+    "R-639dbf2e97-EX-80e955e93b37": {
+      "id": "R-639dbf2e97-EX-80e955e93b37",
+      "path": "service/SiteJob.java",
+      "line": 16,
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "side": "target",
+      "config_key": "",
+      "symbol": "",
+      "repo": "R-639dbf2e97"
+    },
+    "R-639dbf2e97-EX-69c46ea28325": {
+      "id": "R-639dbf2e97-EX-69c46ea28325",
+      "path": "service/SiteJob.java",
+      "line": 28,
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "side": "target",
+      "config_key": "",
+      "symbol": "",
+      "repo": "R-639dbf2e97"
+    },
+    "R-639dbf2e97-EX-d6a7f5421c88": {
+      "id": "R-639dbf2e97-EX-d6a7f5421c88",
+      "path": "service/application.properties",
+      "line": 3,
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "side": "target",
+      "config_key": "",
+      "symbol": "",
+      "repo": "R-639dbf2e97"
+    },
+    "R-639dbf2e97-EX-142b43ee797f": {
+      "id": "R-639dbf2e97-EX-142b43ee797f",
+      "path": "service/application.properties",
+      "line": 4,
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "side": "target",
+      "config_key": "",
+      "symbol": "",
+      "repo": "R-639dbf2e97"
+    },
+    "R-639dbf2e97-EX-98cc89050c74": {
+      "id": "R-639dbf2e97-EX-98cc89050c74",
+      "path": "service/application.properties",
+      "line": 8,
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "side": "target",
+      "config_key": "",
+      "symbol": "",
+      "repo": "R-639dbf2e97"
+    },
+    "R-639dbf2e97-EX-72baeb9a5b78": {
+      "id": "R-639dbf2e97-EX-72baeb9a5b78",
+      "path": "service/application.properties",
+      "line": 6,
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "side": "target",
+      "config_key": "site.downloadDir",
+      "symbol": "",
+      "repo": "R-639dbf2e97"
+    },
+    "R-639dbf2e97-EX-389c16f178a5": {
+      "id": "R-639dbf2e97-EX-389c16f178a5",
+      "path": "service/application.properties",
+      "line": 4,
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "side": "target",
+      "config_key": "site.host",
+      "symbol": "",
+      "repo": "R-639dbf2e97"
+    },
+    "R-639dbf2e97-EX-f56e96a54abd": {
+      "id": "R-639dbf2e97-EX-f56e96a54abd",
+      "path": "service/application.properties",
+      "line": 7,
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "side": "target",
+      "config_key": "受保护键",
+      "symbol": "",
+      "repo": "R-639dbf2e97"
+    },
+    "R-639dbf2e97-EX-27d0b701fe06": {
+      "id": "R-639dbf2e97-EX-27d0b701fe06",
+      "path": "service/application.properties",
+      "line": 5,
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "side": "target",
+      "config_key": "site.port",
+      "symbol": "",
+      "repo": "R-639dbf2e97"
+    },
+    "R-639dbf2e97-EX-5765ada6fc68": {
+      "id": "R-639dbf2e97-EX-5765ada6fc68",
+      "path": "service/application.properties",
+      "line": 8,
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "side": "target",
+      "config_key": "site.protocol",
+      "symbol": "",
+      "repo": "R-639dbf2e97"
+    },
+    "R-639dbf2e97-EX-f139f2e95b2b": {
+      "id": "R-639dbf2e97-EX-f139f2e95b2b",
+      "path": "service/application.properties",
+      "line": 3,
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "side": "target",
+      "config_key": "site.timezone",
+      "symbol": "",
+      "repo": "R-639dbf2e97"
+    },
+    "R-639dbf2e97-EX-61f755e39755": {
+      "id": "R-639dbf2e97-EX-61f755e39755",
+      "path": "service/messages_en.properties",
+      "line": 1,
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "side": "target",
+      "config_key": "sync.failed",
+      "symbol": "",
+      "repo": "R-639dbf2e97"
+    },
+    "R-639dbf2e97-EX-1c83551af425": {
+      "id": "R-639dbf2e97-EX-1c83551af425",
+      "path": "service/messages_zh.properties",
+      "line": 1,
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "side": "target",
+      "config_key": "sync.failed",
+      "symbol": "",
+      "repo": "R-639dbf2e97"
+    },
+    "R-639dbf2e97-EX-d3e8a9a068f7": {
+      "id": "R-639dbf2e97-EX-d3e8a9a068f7",
+      "path": "db/V1__history.sql",
+      "line": 1,
+      "version": "1f36ac78bd1a7d3f1c36992729f94af550c513a5",
+      "side": "release",
+      "config_key": "",
+      "symbol": "",
+      "repo": "R-639dbf2e97"
+    },
+    "R-639dbf2e97-EX-b1bfd4aebf2f": {
+      "id": "R-639dbf2e97-EX-b1bfd4aebf2f",
+      "path": "db/V1__history.sql",
+      "line": 1,
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "side": "target",
+      "config_key": "",
+      "symbol": "",
+      "repo": "R-639dbf2e97"
+    },
+    "R-639dbf2e97-EX-18c51ffa506b": {
+      "id": "R-639dbf2e97-EX-18c51ffa506b",
+      "path": "service/application.properties",
+      "line": 1,
+      "version": "1f36ac78bd1a7d3f1c36992729f94af550c513a5",
+      "side": "release",
+      "config_key": "",
+      "symbol": "",
+      "repo": "R-639dbf2e97"
+    },
+    "R-639dbf2e97-EX-9cf8befc66da": {
+      "id": "R-639dbf2e97-EX-9cf8befc66da",
+      "path": "service/application.properties",
+      "line": 1,
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "side": "target",
+      "config_key": "",
+      "symbol": "",
+      "repo": "R-639dbf2e97"
+    },
+    "R-639dbf2e97-E-2abe3dd794ff": {
+      "id": "R-639dbf2e97-E-2abe3dd794ff",
+      "path": "db/V2__site.sql",
+      "line": 1,
+      "symbol": "<file>",
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "repo": "R-639dbf2e97",
+      "side": "target",
+      "config_key": "",
+      "observations": [
+        "当前路径",
+        "迁移脚本",
+        "表、字段或索引变更",
+        "当前变更行"
+      ]
+    },
+    "R-639dbf2e97-E-f736f97195fa": {
+      "id": "R-639dbf2e97-E-f736f97195fa",
+      "path": "service/SiteJob.java",
+      "line": 26,
+      "symbol": "SiteJob.background",
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "repo": "R-639dbf2e97",
+      "side": "target",
+      "config_key": "",
+      "observations": [
+        "当前路径",
+        "异步任务",
+        "当前变更行",
+        "未命中当前已知切点的声明",
+        "异步未执行或执行失败"
+      ]
+    },
+    "R-639dbf2e97-E-da090212e041": {
+      "id": "R-639dbf2e97-E-da090212e041",
+      "path": "service/SiteJob.java",
+      "line": 28,
+      "symbol": "SiteJob.background",
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "repo": "R-639dbf2e97",
+      "side": "target",
+      "config_key": "",
+      "observations": [
+        "外部连接或调用",
+        "文件传输或落地",
+        "第三方或他人信息获取",
+        "外部超时或异常结果"
+      ]
+    },
+    "R-639dbf2e97-E-e2e1b65dbb8c": {
+      "id": "R-639dbf2e97-E-e2e1b65dbb8c",
+      "path": "service/SiteJob.java",
+      "line": 29,
+      "symbol": "SiteJob.background",
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "repo": "R-639dbf2e97",
+      "side": "target",
+      "config_key": "",
+      "observations": [
+        "日志事件",
+        "DEBUG 级事件"
+      ]
+    },
+    "R-639dbf2e97-E-7df226870bf6": {
+      "id": "R-639dbf2e97-E-7df226870bf6",
+      "path": "service/AuditAspect.java",
+      "line": 2,
+      "symbol": "<file>",
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "repo": "R-639dbf2e97",
+      "side": "target",
+      "config_key": "",
+      "observations": [
+        "发现切面类，单独不足以证明生效",
+        "公共机制候选，未证明覆盖该入口"
+      ]
+    },
+    "R-639dbf2e97-E-954c85cc8128": {
+      "id": "R-639dbf2e97-E-954c85cc8128",
+      "path": "service/AuditAspect.java",
+      "line": 8,
+      "symbol": "AuditAspect.trace",
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "repo": "R-639dbf2e97",
+      "side": "target",
+      "config_key": "",
+      "observations": [
+        "精确方法注解切点"
+      ]
+    },
+    "R-639dbf2e97-E-6ba28afa6a24": {
+      "id": "R-639dbf2e97-E-6ba28afa6a24",
+      "path": "service/AuditAspect.java",
+      "line": 3,
+      "symbol": "<file>",
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "repo": "R-639dbf2e97",
+      "side": "target",
+      "config_key": "",
+      "observations": [
+        "切面容器注册"
+      ]
+    },
+    "R-639dbf2e97-E-9d00bc42635c": {
+      "id": "R-639dbf2e97-E-9d00bc42635c",
+      "path": "service/SiteJob.java",
+      "line": 2,
+      "symbol": "<file>",
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "repo": "R-639dbf2e97",
+      "side": "target",
+      "config_key": "",
+      "observations": [
+        "入口容器注册"
+      ]
+    },
+    "R-639dbf2e97-E-22df512fbd6f": {
+      "id": "R-639dbf2e97-E-22df512fbd6f",
+      "path": "service/App.java",
+      "line": 2,
+      "symbol": "<file>",
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "repo": "R-639dbf2e97",
+      "side": "target",
+      "config_key": "",
+      "observations": [
+        "包扫描入口"
+      ]
+    },
+    "R-639dbf2e97-E-700d1b34be34": {
+      "id": "R-639dbf2e97-E-700d1b34be34",
+      "path": "service/App.java",
+      "line": 3,
+      "symbol": "<file>",
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "repo": "R-639dbf2e97",
+      "side": "target",
+      "config_key": "",
+      "observations": [
+        "静态代理开关"
+      ]
+    },
+    "R-639dbf2e97-E-d8bc55a654a3": {
+      "id": "R-639dbf2e97-E-d8bc55a654a3",
+      "path": "service/Audited.java",
+      "line": 2,
+      "symbol": "<file>",
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "repo": "R-639dbf2e97",
+      "side": "target",
+      "config_key": "",
+      "observations": [
+        "注解运行期保留"
+      ]
+    },
+    "R-639dbf2e97-E-f428d4619ebe": {
+      "id": "R-639dbf2e97-E-f428d4619ebe",
+      "path": "service/AuditAspect.java",
+      "line": 12,
+      "symbol": "AuditAspect.trace",
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "repo": "R-639dbf2e97",
+      "side": "target",
+      "config_key": "",
+      "observations": [
+        "审计写入"
+      ]
+    },
+    "R-639dbf2e97-E-e4a170fa4dda": {
+      "id": "R-639dbf2e97-E-e4a170fa4dda",
+      "path": "service/AuditAspect.java",
+      "line": 11,
+      "symbol": "AuditAspect.trace",
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "repo": "R-639dbf2e97",
+      "side": "target",
+      "config_key": "",
+      "observations": [
+        "调用目标"
+      ]
+    },
+    "R-639dbf2e97-E-ce29d8f842f2": {
+      "id": "R-639dbf2e97-E-ce29d8f842f2",
+      "path": "service/application.properties",
+      "line": 1,
+      "symbol": "<file>",
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "repo": "R-639dbf2e97",
+      "side": "target",
+      "config_key": "logging.level.root",
+      "observations": [
+        "默认日志阈值 INFO",
+        "显式键或表名对应",
+        "当前路径",
+        "配置键或默认值"
+      ]
+    },
+    "R-639dbf2e97-E-410536157f1c": {
+      "id": "R-639dbf2e97-E-410536157f1c",
+      "path": "service/application.properties",
+      "line": 1,
+      "symbol": "<file>",
+      "version": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+      "repo": "R-639dbf2e97",
+      "side": "base",
+      "config_key": "logging.level.root",
+      "observations": [
+        "原有默认日志级别 INFO",
+        "开发基线",
+        "配置键或默认值"
+      ]
+    },
+    "R-639dbf2e97-E-69fed3c4015c": {
+      "id": "R-639dbf2e97-E-69fed3c4015c",
+      "path": "service/SiteJob.java",
+      "line": 9,
+      "symbol": "SiteJob.syncDaily",
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "repo": "R-639dbf2e97",
+      "side": "target",
+      "config_key": "",
+      "observations": [
+        "当前路径",
+        "操作审计",
+        "当前变更行",
+        "入口注解文字对应",
+        "本地或关联机制线索，需核对生效路径"
+      ]
+    },
+    "R-639dbf2e97-E-82e753a40c09": {
+      "id": "R-639dbf2e97-E-82e753a40c09",
+      "path": "service/SiteJob.java",
+      "line": 15,
+      "symbol": "SiteJob.syncDaily",
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "repo": "R-639dbf2e97",
+      "side": "target",
+      "config_key": "",
+      "observations": [
+        "地址与端口",
+        "凭据引用",
+        "外部连接或调用",
+        "外部超时或异常结果"
+      ]
+    },
+    "R-639dbf2e97-E-1e4f4fdbf660": {
+      "id": "R-639dbf2e97-E-1e4f4fdbf660",
+      "path": "service/SiteJob.java",
+      "line": 12,
+      "symbol": "SiteJob.syncDaily",
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "repo": "R-639dbf2e97",
+      "side": "target",
+      "config_key": "",
+      "observations": [
+        "返回或中止分支",
+        "提前返回或中止"
+      ]
+    },
+    "R-639dbf2e97-E-8cc4045a33d5": {
+      "id": "R-639dbf2e97-E-8cc4045a33d5",
+      "path": "service/SiteJob.java",
+      "line": 20,
+      "symbol": "SiteJob.syncDaily",
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "repo": "R-639dbf2e97",
+      "side": "target",
+      "config_key": "",
+      "observations": [
+        "异常路径",
+        "异常传播或捕获"
+      ]
+    },
+    "R-639dbf2e97-E-7fbda18863be": {
+      "id": "R-639dbf2e97-E-7fbda18863be",
+      "path": "service/SiteJob.java",
+      "line": 13,
+      "symbol": "SiteJob.syncDaily",
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "repo": "R-639dbf2e97",
+      "side": "target",
+      "config_key": "",
+      "observations": [
+        "文件传输或落地",
+        "本地或关联机制线索，需核对生效路径"
+      ]
+    },
+    "R-639dbf2e97-E-322ee789f893": {
+      "id": "R-639dbf2e97-E-322ee789f893",
+      "path": "service/SiteJob.java",
+      "line": 19,
+      "symbol": "SiteJob.syncDaily",
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "repo": "R-639dbf2e97",
+      "side": "target",
+      "config_key": "",
+      "observations": [
+        "日志事件",
+        "DEBUG 级事件",
+        "本地或关联机制线索，需核对生效路径"
+      ]
+    },
+    "R-639dbf2e97-E-b27701185618": {
+      "id": "R-639dbf2e97-E-b27701185618",
+      "path": "service/SiteJob.java",
+      "line": 10,
+      "symbol": "SiteJob.syncDaily",
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "repo": "R-639dbf2e97",
+      "side": "target",
+      "config_key": "",
+      "observations": [
+        "周期调度",
+        "时区或日历时间",
+        "未调度、跳过与执行失败",
+        "本地或关联机制线索，需核对生效路径"
+      ]
+    },
+    "R-639dbf2e97-E-141973504d7b": {
+      "id": "R-639dbf2e97-E-141973504d7b",
+      "path": "service/SiteJob.java",
+      "line": 16,
+      "symbol": "SiteJob.syncDaily",
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "repo": "R-639dbf2e97",
+      "side": "target",
+      "config_key": "",
+      "observations": [
+        "第三方或他人信息获取"
+      ]
+    },
+    "R-639dbf2e97-E-1d195c5b98ed": {
+      "id": "R-639dbf2e97-E-1d195c5b98ed",
+      "path": "service/SiteJob.java",
+      "line": 18,
+      "symbol": "SiteJob.syncDaily",
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "repo": "R-639dbf2e97",
+      "side": "target",
+      "config_key": "",
+      "observations": [
+        "数据写入或状态转换",
+        "写入失败或状态不一致"
+      ]
+    },
+    "R-639dbf2e97-E-c598e364bf13": {
+      "id": "R-639dbf2e97-E-c598e364bf13",
+      "path": "service/messages_en.properties",
+      "line": 1,
+      "symbol": "<file>",
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "repo": "R-639dbf2e97",
+      "side": "target",
+      "config_key": "sync.failed",
+      "observations": [
+        "显式键或表名对应",
+        "本地或关联机制线索，需核对生效路径",
+        "当前路径",
+        "语言资源",
+        "当前变更行"
+      ]
+    },
+    "R-639dbf2e97-E-bd5a25ac707d": {
+      "id": "R-639dbf2e97-E-bd5a25ac707d",
+      "path": "service/messages_zh.properties",
+      "line": 1,
+      "symbol": "<file>",
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "repo": "R-639dbf2e97",
+      "side": "target",
+      "config_key": "sync.failed",
+      "observations": [
+        "对照资源"
+      ]
+    },
+    "R-639dbf2e97-E-53d4c5e17768": {
+      "id": "R-639dbf2e97-E-53d4c5e17768",
+      "path": "service/SiteJob.java",
+      "line": 21,
+      "symbol": "SiteJob.syncDaily",
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "repo": "R-639dbf2e97",
+      "side": "target",
+      "config_key": "",
+      "observations": [
+        "DEBUG 级事件",
+        "本地或关联机制线索，需核对生效路径"
+      ]
+    },
+    "R-639dbf2e97-E-a3780bd117d2": {
+      "id": "R-639dbf2e97-E-a3780bd117d2",
+      "path": "service/application.properties",
+      "line": 8,
+      "symbol": "<file>",
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "repo": "R-639dbf2e97",
+      "side": "target",
+      "config_key": "site.protocol",
+      "observations": [
+        "本地或关联机制线索，需核对生效路径"
+      ]
+    },
+    "R-639dbf2e97-E-7eb954a0ffcc": {
+      "id": "R-639dbf2e97-E-7eb954a0ffcc",
+      "path": "service/application.properties",
+      "line": 7,
+      "symbol": "<file>",
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "repo": "R-639dbf2e97",
+      "side": "target",
+      "config_key": "受保护键",
+      "observations": [
+        "本地或关联机制线索，需核对生效路径",
+        "凭据引用"
+      ]
+    },
+    "R-639dbf2e97-E-07f43d86c126": {
+      "id": "R-639dbf2e97-E-07f43d86c126",
+      "path": "service/application.properties",
+      "line": 4,
+      "symbol": "<file>",
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "repo": "R-639dbf2e97",
+      "side": "target",
+      "config_key": "site.host",
+      "observations": [
+        "地址与端口"
+      ]
+    },
+    "R-639dbf2e97-E-4b10d4255d85": {
+      "id": "R-639dbf2e97-E-4b10d4255d85",
+      "path": "service/application.properties",
+      "line": 3,
+      "symbol": "<file>",
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "repo": "R-639dbf2e97",
+      "side": "target",
+      "config_key": "site.timezone",
+      "observations": [
+        "时区或日历时间",
+        "当前变更行"
+      ]
+    }
+  },
+  "issues": [
+    {
+      "id": "R-639dbf2e97-F-288e588120e4",
+      "rule_id": "DFX-AUD-001",
+      "name": "入口绑定到统一操作审计",
+      "risk": "高",
+      "priority": "P1",
+      "attribution": "本次新增缺口",
+      "impact": "重要操作无法追溯到发起者与最终结果",
+      "recommendation": "复用已验证的统一审计入口，明确系统任务和异步执行者",
+      "acceptance": "写操作、敏感读取、传输、任务启停、登录退出和配置变更均有可复核的绑定或等效路径",
+      "status": "静态子项待业务复核",
+      "scenarios": [
+        {
+          "scenario_id": "R-639dbf2e97-S-568eadb5674f",
+          "check_id": "R-639dbf2e97-D-812264db83e9",
+          "trigger": "异步任务、文件传输或落地、第三方或他人信息获取",
+          "status": "未满足",
+          "path": "service/SiteJob.java",
+          "symbol": "SiteJob.background"
+        }
+      ],
+      "evidence_ids": [
+        "R-639dbf2e97-E-f736f97195fa",
+        "R-639dbf2e97-E-da090212e041",
+        "R-639dbf2e97-E-954c85cc8128",
+        "R-639dbf2e97-E-7df226870bf6",
+        "R-639dbf2e97-E-6ba28afa6a24",
+        "R-639dbf2e97-E-9d00bc42635c",
+        "R-639dbf2e97-E-22df512fbd6f",
+        "R-639dbf2e97-E-700d1b34be34",
+        "R-639dbf2e97-E-d8bc55a654a3",
+        "R-639dbf2e97-E-f428d4619ebe",
+        "R-639dbf2e97-E-e4a170fa4dda"
+      ],
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e"
+      ]
+    },
+    {
+      "id": "R-639dbf2e97-F-2b6f3d5551fe",
+      "rule_id": "DFX-LOG-001",
+      "name": "默认日志级别可见性",
+      "risk": "中",
+      "priority": "P2",
+      "attribution": "本次新增缺口",
+      "impact": "线上无法从直接日志复现关键决策",
+      "recommendation": "只在关键决策或终态补充必要的 INFO、WARN 或 ERROR 事件，已有可用记录时不重复打印",
+      "acceptance": "默认级别下可定位关键事件且不泄露数据",
+      "status": "静态子项待业务复核",
+      "scenarios": [
+        {
+          "scenario_id": "R-639dbf2e97-S-2ece94033fb0",
+          "check_id": "R-639dbf2e97-D-f24753a9531d",
+          "trigger": "返回或中止分支、外部连接或调用、异常路径、文件传输或落地、日志事件、周期调度、第三方或他人信息获取、数据写入或状态转换",
+          "status": "未满足",
+          "path": "service/SiteJob.java",
+          "symbol": "SiteJob.syncDaily"
+        },
+        {
+          "scenario_id": "R-639dbf2e97-S-568eadb5674f",
+          "check_id": "R-639dbf2e97-D-3b1279c2591a",
+          "trigger": "异步任务、外部连接或调用、文件传输或落地、日志事件、第三方或他人信息获取",
+          "status": "未满足",
+          "path": "service/SiteJob.java",
+          "symbol": "SiteJob.background"
+        }
+      ],
+      "evidence_ids": [
+        "R-639dbf2e97-E-69fed3c4015c",
+        "R-639dbf2e97-E-ce29d8f842f2",
+        "R-639dbf2e97-E-c598e364bf13",
+        "R-639dbf2e97-E-bd5a25ac707d",
+        "R-639dbf2e97-E-1e4f4fdbf660",
+        "R-639dbf2e97-E-82e753a40c09",
+        "R-639dbf2e97-E-8cc4045a33d5",
+        "R-639dbf2e97-E-7fbda18863be",
+        "R-639dbf2e97-E-322ee789f893",
+        "R-639dbf2e97-E-b27701185618",
+        "R-639dbf2e97-E-141973504d7b",
+        "R-639dbf2e97-E-1d195c5b98ed",
+        "R-639dbf2e97-E-53d4c5e17768",
+        "R-639dbf2e97-E-410536157f1c",
+        "R-639dbf2e97-E-f736f97195fa",
+        "R-639dbf2e97-E-da090212e041",
+        "R-639dbf2e97-E-e2e1b65dbb8c"
+      ],
+      "change_ids": [
+        "R-639dbf2e97-C-4b7f7beb3b4e",
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-97e6422b7e58",
+        "R-639dbf2e97-C-b228a41ec967"
+      ]
+    },
+    {
+      "id": "R-639dbf2e97-F-772979c9549d",
+      "rule_id": "DFX-I18N-001",
+      "name": "资源键与占位符",
+      "risk": "中",
+      "priority": "P2",
+      "attribution": "本次新增缺口",
+      "impact": "界面或告警可能丢失关键信息",
+      "recommendation": "两种语言共用键及参数契约，声明缺失时回退",
+      "acceptance": "中英文和回退语言正确替换同一组参数",
+      "status": "静态子项待业务复核",
+      "scenarios": [
+        {
+          "scenario_id": "R-639dbf2e97-S-1f8aedff6002",
+          "check_id": "R-639dbf2e97-D-858c03bc8885",
+          "trigger": "语言资源",
+          "status": "未满足",
+          "path": "service/messages_en.properties",
+          "symbol": "<file>"
+        }
+      ],
+      "evidence_ids": [
+        "R-639dbf2e97-E-c598e364bf13",
+        "R-639dbf2e97-E-bd5a25ac707d",
+        "R-639dbf2e97-EX-61f755e39755",
+        "R-639dbf2e97-EX-1c83551af425"
+      ],
+      "change_ids": [
+        "R-639dbf2e97-C-8e43cf20e9ba",
+        "R-639dbf2e97-C-b228a41ec967"
+      ]
+    }
+  ],
+  "exclusions": [],
+  "degraded": [
+    {
+      "path": "service/Audited.java",
+      "version": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+      "reason": "Java 词法未定位方法，按文件核对"
+    },
+    {
+      "path": "service/Audited.java",
+      "version": "524170cae168cbdc14c90b2bfd044645a2c6a211",
+      "reason": "Java 词法未定位方法，按文件核对"
+    }
+  ],
+  "special": {
+    "calendar_samples": [
+      {
+        "evidence_ids": [
+          "R-639dbf2e97-EX-b6fd59b5f00c",
+          "R-639dbf2e97-EX-f139f2e95b2b"
+        ],
+        "state": "calendar",
+        "year": 2025,
+        "days": {
+          "normal": 363,
+          "gap": 1,
+          "short": 1,
+          "fold": 1,
+          "long": 1
+        }
+      }
+    ],
+    "upgrade_matrix": [
+      {
+        "scenario": "全新安装",
+        "observed_control": "变更命中 1 处",
+        "status": "证据不足，待确认",
+        "next_check": "从空库核对建表、初始值、索引及默认配置",
+        "evidence_ids": [
+          "R-639dbf2e97-EX-ed2bbb6760e4"
+        ]
+      },
+      {
+        "scenario": "相邻版本升级",
+        "observed_control": "变更命中 2 处",
+        "status": "证据不足，待确认",
+        "next_check": "从有旧数据的最近发行版升级，检查非空字段、默认值、初始化及回填",
+        "evidence_ids": [
+          "R-639dbf2e97-EX-96e9320d07d0",
+          "R-639dbf2e97-EX-ed2bbb6760e4",
+          "R-639dbf2e97-EX-d3e8a9a068f7",
+          "R-639dbf2e97-EX-b1bfd4aebf2f"
+        ]
+      },
+      {
+        "scenario": "跨版本升级",
+        "observed_control": "变更命中 2 处",
+        "status": "证据不足，待确认",
+        "next_check": "逐个核对支持的起始版本与迁移顺序，补查遗漏脚本和前置条件",
+        "evidence_ids": [
+          "R-639dbf2e97-EX-96e9320d07d0",
+          "R-639dbf2e97-EX-ed2bbb6760e4",
+          "R-639dbf2e97-EX-d3e8a9a068f7",
+          "R-639dbf2e97-EX-b1bfd4aebf2f"
+        ]
+      },
+      {
+        "scenario": "大数据量",
+        "observed_control": "变更命中 2 处",
+        "status": "证据不足，待确认",
+        "next_check": "核对索引创建、表锁、批次、资源上限、暂停续跑和变更窗口",
+        "evidence_ids": [
+          "R-639dbf2e97-EX-96e9320d07d0",
+          "R-639dbf2e97-EX-ed2bbb6760e4",
+          "R-639dbf2e97-EX-d3e8a9a068f7",
+          "R-639dbf2e97-EX-b1bfd4aebf2f"
+        ]
+      },
+      {
+        "scenario": "历史配置缺失",
+        "observed_control": "变更命中 6 处",
+        "status": "证据不足，待确认",
+        "next_check": "分别核对缺键、旧键、重复键、自定义值、环境覆盖及配置优先级",
+        "evidence_ids": [
+          "R-639dbf2e97-EX-72baeb9a5b78",
+          "R-639dbf2e97-EX-389c16f178a5",
+          "R-639dbf2e97-EX-f56e96a54abd",
+          "R-639dbf2e97-EX-27d0b701fe06",
+          "R-639dbf2e97-EX-5765ada6fc68",
+          "R-639dbf2e97-EX-f139f2e95b2b",
+          "R-639dbf2e97-EX-18c51ffa506b",
+          "R-639dbf2e97-EX-9cf8befc66da"
+        ]
+      },
+      {
+        "scenario": "新旧版本混合运行",
+        "observed_control": "缺少对应材料，缺少相应发布版证据，需补目标材料",
+        "status": "证据不足，待确认",
+        "next_check": "核对旧读新写、新读旧写、枚举与消息字段及生产消费顺序",
+        "evidence_ids": []
+      },
+      {
+        "scenario": "升级中断",
+        "observed_control": "变更命中 2 处",
+        "status": "证据不足，待确认",
+        "next_check": "核对部分成功后的重入、去重、断点和再次执行顺序",
+        "evidence_ids": [
+          "R-639dbf2e97-EX-96e9320d07d0",
+          "R-639dbf2e97-EX-ed2bbb6760e4",
+          "R-639dbf2e97-EX-d3e8a9a068f7",
+          "R-639dbf2e97-EX-b1bfd4aebf2f"
+        ]
+      },
+      {
+        "scenario": "失败恢复",
+        "observed_control": "缺少对应材料，缺少相应发布版证据，需补目标材料",
+        "status": "证据不足，待确认",
+        "next_check": "核对一致性恢复点、备份、补偿、恢复验证与重试限制",
+        "evidence_ids": []
+      },
+      {
+        "scenario": "版本回退",
+        "observed_control": "缺少对应材料，缺少相应发布版证据，需补目标材料",
+        "status": "证据不足，待确认",
+        "next_check": "核对旧实例读取新数据、恢复配置、不可逆迁移和禁止回退条件",
+        "evidence_ids": []
+      },
+      {
+        "scenario": "界面与用户习惯",
+        "observed_control": "缺少前端证据，缺少相应发布版证据，需补目标材料",
+        "status": "证据不足，待确认",
+        "next_check": "核对菜单、权限、个性化配置、收藏旧链接及引导方式，复走历史流程",
+        "evidence_ids": []
+      }
+    ],
+    "release": "1f36ac78bd1a7d3f1c36992729f94af550c513a5",
+    "development_base": "6799f99512246d3c6d763ac5c4a1acff38ea893d",
+    "findings": [
+      {
+        "rule_id": "DFX-UP-001",
+        "path": "db/V2__site.sql",
+        "line": 1,
+        "change_ids": [
+          "R-639dbf2e97-C-dda313c4d1a0"
+        ],
+        "status": "证据不足，待确认",
+        "observed_control": "非空约束，检查存量空值、默认值、回填顺序及写入兼容",
+        "evidence_ids": [
+          "R-639dbf2e97-EX-96e9320d07d0"
+        ]
+      },
+      {
+        "rule_id": "DFX-UP-001",
+        "path": "db/V2__site.sql",
+        "line": 2,
+        "change_ids": [
+          "R-639dbf2e97-C-dda313c4d1a0"
+        ],
+        "status": "证据不足，待确认",
+        "observed_control": "建表或建索引线索，需独立确认新装脚本和存量升级路径",
+        "evidence_ids": [
+          "R-639dbf2e97-EX-ed2bbb6760e4"
+        ]
+      },
+      {
+        "rule_id": "DFX-UP-001",
+        "path": "db/V2__site.sql",
+        "line": 2,
+        "change_ids": [
+          "R-639dbf2e97-C-dda313c4d1a0"
+        ],
+        "status": "证据不足，待确认",
+        "observed_control": "历史表字段或约束变化，复核执行顺序、重复执行和大表锁影响",
+        "evidence_ids": [
+          "R-639dbf2e97-EX-ed2bbb6760e4"
+        ]
+      },
+      {
+        "rule_id": "DFX-IP-003",
+        "path": "service/SiteJob.java",
+        "line": 4,
+        "change_ids": [
+          "R-639dbf2e97-C-4b7f7beb3b4e"
+        ],
+        "status": "证据不足，待确认",
+        "observed_control": "存在连接或监听，按客户端参数约定核对端口、作用域、DNS、双栈回退",
+        "evidence_ids": [
+          "R-639dbf2e97-EX-ee27c3933efe"
+        ]
+      },
+      {
+        "rule_id": "DFX-TIME-003",
+        "path": "service/SiteJob.java",
+        "line": 10,
+        "change_ids": [
+          "R-639dbf2e97-C-4b7f7beb3b4e"
+        ],
+        "status": "证据不足，待确认",
+        "observed_control": "发现时区来源，确认是否按站点加载及转换",
+        "evidence_ids": [
+          "R-639dbf2e97-EX-b6fd59b5f00c"
+        ]
+      },
+      {
+        "rule_id": "DFX-TIME-003",
+        "path": "service/SiteJob.java",
+        "line": 10,
+        "change_ids": [
+          "R-639dbf2e97-C-4b7f7beb3b4e"
+        ],
+        "status": "证据不足，待确认",
+        "observed_control": "发现本地时间或周期调度，核实缺失或重复时刻采用的跳过、顺延和去重策略",
+        "evidence_ids": [
+          "R-639dbf2e97-EX-b6fd59b5f00c"
+        ]
+      },
+      {
+        "rule_id": "DFX-IP-003",
+        "path": "service/SiteJob.java",
+        "line": 15,
+        "change_ids": [
+          "R-639dbf2e97-C-4b7f7beb3b4e"
+        ],
+        "status": "证据不足，待确认",
+        "observed_control": "存在连接或监听，按客户端参数约定核对端口、作用域、DNS、双栈回退",
+        "evidence_ids": [
+          "R-639dbf2e97-EX-f5a71b24e3ce"
+        ]
+      },
+      {
+        "rule_id": "DFX-IP-003",
+        "path": "service/SiteJob.java",
+        "line": 16,
+        "change_ids": [
+          "R-639dbf2e97-C-4b7f7beb3b4e"
+        ],
+        "status": "证据不足，待确认",
+        "observed_control": "存在连接或监听，按客户端参数约定核对端口、作用域、DNS、双栈回退",
+        "evidence_ids": [
+          "R-639dbf2e97-EX-80e955e93b37"
+        ]
+      },
+      {
+        "rule_id": "DFX-IP-003",
+        "path": "service/SiteJob.java",
+        "line": 28,
+        "change_ids": [
+          "R-639dbf2e97-C-4b7f7beb3b4e"
+        ],
+        "status": "证据不足，待确认",
+        "observed_control": "存在连接或监听，按客户端参数约定核对端口、作用域、DNS、双栈回退",
+        "evidence_ids": [
+          "R-639dbf2e97-EX-69c46ea28325"
+        ]
+      },
+      {
+        "rule_id": "DFX-TIME-003",
+        "path": "service/application.properties",
+        "line": 3,
+        "change_ids": [
+          "R-639dbf2e97-C-97e6422b7e58"
+        ],
+        "status": "证据不足，待确认",
+        "observed_control": "发现时区来源，确认是否按站点加载及转换",
+        "evidence_ids": [
+          "R-639dbf2e97-EX-d6a7f5421c88"
+        ]
+      },
+      {
+        "rule_id": "DFX-IP-001",
+        "path": "service/application.properties",
+        "line": 4,
+        "change_ids": [
+          "R-639dbf2e97-C-97e6422b7e58"
+        ],
+        "status": "证据不足，待确认",
+        "observed_control": "IPv6 纯地址。核对输入契约及比较规则",
+        "evidence_ids": [
+          "R-639dbf2e97-EX-142b43ee797f"
+        ]
+      },
+      {
+        "rule_id": "DFX-IP-003",
+        "path": "service/application.properties",
+        "line": 8,
+        "change_ids": [
+          "R-639dbf2e97-C-97e6422b7e58"
+        ],
+        "status": "证据不足，待确认",
+        "observed_control": "存在连接或监听，按客户端参数约定核对端口、作用域、DNS、双栈回退",
+        "evidence_ids": [
+          "R-639dbf2e97-EX-98cc89050c74"
+        ]
+      },
+      {
+        "rule_id": "DFX-UP-002",
+        "path": "service/application.properties",
+        "line": 6,
+        "change_ids": [
+          "R-639dbf2e97-C-97e6422b7e58"
+        ],
+        "status": "证据不足，待确认",
+        "observed_control": "发布版同文件未检出该键，检查缺省行为和自定义值继承",
+        "evidence_ids": [
+          "R-639dbf2e97-EX-72baeb9a5b78"
+        ]
+      },
+      {
+        "rule_id": "DFX-UP-002",
+        "path": "service/application.properties",
+        "line": 4,
+        "change_ids": [
+          "R-639dbf2e97-C-97e6422b7e58"
+        ],
+        "status": "证据不足，待确认",
+        "observed_control": "发布版同文件未检出该键，检查缺省行为和自定义值继承",
+        "evidence_ids": [
+          "R-639dbf2e97-EX-389c16f178a5"
+        ]
+      },
+      {
+        "rule_id": "DFX-UP-002",
+        "path": "service/application.properties",
+        "line": 7,
+        "change_ids": [
+          "R-639dbf2e97-C-97e6422b7e58"
+        ],
+        "status": "证据不足，待确认",
+        "observed_control": "发布版同文件未检出该键，检查缺省行为和自定义值继承",
+        "evidence_ids": [
+          "R-639dbf2e97-EX-f56e96a54abd"
+        ]
+      },
+      {
+        "rule_id": "DFX-UP-002",
+        "path": "service/application.properties",
+        "line": 5,
+        "change_ids": [
+          "R-639dbf2e97-C-97e6422b7e58"
+        ],
+        "status": "证据不足，待确认",
+        "observed_control": "发布版同文件未检出该键，检查缺省行为和自定义值继承",
+        "evidence_ids": [
+          "R-639dbf2e97-EX-27d0b701fe06"
+        ]
+      },
+      {
+        "rule_id": "DFX-UP-002",
+        "path": "service/application.properties",
+        "line": 8,
+        "change_ids": [
+          "R-639dbf2e97-C-97e6422b7e58"
+        ],
+        "status": "证据不足，待确认",
+        "observed_control": "发布版同文件未检出该键，检查缺省行为和自定义值继承",
+        "evidence_ids": [
+          "R-639dbf2e97-EX-5765ada6fc68"
+        ]
+      },
+      {
+        "rule_id": "DFX-UP-002",
+        "path": "service/application.properties",
+        "line": 3,
+        "change_ids": [
+          "R-639dbf2e97-C-97e6422b7e58"
+        ],
+        "status": "证据不足，待确认",
+        "observed_control": "发布版同文件未检出该键，检查缺省行为和自定义值继承",
+        "evidence_ids": [
+          "R-639dbf2e97-EX-f139f2e95b2b"
+        ]
+      },
+      {
+        "rule_id": "DFX-I18N-001",
+        "path": "service/messages_en.properties",
+        "line": 1,
+        "change_ids": [
+          "R-639dbf2e97-C-8e43cf20e9ba"
+        ],
+        "status": "未满足",
+        "observed_control": "所选中英文资源的显式占位符不一致，核实格式化器及参数绑定",
+        "evidence_ids": [
+          "R-639dbf2e97-EX-61f755e39755",
+          "R-639dbf2e97-EX-1c83551af425"
+        ]
+      },
+      {
+        "rule_id": "DFX-TIME-003",
+        "path": "service/SiteJob.java",
+        "line": 10,
+        "change_ids": [
+          "R-639dbf2e97-C-4b7f7beb3b4e"
+        ],
+        "status": "证据不足，待确认",
+        "observed_control": "按可见配置离线推演 2025 年日历，短日 1 天、长日 1 天，指定时刻缺失 1 天、重复 1 天。调度器的处理策略及站点覆盖待核",
+        "evidence_ids": [
+          "R-639dbf2e97-EX-b6fd59b5f00c",
+          "R-639dbf2e97-EX-f139f2e95b2b"
+        ]
+      }
+    ]
+  },
+  "scope_notes": [
+    "自动选取可达发布标签作继承候选，请核对是否实际发布。"
+  ],
+  "review_basis": "内置参考与已加载的企业增量，仅核对可见静态证据",
+  "source": "524170cae168cbdc14c90b2bfd044645a2c6a211"
+}

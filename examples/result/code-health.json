@@ -1,0 +1,37 @@
+{
+  "version": "1.0",
+  "source_files": 4,
+  "history": {
+    "status": "unavailable",
+    "days": 180,
+    "limit": 1500,
+    "commits": 0,
+    "inspected": 0,
+    "shallow": false,
+    "truncated": false,
+    "head": null,
+    "window_start": "2026-06-30T01:33:50+00:00",
+    "window_end": "2026-12-27T01:33:50+00:00",
+    "excluded": {
+      "merges": 0,
+      "roots": 0,
+      "bulk": 0,
+      "no_match": 0,
+      "binary_files": 0,
+      "no_line_change": 0
+    },
+    "notes": [
+      "Git 不可用、目录没有可读的 HEAD，或读取历史失败。仅可分析当前代码，不能据此判定修改频率。"
+    ],
+    "files": [],
+    "directories": [],
+    "pairs": []
+  },
+  "methods": [],
+  "issues": [],
+  "skipped": [],
+  "notes": [],
+  "top": 15,
+  "days": 180,
+  "limit": 1500
+}

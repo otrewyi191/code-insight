@@ -1,0 +1,41 @@
+[
+  {
+    "id": "DFX-OPS-001",
+    "version": "1.0.0",
+    "name": "可观测性、健康度与可测试性",
+    "description": "核对依赖隔离、场景复现、配置生效、健康检查、指标、告警和调用链",
+    "dimension": "operations",
+    "languages": [
+      "java",
+      "python",
+      "config",
+      "sql",
+      "web",
+      "other"
+    ],
+    "trigger": [
+      "external",
+      "api",
+      "schedule",
+      "async",
+      "message",
+      "deploy",
+      "write"
+    ],
+    "exclude": [],
+    "applies_to": "同一业务场景出现任一触发事实，按实际字段和协议核对。",
+    "exclusions": "测试、纯格式、无关配置和明确不承载本职责的路径",
+    "evidence": "追客户端与调度边界、指标维度和告警路由",
+    "method": "追客户端与调度边界、指标维度和告警路由",
+    "criteria": "仅对静态可证明的子条件判定，未见信号时追踪统一机制和外部配置。",
+    "positive": "以脱敏标识连接调用、延迟、重试、健康状态及最终告警",
+    "negative": "只有入口日志，无法区分依赖失败和未调度",
+    "severity": "中",
+    "impact": "运维定位和场景复现困难",
+    "recommendation": "以脱敏标识连接调用、延迟、重试、健康状态及最终告警",
+    "acceptance": "依赖异常、未调度与执行失败能分别识别，可给出隔离验证场景",
+    "indicator": "metrics|meterRegistry|health|span\\b|tracer|timer\\b|alert|counter|histogram",
+    "check": "signal",
+    "mode": "候选提取"
+  }
+]

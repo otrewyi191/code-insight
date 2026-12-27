@@ -1,0 +1,3 @@
+[
+  {"id":"DFX-SEC-005","action":"override","version":"2.1.0","severity":"严重","acceptance":"核实导入中断时的临时文件属主、权限与清理责任"}
+]

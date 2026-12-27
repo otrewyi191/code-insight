@@ -1,0 +1,110 @@
+[
+  {
+    "id": "DFX-TIME-003",
+    "version": "1.0.0",
+    "name": "站点时间与夏令时",
+    "description": "区分绝对时刻、站点自然日、时长与周期调度，核对跳时及重复时刻",
+    "dimension": "globalization",
+    "languages": [
+      "java",
+      "python",
+      "config",
+      "sql",
+      "web",
+      "other"
+    ],
+    "trigger": [
+      "schedule",
+      "async",
+      "message",
+      "time"
+    ],
+    "exclude": [],
+    "applies_to": "同一业务场景出现任一触发事实，按实际字段和协议核对。",
+    "exclusions": "测试、纯格式、无关配置和明确不承载本职责的路径",
+    "evidence": "追时区来源、客户端与数据库转换、秒毫秒及自然日边界",
+    "method": "追时区来源、客户端与数据库转换、秒毫秒及自然日边界",
+    "criteria": "仅对静态可证明的子条件判定，未见信号时追踪统一机制和外部配置。",
+    "positive": "明确缺失时刻的跳过或顺延策略，重复时刻按业务键去重",
+    "negative": "把昨天自然日固定为最近 24 小时",
+    "severity": "高",
+    "impact": "任务可能漏执行或重复入库",
+    "recommendation": "明确缺失时刻的跳过或顺延策略，重复时刻按业务键去重",
+    "acceptance": "覆盖 23 或 25 小时日、跨月年、闰日及本地时间缺失或重复",
+    "indicator": "",
+    "check": "special",
+    "mode": "自动子项"
+  },
+  {
+    "id": "DFX-I18N-001",
+    "version": "1.0.0",
+    "name": "资源键与占位符",
+    "description": "对照中英文键、占位符和回退语言",
+    "dimension": "globalization",
+    "languages": [
+      "java",
+      "python",
+      "config",
+      "sql",
+      "web",
+      "other"
+    ],
+    "trigger": [
+      "api",
+      "query",
+      "batch",
+      "ui",
+      "resource"
+    ],
+    "exclude": [],
+    "applies_to": "同一业务场景出现任一触发事实，按实际字段和协议核对。",
+    "exclusions": "测试、纯格式、无关配置和明确不承载本职责的路径",
+    "evidence": "区分展示文本、内部日志与固定协议，逐键比对可解析的资源对",
+    "method": "区分展示文本、内部日志与固定协议，逐键比对可解析的资源对",
+    "criteria": "仅对静态可证明的子条件判定，未见信号时追踪统一机制和外部配置。",
+    "positive": "两种语言共用键及参数契约，声明缺失时回退",
+    "negative": "译文删除必要占位符",
+    "severity": "中",
+    "impact": "界面或告警可能丢失关键信息",
+    "recommendation": "两种语言共用键及参数契约，声明缺失时回退",
+    "acceptance": "中英文和回退语言正确替换同一组参数",
+    "indicator": "",
+    "check": "special",
+    "mode": "自动子项"
+  },
+  {
+    "id": "DFX-I18N-002",
+    "version": "1.0.0",
+    "name": "文本、编码与区域格式",
+    "description": "核对 Unicode、字符与字节、编码、大小写、排序和地区格式",
+    "dimension": "globalization",
+    "languages": [
+      "java",
+      "python",
+      "config",
+      "sql",
+      "web",
+      "other"
+    ],
+    "trigger": [
+      "file",
+      "ui",
+      "resource"
+    ],
+    "exclude": [],
+    "applies_to": "同一业务场景出现任一触发事实，按实际字段和协议核对。",
+    "exclusions": "测试、纯格式、无关配置和明确不承载本职责的路径",
+    "evidence": "追文件输入输出、字段容量、日期数字和货币格式",
+    "method": "追文件输入输出、字段容量、日期数字和货币格式",
+    "criteria": "仅对静态可证明的子条件判定，未见信号时追踪统一机制和外部配置。",
+    "positive": "显式指定文件编码和显示区域，按字段契约度量长度",
+    "negative": "使用进程默认编码解析跨站点文件",
+    "severity": "中",
+    "impact": "跨地区数据解析或显示不同",
+    "recommendation": "显式指定文件编码和显示区域，按字段契约度量长度",
+    "acceptance": "多字节、大小写、日期和数字的往返符合契约",
+    "indicator": "",
+    "check": "special",
+    "mode": "自动子项"
+  }
+]
