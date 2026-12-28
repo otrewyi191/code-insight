@@ -48,7 +48,7 @@ def observed_overlap(windows):
     return peak, busy, edges[-1][0] - edges[0][0]
 
 
-def enrich(summary):
+def enrich(summary, partial=False):
     samples = []
     measured = []
     complete = True
@@ -57,18 +57,29 @@ def enrich(summary):
         samples.extend(t["elapsed_ms"] for t in times)
         duration = batch["elapsed_ms"]
         batch.update(measured_concurrency=UNKNOWN, worker_active_ms=UNKNOWN, outside_worker_ms=UNKNOWN)
+        windows = [t for t in times if "start_ms" in t]
+        full = len(windows) == batch["sent"]
+        if partial:
+            batch.update(window_count=len(windows), measured_concurrency_scope=UNKNOWN)
         if not batch["sent"]:
             continue
-        if len(times) != batch["sent"] or any("start_ms" not in item for item in times):
+        if not full:
             complete = False
+        if not windows or (not partial and not full):
             continue
-        peak, busy, span = observed_overlap(times)
+        peak, busy, span = observed_overlap(windows)
         batch.update(measured_concurrency=peak, worker_active_ms=busy)
+        if partial:
+            batch["measured_concurrency_scope"] = "complete" if full else "lower_bound"
         measured.append(peak)
-        if duration != UNKNOWN and duration >= span:
+        if full and duration != UNKNOWN and duration >= span:
             batch["outside_worker_ms"] = duration - busy
-    if measured and complete:
+    if measured and (partial or complete):
         summary["measured_concurrency"] = max(measured)
+    if partial:
+        summary["window_count"] = sum(b["window_count"] for b in summary["batches"])
+        summary["measured_concurrency_scope"] = (("complete" if complete else "lower_bound")
+                                                  if measured else UNKNOWN)
     samples.sort()
     n = len(samples)
     distribution = dict(count=n, missing=summary["dispatched"]-n)
@@ -81,5 +92,8 @@ def enrich(summary):
     consistent = all(b["elapsed_ms"] != UNKNOWN and
                      all(t["elapsed_ms"] <= b["elapsed_ms"] for t in b["task_timings"].values())
                      for b in summary["batches"])
-    summary["worker_to_wall_ratio"] = (round(sum(samples)/wall, 3)
-                                       if n and not distribution["missing"] and consistent and wall else UNKNOWN)
+    usable = n and (partial or not distribution["missing"]) and consistent and wall
+    summary["worker_to_wall_ratio"] = round(sum(samples)/wall, 3) if usable else UNKNOWN
+    if partial:
+        summary["worker_to_wall_ratio_scope"] = (("lower_bound" if distribution["missing"] else "complete")
+                                                  if usable else UNKNOWN)

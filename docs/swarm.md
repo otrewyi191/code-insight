@@ -49,9 +49,42 @@ python -I -B run.py check "../swarm-review"
 
 每次处理多仓任务都要重复传入全部 `--root`。目录通过仓库编号核对。静态分析及复用遵循[原有范围规则](usage.md)。输入变化时当前轮停止，在新报告目录重新取证。旧静态产物可按摘要复用，旧模型结论不会载入下一轮。[原生示例](../examples/swarm/dfx-review.md) 和 [数据契约](../CONTRACT.md) 提供对照。
 
-## 从宿主直接接收回答
+## 选择回包交接方式
 
-在 `swarm next --exchange` 返回的每个任务中，直接复制 `dispatch_prompt` 发给对应子助手。若传入任务对象，则原样附上 `swarm guide` 中的派发规则。子助手只读。宿主能拿到多条原始回答时，一次转交给 `submit`，不用生成 5 份文件，也不用分别提取和转义每个 JSON。
+执行 `swarm next --exchange` 时请给出工程和报告之外、尚不存在的私有目录。每批换新目录。命令的 `tasks[].dispatch_prompt` 与对应 `<task_id>.task.json` 里的 `dispatch_prompt` 完全相同。将本次指令原样交给相应子助手，重试不要沿用第一轮指令。
+
+| 宿主具备的能力 | 推荐路径 |
+| --- | --- |
+| 只读 Explore，有原始回答回调 | 每次返回时让宿主调用 `swarm capture`，批末以 `--exchange` 预检和提交 |
+| 能限制 worker 只新建一个指定文件 | 明确使用 `next --exchange 目录 --worker-output`，按 `reply_path` 交接 |
+| 能提供整批文本或文件 | 用 `--transcript` 直接读取一行一个 JSON 的回答 |
+| 只有对话文本，无法导出或转发 | 主助手仍需中转一次。保持 `compact_template`，不逐项重写为完整证据 |
+
+### 只读 Explore 配合宿主回调
+
+以下是宿主集成示例。只有宿主能将子助手返回值作为字符串交给回调时才可自动执行。Skill 不读取宿主会话、剪贴板或内部缓存。宿主应在派发时保存本次任务编号和开始时间。完成、失败或超时时，从同一时钟读取结束时间。用 Python 参数列表和标准输入转发，不把回答拼接进命令。
+
+```python
+import subprocess
+import sys
+
+def capture_response(launcher, report, root, exchange, batch, task_id, raw_text, start_ms, end_ms):
+    args = [sys.executable, "-I", "-B", str(launcher), "swarm", "capture", str(report),
+            "--root", str(root), "--batch", str(batch), "--exchange", str(exchange),
+            "--task", task_id]
+    if start_ms is not None and end_ms is not None:
+        args.extend(["--task-window", task_id, str(start_ms), str(end_ms)])
+    return subprocess.run(args, input=(raw_text or "").encode("utf-8"), check=True,
+                          capture_output=True)
+```
+
+一份回答调用一次。无正文时必须提供任务编号和实测时间。只有时长时改用 `--task-elapsed 任务编号 毫秒`。回调只暂存，`validated=false` 表示仍需校验。不要向同一文件重复写入。所有回调结束后再执行同批 `preflight` 和 `submit --exchange`，不重复传入已登记的计时。确认 `--sent` 包含已派发但回包损坏或缺失的尝试。
+
+### 可选的单文件写入
+
+`--worker-output` 仅用于宿主能将写权限隔离到本任务 `reply_path` 的情况。参数只生成授权范围说明，不能改变宿主权限。业务仓、报告、其他回答和任务文件保持只读，目标文件须一次新建，不允许覆盖或修改已有文件。只读 Explore 请用前面的回调或文本方式。临时文件含本机路径和未经核实的回答，由宿主在本批完成后清理。
+
+### 逐行交接
 
 下面的 PowerShell 示例假定宿主已将本批三条原始回答存入字符串数组 `$rawReplies`。不要把未验证的文字插入命令源码。示例的批号和派发数必须替换为实际值。
 
@@ -67,17 +100,30 @@ python -I -B run.py swarm preflight "../swarm-review" --root "../swarm-site" --b
 python -I -B run.py swarm submit "../swarm-review" --root "../swarm-site" --batch 1 --sent 3 --transcript "../host-output.txt"
 ```
 
-`--transcript` 接受一份或多份 UTF-8 文本，合计最多 8 MiB。每个回答须有独立的完整 JSON 对象，可带围栏和不含花括号的说明文字。解析器按对象读取，保留字符串内的花括号和转义字符。切勿传整份会话、任务包或工具日志。未知、重复或缺失的任务编号、重名键、损坏的 JSON 都会阻止本次写入，便于更正传输。完整对象内的证据、身份和格式仍按任务独立校验。只能转发一次时允许直接 `submit`，它内置相同的校验。脚本不能自行访问宿主内存。宿主只有对话文字且没有转发能力时，仍须由主助手中转精简内容。
+`--transcript` 接受一份或多份 UTF-8 文本，合计最多 8 MiB。建议一行一个 JSON，左花括号放行首，先写 task_id。允许完整的多行对象、代码围栏和不含花括号的说明文字。发生语法错误后从下一条行首对象恢复解析。`parse_errors` 列出来源序号、行和列。能从已解析的前缀识别任务时该项记 format，无法归属则将未收到回答的任务记 missing。其他合法任务可直接入库。完整对象的任务编号缺失、重复、非本批或出现重名键仍会阻止写入。仅提交回答正文，禁止传整份会话或工具日志。
 
 ### 精简回包
 
-从 `compact_template` 复制五项身份，按实际覆盖填 `status` 和 `unknowns`。例如下方为一条 `items` 数组元素的形状，实际编号必须取自本任务。
+用 `compact_template` 的五项身份和本次实际证据编号替换下列示例。每个 items 条目固定四项。命题以从 0 开始的条目序号关联，没有争议时保留空 topics 或省略该字段。
 
 ```json
-["写入发生在校验之后", "只核对了同步入口", ["abcdef123456"], ["fedcba654321"]]
+{
+  "task_id": "本次任务编号",
+  "repo": "本次仓库编号",
+  "run_id": "本次运行编号",
+  "scope_id": "本次范围编号",
+  "attempt": 1,
+  "status": "partial",
+  "items": [
+    ["入口只提交后台任务", "尚未核实执行终态", ["abcdef123456"], []],
+    ["提前返回时没有写入", "只核对同步入口", ["fedcba654321"], ["aabbccddeeff"]]
+  ],
+  "topics": {"0": {"topic": "任务是否完成", "stance": "unknown"}},
+  "unknowns": ["缺少后台任务执行记录"]
+}
 ```
 
-第三项为支持，第四项为反证。证据可用本任务的完整清单编号，或直接复制 `evidence.ref`。DFx 通常为 12 位尾码。同一清单编号对应多个位置时按实际版本复制 16 位 ref。精简格式只登记由真实引用得到的已读路径。如需额外记录已读但未引用的路径，请用 `reply_template`。详见[契约](../CONTRACT.md)。
+第 3、4 项都是编号数组，即使仅一个编号也必须加方括号。无反证必须保留 `[]`。禁止把两条判断放在同一条目。证据可用本任务清单完整编号或直接复制 `evidence.ref`。历史多位置时复制所选位置的 16 位 ref。精简格式只登记实际引用的路径。需额外声明已读路径时用 `reply_template`。详见[契约](../CONTRACT.md)。
 
 ### 单个任务计时
 
@@ -87,11 +133,11 @@ python -I -B run.py swarm submit "../swarm-review" --root "../swarm-site" --batc
 python -I -B run.py swarm submit "../swarm-review" --root "../swarm-site" --batch 1 --sent 3 --transcript "../host-output.txt" --task-window "$id1" 10 110 --task-window "$id2" 20 140 --task-window "$id3" 110 210
 ```
 
-示例的峰值并发为 2，三个任务的工时总计 320 毫秒，至少一个任务在运行的时间合计 200 毫秒。若批次耗时 250 毫秒，则有 50 毫秒未被子助手运行覆盖。不能直接把这 50 毫秒归因于回包中转。只有耗时数据时，工具仍汇总均值、中位数和 p95，峰值并发保持 unknown。
+示例的峰值并发为 2，三个任务的工时总计 320 毫秒，至少一个任务在运行的时间合计 200 毫秒。若批次耗时 250 毫秒，则有 50 毫秒未被子助手运行覆盖。不能直接把这 50 毫秒归因于回包中转。有部分时间窗时也能计算实测并发下限。看 `window_count` 和 `measured_concurrency_scope` 确认覆盖范围。窗口不全时 `outside_worker_ms` 保留 unknown。只有耗时数据时工具仍汇总均值、中位数和 p95。总时长已知但任务计时不全时，`worker_to_wall_ratio_scope` 为 lower_bound，不能将工时比视作实际提速倍数。
 
 ## 大任务和回包排错
 
-主助手可在上述第一批改用以下文件方式。请在工程和报告外选择全新、私有的临时路径。每个 `packet` 指向一个完整任务文件，不必手工翻页。子助手仍然只读，返回一个 JSON 对象。
+主助手可在上述第一批改用以下文件方式。请在工程和报告外选择全新、私有的临时路径。每个 `packet` 指向完整任务文件，不必手工翻页。下例默认子助手只读。
 
 ```powershell
 $batchDir = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
@@ -111,6 +157,7 @@ python -I -B run.py swarm submit "../swarm-review" --root "../swarm-site" --batc
 | --- | --- |
 | `json[1,14]` | 检查第 1 行第 14 列。键名和字符串使用英文半角双引号 |
 | `reviewed_paths[1]` | 第二个路径超出范围。只列实际回读过的 `allowed_paths`，额外线索写进 `unknowns` |
+| `items[1][3]` | 第二项反证必须为数组，单个编号也要加方括号。查看 `hints`，重试时将包含同样的说明 |
 | `findings[0].evidence[1].line` | 第一条发现的第二个证据行号不匹配。核对同一版本的原始锚点，优先只复制 `ref` 并加 `role` |
 | `format` 和身份字段列表 | 回包缺少身份字段。重试时从新任务的 `reply_template` 开始填写 |
 | `invalid_reference` | 已填身份与任务冲突，拒绝且不重派，核对是否混用旧轮或外仓结果 |
@@ -122,7 +169,7 @@ python -I -B run.py swarm submit "../swarm-review" --root "../swarm-site" --batc
 从 [Releases](https://github.com/otrewyi191/code-insight/releases) 下载完整包或一个专项包。两者都在解压后运行以下命令，目标选择宿主配置的全新技能目录。
 
 ```powershell
-python -I -B install.py --dest "$HOME\local-skills-2.3"
+python -I -B install.py --dest "$HOME\local-skills-2.4"
 python -I -B run.py --version
 ```
 

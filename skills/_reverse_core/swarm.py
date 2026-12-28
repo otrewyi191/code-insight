@@ -7,9 +7,9 @@ import sys
 
 from snapshot import digest, sha, tree, worktree, git, allowed
 from swarm_plan import SCHEMA, GUIDE, WORKER, batches, decide, read, reference, tasks_for
-from swarm_protocol import IDENTITY, Review, decode, display_ref, reference_index, reference_names, require
+from swarm_protocol import IDENTITY, correction_hint, Review, decode, display_ref, reference_index, reference_names, require
 from swarm_metrics import parse_timings
-from swarm_io import clock_path, clock_read, clock_start, elapsed, export_batch, external, payload, write_new
+from swarm_io import capture, clock_path, clock_read, clock_start, elapsed, export_batch, external, payload, write_new
 
 
 def reports(folder):
@@ -33,7 +33,7 @@ def build(folder):
         tasks.extend(units)
     selected, width, reason = decide(options, tasks)
     schema = options.get("schema", "1.0")
-    require(schema in ("1.0", "1.1", SCHEMA), "不支持的协作协议")
+    require(schema in ("1.0", "1.1", "1.2", SCHEMA), "不支持的协作协议")
     plan = dict(schema=schema, records=records, tasks=tasks, options=options, selected=selected,
                 reason=reason, width=width, batches=batches(tasks, width))
     return Review(plan, catalogs)
@@ -136,7 +136,11 @@ def packet(task, state, inputs, offset=0, limit=60):
         limit = total
     window = slice(offset, offset+limit)
     template = {k: task[k] for k in IDENTITY}
-    compact = dict(template, status="ok", items=[], unknowns=[])
+    compact = dict(task_id=task["task_id"])
+    compact.update(template, status="ok", items=[], topics={}, unknowns=[])
+    correction = state.diagnostics.get(task["task_id"])
+    if correction:
+        correction = dict(correction, hint=correction_hint(correction["error"], correction["fields"]))
     template.update(status="ok", reviewed_paths=[], findings=[], unknowns=[])
     return dict(task, role="worker", mode=run["mode"], root=str(root), report=str(d),
                 versions={k: run[k] for k in ("source", "target", "base", "release", "snapshot")},
@@ -148,7 +152,7 @@ def packet(task, state, inputs, offset=0, limit=60):
                 rules=task["rules"][window], subjects=task["subjects"][window],
                 next_offset=offset+limit if offset+limit < total else None,
                 dependencies={k: state.results[k] for k in task["depends"]},
-                correction=state.diagnostics.get(task["task_id"]),
+                correction=correction,
                 reply_rules=dispatch_rules(),
                 tools=["Read", "只读查看指定 Git 对象"], constraints="只读、无递归、禁止写入或执行目标，只返回角色规范规定的一个 JSON 对象")
 
@@ -159,7 +163,7 @@ def dispatch_rules():
 
 def cli(argv):
     parser = argparse.ArgumentParser(description="主助手的原生 Agent 交接工具。只做本地计划、核验与合并。")
-    parser.add_argument("action", choices=["guide", "next", "preflight", "submit", "merge"])
+    parser.add_argument("action", choices=["guide", "next", "capture", "preflight", "submit", "merge"])
     parser.add_argument("report", type=Path, nargs="?")
     parser.add_argument("--root", action="append", type=Path, default=[])
     parser.add_argument("--role", choices=["main", "worker"], default="main")
@@ -175,6 +179,8 @@ def cli(argv):
     parser.add_argument("--task-window", nargs=3, action="append", default=[], metavar=("TASK_ID", "START_MS", "END_MS"),
                         help="同一时间基准下的任务开始和结束时刻，单位毫秒，可重复")
     parser.add_argument("--limited", action="store_true")
+    parser.add_argument("--worker-output", action="store_true",
+                        help="仅用于宿主能隔离单一回包路径的 next --exchange，默认只读")
     transport = parser.add_mutually_exclusive_group()
     transport.add_argument("--exchange", type=Path, help="新建本批任务目录，或按 task_id.json 读取回包")
     transport.add_argument("--reply-file", nargs=2, action="append", metavar=("TASK_ID", "FILE"),
@@ -182,8 +188,10 @@ def cli(argv):
     transport.add_argument("--transcript", action="append", metavar="PATH",
                            help="读取宿主原始回答文本，支持多条独立 JSON。- 表示标准输入")
     args = parser.parse_args(argv)
-    require(not (args.task_elapsed or args.task_window) or args.action == "submit", "单任务计时仅用于 submit")
-    require(not args.exchange or args.action in ("next", "preflight", "submit"), "此命令不使用交接目录")
+    require(not (args.task_elapsed or args.task_window) or args.action in ("capture", "submit"), "单任务计时仅用于 capture 与 submit")
+    require(not args.worker_output or (args.action=="next" and args.exchange),
+            "--worker-output 仅用于 next --exchange")
+    require(not args.exchange or args.action in ("next", "capture", "preflight", "submit"), "此命令不使用交接目录")
     require(not (args.reply_file or args.transcript) or args.action in ("preflight", "submit"), "此命令不接收回包文件")
     if args.action == "guide":
         body = (WORKER if args.role == "worker" else GUIDE).read_text(encoding="utf8")
@@ -212,31 +220,40 @@ def cli(argv):
             require(not args.task and not args.offset, "导出完整批次时不能分页")
             scratch = external(args.exchange, folder, roots)
             packets = [packet(t, state, inputs, limit=None) for t in batch]
-            tasks = export_batch(scratch, packets) if packets else []
+            tasks = export_batch(scratch, packets, args.worker_output) if packets else []
         else:
             tasks = [packet(t, state, inputs, args.offset, args.limit) for t in batch]
         if batch and state.schema != "1.0":
             clock_start(area, number, state.plan)
         data = dict(batch=number, dispatch="native" if state.width > 1 else "main", tasks=tasks)
+    elif args.action == "capture":
+        require(args.exchange and args.batch == number and batch, "capture 需要当前 --batch 和 --exchange")
+        data = capture(external(args.exchange, folder, roots), batch, args.task, folder, roots,
+                       parse_timings(args.task_elapsed, args.task_window))
     elif args.action in ("preflight", "submit"):
         require(args.batch == number and batch, "请核对 --batch 与就绪任务")
         for t in batch:
             packet(t, state, inputs)
-        replies = payload(args, batch, folder, roots)
+        issues = []
+        timings = parse_timings(args.task_elapsed, args.task_window)
+        replies = payload(args, batch, folder, roots, issues, timings)
         if args.action == "preflight":
             event = state.inspect(replies)
         else:
             require(args.sent is not None, "请提供实际 --sent")
             duration, source = elapsed(args.elapsed_ms, clock_read(area, number, state.plan))
             event = state.receive(replies, batch=number, sent=args.sent, elapsed_ms=duration,
-                                  task_timings=parse_timings(args.task_elapsed, args.task_window),
+                                  task_timings=timings,
                                   elapsed_source=source, tokens=args.tokens if args.tokens is not None else "unknown",
                                   limited=args.limited)
             write_new(area / f"batch-{number:06}.json", event)
         data = dict(accepted=sorted(event["results"]), rejected=event["errors"],
                     diagnostics=event.get("diagnostics", {}), next_width=state.width, batch=number)
+        data["parse_errors"] = issues
+        data["hints"] = {k:correction_hint(code, data["diagnostics"].get(k, []))
+                         for k,code in event["errors"].items()}
         if args.action == "preflight":
-            data["valid"] = not event["errors"]
+            data["valid"] = not event["errors"] and not issues
             if not data["valid"]:
                 print(json.dumps(data, ensure_ascii=False))
                 raise SystemExit(1)

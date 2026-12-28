@@ -85,44 +85,86 @@ IDENTITY = ("repo", "run_id", "task_id", "scope_id", "attempt")
 # Diagnostics persisted in a batch contain only protocol locations, never source or answer text.
 FIELD = re.compile(
     r"repo|run_id|task_id|scope_id|attempt|reply|status|reviewed_paths|findings|unknowns|coverage"
+    r"|items(?:\[\d{1,3}\](?:\[[0-3]\](?:\[\d{1,3}\])?)?)?"
+    r"|topics(?:\[\d{1,3}\](?:\.(?:topic|stance))?)?|coverage\[\d{1,3}\]"
     r"|json\[\d{1,8},\d{1,8}\]|(?:reviewed_paths|unknowns)\[\d{1,3}\]"
     r"|findings\[\d{1,3}\](?:\.(?:claim|limits|topic|stance|evidence))?"
     r"|(?:findings\[\d{1,3}\]\.evidence|coverage)\[\d{1,3}\]\.(?:ref|role|id|line|side|version|path|module|symbol)"
 )
 
 
-def expand_compact(reply):
+def correction_hint(code, fields):
+    """Generate actionable advice only from validated codes and protocol locations."""
+    if not fields:
+        return {"missing":"上次没有收到可归属的回包，请把 task_id 放在开头，返回完整合法 JSON。",
+                "tool":"上次工具调用失败，请重新核对本次任务包并返回完整 JSON。"}.get(code,"请按本次任务包重新回传。")
+    field = fields[0]
+    loc = re.fullmatch(r"json\[(\d+),(\d+)\]",field)
+    if loc:
+        if code == "missing":
+            return (f"上次未收到可归属的回答。批内有无法归属的 JSON 错误（第 {loc[1]} 行、第 {loc[2]} 列），"
+                    "请先写 task_id 并确认 JSON 合法。")
+        return f"上次的回答不是合法 JSON，错误在第 {loc[1]} 行、第 {loc[2]} 列。检查英文双引号、逗号和括号配对。"
+    if code == "invalid_reference":
+        return "任务身份不匹配，拒绝使用其他仓库、范围或尝试的回答。"
+    if code == "reference":
+        return f"{field} 超出范围或与锚点不符。只复制本任务对应版本的 evidence.ref，路径限 allowed_paths。"
+    if field.startswith("topics"):
+        return f"{field} 应指向现有的 items 序号，给出非空 topic 和 stance（yes、no 或 unknown）。"
+    if re.fullmatch(r"items\[\d+\]\[[23]\]",field):
+        if len(fields) > 1:
+            return f"{field} 支持和反证数组合计须有 1 到 500 个真实编号。"
+        return f"{field} 必须是编号数组，单个编号也要加方括号，无反证用 []。"
+    if re.fullmatch(r"items\[\d+\]",field):
+        return f"{field} 每项固定 4 个元素，一项只写一个判断。命题和立场移至顶层 topics。"
+    if field in IDENTITY:
+        return "缺少身份字段 " + "、".join(fields) + "。请原样复制本次模板。"
+    return f"{field} 格式不符，请对照模板，使用非空且已脱敏的短句和合法 JSON。"
+
+
+def expand_compact(reply, schema=SCHEMA):
     """Compact senders attest to reading the cited paths. All normal checks still apply."""
-    if set(reply) - set(IDENTITY) - {"status", "items", "coverage", "unknowns"}:
+    if set(reply) - set(IDENTITY) - {"status", "items", "coverage", "unknowns", "topics"}:
         raise ReplyError("format", "reply")
     items = reply["items"]
     if type(items) is not list or len(items) > 500:
-        raise ReplyError("format", "findings")
+        raise ReplyError("format", "items")
+    topics = reply.get("topics", {})
+    if type(topics) is not dict or not topics.keys() <= {str(i) for i in range(len(items))}:
+        raise ReplyError("format", "topics")
 
     def refs(values, role, field):
         if type(values) is not list or len(values) > 500:
             raise ReplyError("format", field)
         return [dict(ref=v, role=role) for v in values]
 
-    out = {k:v for k,v in reply.items() if k != "items"}
+    out = {k:v for k,v in reply.items() if k not in ("items", "topics")}
     out.update(reviewed_paths=[], findings=[])
     if "coverage" in reply:
         out["coverage"] = refs(reply["coverage"], "support", "coverage")
     for i, item in enumerate(items):
-        field = f"findings[{i}]"
-        if type(item) is not list or len(item) not in (3, 4, 6):
+        field = f"items[{i}]"
+        lengths = (4,) if schema == SCHEMA or "topics" in reply else (3, 4, 6)
+        if type(item) is not list or len(item) not in lengths:
             raise ReplyError("format", field)
-        proof = refs(item[2], "support", field + ".evidence")
+        proof = refs(item[2], "support", field + "[2]")
         if len(item) >= 4:
-            proof += refs(item[3], "counter", field + ".evidence")
+            proof += refs(item[3], "counter", field + "[3]")
+        if not 0 < len(proof) <= 500:
+            raise ReplyError("format", field + "[2]", field + "[3]")
         finding = dict(claim=item[0], limits=item[1], evidence=proof)
-        if len(item) == 6:
+        if str(i) in topics:
+            note = topics[str(i)]
+            if type(note) is not dict or set(note) != {"topic", "stance"}:
+                raise ReplyError("format", f"topics[{i}]")
+            finding.update(note)
+        elif len(item) == 6:
             finding.update(topic=item[4], stance=item[5])
         out["findings"].append(finding)
     return out
 
 
-def validate_result(task, reply, catalog):
+def validate_result(task, reply, catalog, schema=SCHEMA):
     if type(reply) is not dict:
         raise ReplyError("format", "reply")
     wrong = [k for k in IDENTITY if k in reply and
@@ -134,7 +176,8 @@ def validate_result(task, reply, catalog):
         raise ReplyError("format", *missing)
     compact = "items" in reply
     if compact:
-        reply = expand_compact(reply)
+        items = reply["items"]
+        reply = expand_compact(reply, schema)
     if set(reply) - set(IDENTITY) - {"status", "reviewed_paths", "findings", "unknowns", "coverage"}:
         raise ReplyError("format", "reply")
     if reply.get("status") not in ("ok", "partial", "blocked"):
@@ -167,18 +210,21 @@ def validate_result(task, reply, catalog):
     if reply["status"] != "ok" and not reply["unknowns"]:
         raise ReplyError("format", "unknowns")
 
-    def evidence(rows, field):
+    def evidence(rows, field, index=None):
         if type(rows) is not list or not 0 < len(rows) <= 500:
             raise ReplyError("format", field)
         expanded = []
         for i, row in enumerate(rows):
             where = f"{field}[{i}]"
+            if compact and index is not None:
+                n = len(items[index][2])
+                where = f"items[{index}][2][{i}]" if i < n else f"items[{index}][3][{i-n}]"
             if type(row) is not dict or row.get("role") not in ("support", "counter"):
                 raise ReplyError("format", where + ".role")
             if set(row) == {"id", "role"}:
                 row = dict(ref=row["id"], role=row["role"])
             if "ref" in row and (type(row["ref"]) is not str or not names.get(row["ref"])):
-                fault(where + ".ref")
+                fault(where if compact else where + ".ref")
                 continue
             if set(row) == {"ref", "role"}:
                 ref = names[row["ref"]]
@@ -216,13 +262,14 @@ def validate_result(task, reply, catalog):
         if type(item) is not dict or set(item) not in ({"claim", "limits", "evidence"},
                                                       {"claim", "limits", "evidence", "topic", "stance"}):
             raise ReplyError("format", field)
-        text(item["claim"], field + ".claim")
-        text(item["limits"], field + ".limits")
+        text(item["claim"], f"items[{i}][0]" if compact else field + ".claim")
+        text(item["limits"], f"items[{i}][1]" if compact else field + ".limits")
         if "topic" in item:
-            text(item["topic"], field + ".topic")
+            topic = f"topics[{i}]" if compact else field
+            text(item["topic"], topic + ".topic")
             if item["stance"] not in ("yes", "no", "unknown"):
-                raise ReplyError("format", field + ".stance")
-        findings.append(dict(item, evidence=evidence(item["evidence"], field + ".evidence")))
+                raise ReplyError("format", topic + ".stance")
+        findings.append(dict(item, evidence=evidence(item["evidence"], field + ".evidence", i)))
     if faults:
         raise ReplyError("reference", *faults)
     result["reviewed_paths"] = sorted(cited_paths if compact else set(reply["reviewed_paths"]))
@@ -295,7 +342,7 @@ class Review:
             for names in details.values():
                 require(type(names) is list and len(names) <= 20)
                 require(all(type(f) is str and FIELD.fullmatch(f) for f in names))
-        if self.schema == SCHEMA:
+        if self.schema in ("1.2", SCHEMA):
             fields.add("task_timings")
         require(set(event) == fields)
         for field in ("elapsed_ms", "tokens"):
@@ -306,7 +353,7 @@ class Review:
         require(type(sent) is int and 0 <= sent <= len(keys), "派发数无效")
         require(type(errors) is dict and type(replies) is dict)
         require(keys == errors.keys() | replies.keys() and not errors.keys() & replies.keys())
-        if self.schema == SCHEMA:
+        if self.schema in ("1.2", SCHEMA):
             validate_timings(event["task_timings"], keys, sent, replies.keys() if sent else set())
         if self.plan["selected"] == "swarm" and self.width > 1:
             require(sent >= len(replies), "须按宿主实际派发数登记")
@@ -342,8 +389,10 @@ class Review:
                     raise ReplyError("missing")
                 if raw == {"error": "tool"}:
                     raise ReplyError("tool")
+                if isinstance(raw, ReplyError):
+                    raise raw
                 reply = decode(raw) if isinstance(raw, str) else raw
-                results[key] = validate_result(t, reply, self.catalogs[t["repo"]])
+                results[key] = validate_result(t, reply, self.catalogs[t["repo"]], self.schema)
             except ReplyError as e:
                 errors[key] = ("invalid_reference" if self.schema == "1.0" and e.code == "reference" else e.code)
                 diagnostics[key] = e.fields
@@ -357,7 +406,7 @@ class Review:
 
     def receive(self, payload, **metadata):
         event = dict(metadata, **self.inspect(payload))
-        if self.schema == SCHEMA:
+        if self.schema in ("1.2", SCHEMA):
             event.setdefault("task_timings", {})
         else:
             require(not event.pop("task_timings", None), "旧协议不支持单任务计时，请使用 2.3.0 重新取证")
@@ -406,8 +455,8 @@ class Review:
                 if item["reason"] == "dependency":
                     item["blocked_by"] = [k for k in self.tasks[item["task_id"]]["depends"]
                                           if self.results.get(k, {}).get("status", "blocked") == "blocked"]
-        if self.schema == SCHEMA:
-            enrich(summary)
+        if self.schema in ("1.2", SCHEMA):
+            enrich(summary, partial=self.schema == SCHEMA)
         unknowns = {k: r["unknowns"] for k, r in self.results.items() if r["unknowns"]}
         return dict(schema=self.schema, summary=summary, findings=findings, uncovered=missing, unknowns=unknowns,
                     conflicts=self.conflicts, execution_allowed=False)

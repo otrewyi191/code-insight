@@ -303,7 +303,9 @@ class HostCLI(unittest.TestCase):
         self.assertEqual(submitted["elapsed_source"],"next_to_submit")
         self.assertEqual(len(submitted["accepted"]),2)
         retry, = self.cli("swarm","next",d,*self.roots)["tasks"]
-        self.assertEqual(retry["correction"],dict(error="format",fields=["json[1,14]"]))
+        self.assertEqual(retry["correction"]["error"],"format")
+        self.assertEqual(retry["correction"]["fields"],["json[1,14]"])
+        self.assertIn("第 14 列",retry["correction"]["hint"])
         f = self.work/"宿主 原始回包.json"
         f.write_text(json.dumps(answer(retry,retry["evidence"][0])),encoding="utf8")
         second = [d,*self.roots,"--reply-file",key,f,"--batch",2]

@@ -19,7 +19,7 @@ TAIL = EID[-12:]
 
 def compact(task, ref):
     return dict({k:task[k] for k in IDENTITY}, status="ok", unknowns=[],
-                items=[["静态判断", "仅当前入口", [ref], [], "是否有终态", "yes"]])
+                items=[["静态判断", "仅当前入口", [ref], []]], topics={"0":dict(topic="是否有终态", stance="yes")})
 
 
 class Protocol23(unittest.TestCase):
@@ -90,7 +90,8 @@ class Protocol23(unittest.TestCase):
         self.assertEqual(s["task_duration_ms"]["p95"],120)
         s = summarize(parse_timings([("0","20"),("2","30")],[]))
         self.assertEqual(s["task_duration_ms"]["missing"],1)
-        self.assertEqual(s["worker_to_wall_ratio"],"unknown")
+        self.assertEqual(s["worker_to_wall_ratio"],0.2)
+        self.assertEqual(s["worker_to_wall_ratio_scope"],"lower_bound")
         self.assertEqual(s["measured_concurrency"],"unknown")
         s = summarize({k:dict(elapsed_ms=80) for k in windows})
         self.assertEqual(s["worker_to_wall_ratio"],0.96)
@@ -129,7 +130,7 @@ class Host23(unittest.TestCase):
 
     def test_raw_batch_compact_and_clock_replay(self):
         d = self.scan("dispatch","dfx","--commit","HEAD","--host-slots",5,"--path","service/SiteJob.java")
-        self.assertEqual(read(d/"swarm/plan.json")["schema"],"1.2")
+        self.assertEqual(read(d/"swarm/plan.json")["schema"],"1.3")
         batch = self.cli("swarm","next",d,*self.roots,"--exchange",self.work/"交换")
         guide = subprocess.check_output([sys.executable,"-I","-B",base.KIT/"run.py","swarm","guide"]).decode("utf8")
         self.assertEqual(len(batch["tasks"]),3)

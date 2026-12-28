@@ -1,10 +1,8 @@
-# Code Insight 2.3.0 验收报告
+# Code Insight 2.4.0 验收报告
 
-2.3.0 增加 9 项测试。使用虚构的 Java 和 Python 文件、真实的本地 Git 对象和合成的只读回包，覆盖清单编号和简码的等价性、歧义拒绝、文本批量提取、紧凑输入、计时与重试、模型声明定位及无效转义告警。可通过下方命令复现。另用 2.2.0 安装包生成一次三任务归档，以 2.3.0 执行 `check` 校验通过。测试不测量宿主的实际响应时间。
+新增 11 项离线测试，覆盖固定四项和独立命题、精简格式诊断、损坏行隔离、重试指令、派发文件一致性、只读宿主回调、受限单文件交接、空回包计时和部分时间窗。Windows Python 3.13 共运行 85 项，其中 83 项通过，2 项需要符号链接权限。Linux 环境补验链接相关测试。
 
-Linux Python 3.12 的 74 项测试全部通过。Windows Python 3.13 通过 72 项，另 2 项需要创建符号链接，由 Linux 补验。完整包及六个独立包均通过解压调用和安装后调用，两平台构建的 ZIP 摘要一致。
-
-使用 `examples/swarm` 的三份任务各构造 10 条判断。每条保留相同的判断、边界、一条支持和一条反证，两种回包均用 UTF-8 紧凑 JSON，且逐项校验展开后的标准记录相同。完整格式合计 7,302 字节，精简格式合计 4,410 字节，减少 39.6%。文字长度与证据密度会影响结果，体积差异不代表真实运行提速。
+用虚构任务模拟同批 5 份回答损坏 3 份的情况。工具列出 3 处行号，接收其余 2 份，仅让 3 份失败任务进入重试。另用 2.2.0 和 2.3.0 安装包分别生成三任务归档，2.4.0 的 `check` 均通过。以上测试未连接目标宿主或实际业务工程，不能据此推算实际耗时或重试率。
 
 在 Git 克隆根目录复现本版测试和打包。
 
@@ -12,10 +10,18 @@ Linux Python 3.12 的 74 项测试全部通过。Windows Python 3.13 通过 72 �
 python -B -m unittest discover -s tests -v
 python -I -B tools/build.py
 python -I -B tests/verify_packages.py
-python -I -B tests/verify_packages.py --archive dist/code-insight-2.3.0.zip
+python -I -B tests/verify_packages.py --archive dist/code-insight-2.4.0.zip
 python -I -B run.py check examples/submit examples/regression examples/benefit examples/site-review examples/swarm
 python -I -B skills/code-insight/scripts/evidence.py check examples/result --root examples/order-demo
 ```
+
+## 历史协议对照 · 2.3.0
+
+2.3.0 增加 9 项测试。使用虚构的 Java 和 Python 文件、真实的本地 Git 对象和合成的只读回包，覆盖清单编号和简码的等价性、歧义拒绝、文本批量提取、紧凑输入、计时与重试、模型声明定位及无效转义告警。可通过下方命令复现。另用 2.2.0 安装包生成一次三任务归档，以 2.3.0 执行 `check` 校验通过。测试不测量宿主的实际响应时间。
+
+Linux Python 3.12 的 74 项测试全部通过。Windows Python 3.13 通过 72 项，另 2 项需要创建符号链接，由 Linux 补验。完整包及六个独立包均通过解压调用和安装后调用，两平台构建的 ZIP 摘要一致。
+
+使用 `examples/swarm` 的三份任务各构造 10 条判断。每条保留相同的判断、边界、一条支持和一条反证，两种回包均用 UTF-8 紧凑 JSON，且逐项校验展开后的标准记录相同。完整格式合计 7,302 字节，精简格式合计 4,410 字节，减少 39.6%。文字长度与证据密度会影响结果，体积差异不代表真实运行提速。
 
 ## 历史协议对照 · 2.2.0
 

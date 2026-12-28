@@ -266,6 +266,8 @@ def _execute(a,root,out,run_id,note):
     return run
 
 def main(default=None):
+    if hasattr(sys.stderr, "reconfigure"):
+        sys.stderr.reconfigure(encoding="utf8", errors="replace")
     from validate import tools
     if len(sys.argv)>1 and sys.argv[1] in ('check','page','merge'):return tools(sys.argv[1:])
     if len(sys.argv)>1 and sys.argv[1]=='swarm':
