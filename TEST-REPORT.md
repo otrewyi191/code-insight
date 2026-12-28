@@ -1,10 +1,16 @@
-# Code Insight 2.1.0 验收报告
+# Code Insight 2.2.0 验收报告
+
+2.2.0 在 Linux Python 3.12 上运行 65 项测试，Windows Python 3.13 跳过其中 2 项需要创建符号链接的测试，由 Linux 补验。完整包和六个独立包均检查解压调用与安装后调用。
+
+本版增加 8 项回归测试，覆盖预检不落盘、单条精确定位与重试、依赖解锁及失败链、版本混用、任务分配、宿主文件交接与批次计时、静态策略、设计提纲和 DFx 信号。使用虚构数据验证协议，不从离线测试推算真实并发或项目耗时。
+
+23 个虚构任务的协议对照包含 5 个错误引用、1 个损坏的 JSON 和 1 个受阻的下游任务。每个获准重试的任务第二次都返回正确数据。旧协议接收 17 项，新协议经过 6 次重试接收 23 项。该结果说明正确的重试可以恢复覆盖，真实子助手可能再次失败。
 
 2.0.0 的 Windows 基线为 43 项，42 项通过、1 项符号链接测试因权限跳过。2.1.0 增加 14 项，Linux Python 3.12 通过全部 57 项，Windows Python 3.13 通过 55 项，另 2 项符号链接测试由 Linux 覆盖。
 
 - 协议测试使用离线 JSON，覆盖 0、1、3、5、8 个任务，5+3 分批、依赖、降额、无工具回退、单次重试、缺损与重复回包、证据篡改、版本侧、跨仓隔离、串并行一致性和一轮反证复核。
 - 端到端测试复用虚构样例。旧版范围、缓存、只读及脱敏断言继续运行。新增工作区和暂存区变动失效、中文空格路径、回包重放、已安装技能模板寻址与独立 ZIP 验证。
-- [Codex 原生试验](examples/swarm/dfx-review.md) 实际派发三个独立子助手，观察到三个执行区间重叠。三份结果通过核验，其中两项受运行证据限制。公司 CodeAgent 未实测，见[单条验收指令](docs/swarm.md)。离线协议测试不用于证明真实并发。
+- 2.1.0 的 [Codex 原生试验](examples/swarm/dfx-review.md) 实际派发三个独立子助手，观察到三个执行区间重叠。三份结果通过核验，其中两项受运行证据限制。公司 CodeAgent 未实测，见[单条验收指令](docs/swarm.md)。离线协议测试不用于证明真实并发。
 
 在 Git 克隆根目录复现本版测试和打包。
 
@@ -12,7 +18,7 @@
 python -B -m unittest discover -s tests -v
 python -I -B tools/build.py
 python -I -B tests/verify_packages.py
-python -I -B tests/verify_packages.py --archive dist/code-insight-2.1.0.zip
+python -I -B tests/verify_packages.py --archive dist/code-insight-2.2.0.zip
 python -I -B run.py check examples/submit examples/regression examples/benefit examples/site-review examples/swarm
 python -I -B skills/code-insight/scripts/evidence.py check examples/result --root examples/order-demo
 ```

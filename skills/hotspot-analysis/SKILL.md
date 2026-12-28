@@ -7,7 +7,7 @@ description: 只读分析本地 Git 中 Java、Python 及相关配置的新增�
 
 ## 默认使用 Swarm 复核
 
-收到 `role=worker` 时只按任务包的只读契约回传 JSON，不调度、不写文件。主助手在取证前执行一次 `python -I -B "<本技能绝对目录>/scripts/run.py" swarm guide`，按返回的共享规范操作。默认 `swarm`，每批 3 项。将实际原生子助手额度作为 `--host-slots 0..5` 追加到下方所选分析命令，未提供工具则填 0 并串行说明原因。工程外新建报告，取证一次。纯统计直接结束。有语义任务时用 `swarm next`，同轮派发、收齐后 `swarm submit`，循环至无任务再 `swarm merge`。主助手核对证据后统一交付。用户可以指定自动、串行或并发数。
+收到 `role=worker` 时只按任务包的只读契约回传 JSON，不调度、不写文件。主助手在取证前执行一次 `python -I -B "<本技能绝对目录>/scripts/run.py" swarm guide`，按返回的共享规范操作。默认 `swarm`，每批最多 5 项，受宿主实际额度限制。将实际原生子助手额度作为 `--host-slots 0..5` 追加到下方所选分析命令，未提供工具则填 0 并串行说明原因。工程外新建报告，取证一次。纯统计或仅取证（`--strategy static`）直接结束，标明未做语义复核。有语义任务时用 `swarm next`，大任务优先用 `--exchange` 导出完整任务。只读 worker 用证据的 `ref` 简码。同轮派发、收齐后先 `swarm preflight` 定位问题，再 `swarm submit`，循环至无任务再 `swarm merge`。主助手核对证据后统一交付。用户可以指定自动、串行或并发数。
 
 只运行本地 Git 历史与双侧符号分析。禁止调用全量静态体检、设计绘图、DFx、日志老化和重构建议。使用 Python 3.9+ 标准库与已有 Git。将 S 替换为技能目录，R 为授权工程，D 为新的报告目录。Windows 可用 `python`。
 

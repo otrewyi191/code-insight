@@ -5,7 +5,7 @@ from pathlib import Path
 
 from snapshot import digest
 
-SCHEMA = "1.0"
+SCHEMA = "1.1"
 CORE = Path(__file__).resolve().parent
 GUIDE = CORE / "swarm-guide.md"
 WORKER = CORE / "swarm-worker.md"
@@ -53,11 +53,13 @@ def batches(tasks, width, done=()):
 
 def decide(options, tasks):
     requested, limit, slots = (options[k] for k in ("strategy", "concurrency", "host_slots"))
-    if requested not in ("swarm", "auto", "serial") or type(limit) is not int or not 1 <= limit <= 5:
+    if requested not in ("swarm", "auto", "serial", "static") or type(limit) is not int or not 1 <= limit <= 5:
         raise ValueError("调度参数无效")
     if type(slots) is not int or not 0 <= slots <= 5:
         raise ValueError("宿主额度无效")
     width = min(limit, slots)
+    if requested == "static":
+        return "static", 1, "仅机器取证，跳过语义复核"
     if not tasks:
         reason = "仅统计或无可分派证据，静态分析完成"
     elif requested == "serial":
@@ -88,9 +90,25 @@ def groups(rows, key, maximum=12):
         yield [row for k in keys[i:i + size] for row in by_key[k]]
 
 
+def balanced_scenarios(checks):
+    """Keep each scenario intact and spread large checklists across the existing task budget."""
+    scenes = defaultdict(list)
+    for row in checks:
+        scenes[row["scenario_id"]].append(row)
+    if not scenes:
+        return []
+    size = (len(scenes) + 11) // 12
+    buckets = [[] for _ in range((len(scenes) + size - 1) // size)]
+    for key in sorted(scenes, key=lambda k: (-len(scenes[k]), k)):
+        min(buckets, key=len).extend(scenes[key])
+    return sorted(buckets, key=len, reverse=True)
+
+
 def tasks_for(root, run):
     mode, repo = run["mode"], run["repo"]
     options = run["review"]
+    if options["strategy"] == "static":
+        return [], {}
     active = {m: state["files"] for m, state in run["modules"].items()
               if state["status"] != "skipped"}
     tasks, catalog = [], {}
@@ -164,8 +182,10 @@ def tasks_for(root, run):
             for q in (FLOW, ACTION, FAILURE):
                 parts.append((q, [c for c in checks if questions.get(c["dimension"], ACTION) == q]))
         else:
+            partitions = (balanced_scenarios(checks) if options.get("schema") == SCHEMA else
+                          groups(checks, lambda c: c["scenario_id"]))
             parts = [("按场景复核适用性、正反证和变更归因，区分静态条件与业务结论。", part)
-                     for part in groups(checks, lambda c: c["scenario_id"])]
+                     for part in partitions]
         for q, part in parts:
             scopes = {c["scenario_id"] for c in part}
             refs = [i for c in checks if c["scenario_id"] in scopes

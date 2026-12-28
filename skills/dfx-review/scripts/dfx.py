@@ -108,7 +108,7 @@ def _scene(obj,ctx,changes,ev):
             if not v or (c.get(key) or c["path"])!=v.path: continue
             if c["id"] not in primary: primary.append(c["id"])
             changed=set(c[seq])
-            marker=next((i for i in v.numbers if i in changed and v.file.lines[i-1].strip()),None)
+            marker=v.actual(changed)
             if marker:
                 point=ev.unit(v,"旧变更行" if seq=="removed" else "当前变更行",marker)
                 refs.insert(0,point)

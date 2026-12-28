@@ -1,24 +1,25 @@
 # 主助手的协作流程
 
-1. 仅主助手调度。收到 role=worker 的任务后立即停止本流程，按随包指定的 worker 规范回传。原生工具无法使用时亲自串行复核。不得开线程、启动多个 CLI、让一个模型分饰多角或虚构工具参数。
-2. S 为当前技能绝对目录，R 为授权工程，D 为工程外全新的报告目录。先确认宿主可同轮使用的独立子助手数 N，最多声明 5，未知填 0。默认 swarm，每批 3 项。按用户意图解析 --strategy auto|swarm|serial、--concurrency 1..5，解释热点原因加 --explain。仅运行选中的取证命令一次，追加 --host-slots N。多仓重复 --root，共用一份计划。入口示例
+1. 仅主助手调度。role=worker 只按随包指定的 worker 规范回传。不可用线程、多个 CLI 或角色扮演模拟并发。S 为当前技能绝对目录，R 为授权工程，D 为工程外全新的报告目录。先确认实际可同时派发的独立子助手数 N，最多 5，未知填 0。默认 swarm，实际上限取用户要求、宿主额度和 5 的最小值。--strategy 可选 swarm、auto、serial、static，--concurrency 可选 1 至 5。解释热点原因加 --explain。取证一次，追加 --host-slots N。多仓重复 --root，共用一份计划。下例假定有五个可用名额。
 
-```bash
-python -I -B "<S>/scripts/run.py" dfx --commit HEAD --root "<R>" --out "<D>" --host-slots 3
-python -I -B "<S>/scripts/run.py" swarm next "<D>" --root "<R>"
-```
+    python -I -B "<S>/scripts/run.py" dfx --commit HEAD --root "<R>" --out "<D>" --host-slots 5
+    python -I -B "<S>/scripts/run.py" swarm next "<D>" --root "<R>"
 
-3. 纯统计或零任务直接交付静态结果，说明缺失材料。有任务时，读取 next 的 batch、dispatch 和 tasks。native 表示按任务逐一把完整对象作为自包含指令，在同一轮并列发给原生子助手。CodeAgent 用实际提供的 Agent 工具、Explore 只读子类型，Codex 在用户授权多 Agent 时用原生独立上下文。不要传入父会话。只让 worker 用 Read 各读一次 read_once 中的文件，禁止再用 Skill 加载。main 表示主助手自己按同一证据约束回读，不派发。不要用计划批大小报告实际并发。
-4. 同步收齐本批回包，确认身份、范围、脱敏和证据。以 task_id 为键，值为回包对象或原始 JSON 字符串，用 UTF-8 标准输入交给 submit。不要在命令中执行或插值拼接不受信回复。缺包省略对应键，工具暂时失败用 {"error":"tool"}。损坏的外层信封仅重新封装。--sent 为宿主确认实际派发数，串行填 0。若遇限流加 --limited，下一批降低额度。只有能实测才传 --elapsed-ms、--tokens。无数据就省略。不得将未验证回包存入报告。
+2. 纯统计、static 或零任务直接交付静态结果，说明未做语义复核和缺失材料。有任务时读取 batch、dispatch 和 tasks。大任务首选在 next 命令后附加 --exchange "<本批全新临时目录>"，工具一次导出所有完整任务。主助手把每个 packet 的绝对路径和只读要求交给对应子助手。临时目录由宿主管理，位于所有工程及报告之外，禁止公开。若不用导出，某项 next_offset 非空时追加 --task 任务编号 --offset 下一偏移，把各页 subjects、rules、allowed_paths 与 evidence 合并，禁止多次派发同一任务。
 
-```bash
-python -I -B "<S>/scripts/run.py" swarm submit "<D>" --root "<R>" --batch 1 --sent 3
-python -I -B "<S>/scripts/run.py" swarm next "<D>" --root "<R>"
-python -I -B "<S>/scripts/run.py" swarm merge "<D>" --root "<R>"
-python -I -B "<S>/scripts/run.py" check "<D>"
-```
+3. native 时将各任务同轮并列发给独立子助手。CodeAgent 用原生 Agent 工具的 Explore 只读类型，Codex 在用户授权多 Agent 时使用原生独立上下文。不传父会话。只让 worker 用 Read 各读一次指定文件，不再用 Skill 加载。指令包含四条要求。保留 reply_template 的五项身份，路径限实际读过的 allowed_paths，引用对应简码或完整原始证据且不得修正行号，JSON 字符串只用英文双引号。main 由主助手按同一规则亲自回读，禁止派发。未覆盖全部材料时标明 partial。
 
-5. 每次提交后重新 next，严格按新批次执行，tasks 为空才 merge。缺包、格式或工具错误最多重派一次，第二次失败保留未覆盖。材料不足用 partial 或 blocked，禁止重派。依赖未完成时不得提前执行。审核分歧时先回读双方原始证据，关键命题用相同 topic 及 yes/no 表示。counter 任务仅一轮，传中性问题和证据，不传投票或诱导性结论。不得按多数决。仍未解决的写明缺项。分析期间输入变化时停止引用该轮结论，在新目录重做。
-6. 只由主助手将 swarm/merged.json 中已核实的结论整合成一份所选模式的中文交付物。去重交叉意见，保留证据、反证、适用条件、未覆盖任务、冲突和未知项。仅 views 时只交付视图。跨语言关系核对协议、目标、调用点和字段，无法证实就标断点。禁止落地执行重构。报告、缓存、人工稿和任何业务文件均不覆盖。说明实际模式、实际派发、批次和已观测限制。
+4. 同步收齐本批。优先通过宿主捕获原始回包。若有独立 JSON 文件，在 preflight 和 submit 后重复传入 --reply-file 任务编号 文件路径。也可由宿主把每份原始回答保存到 --exchange 导出指定的 reply 路径，两条命令均传同一 --exchange 目录。不得让子助手写文件。仅能收到文本时，向两条命令的 UTF-8 标准输入传同一对象，以 task_id 为键，值为原始 JSON 字符串或回包对象。禁止在命令中插值或执行回复。缺包省略键，工具暂时失败填 {"error":"tool"}。未验证内容不写入报告。
 
-任务分页。派发前如某项 next_offset 非空，主助手用同一 next 命令追加 --task 任务编号 --offset 下一偏移，按需将各页的 subjects、rules 和 evidence 合并到该任务。禁止因分页重复派发。材料过多时标明实际复核范围，未覆盖部分记 partial。
+    python -I -B "<S>/scripts/run.py" swarm preflight "<D>" --root "<R>" --batch 1
+    python -I -B "<S>/scripts/run.py" swarm submit "<D>" --root "<R>" --batch 1 --sent 3
+    python -I -B "<S>/scripts/run.py" swarm next "<D>" --root "<R>"
+
+5. preflight 不写批次，不消耗重试。退出 1 时按 diagnostics 的任务和字段检查原始回答或修复传输问题，json[行,列] 从 1 开始，数组下标从 0 开始。不得猜填身份、证据或结论。外层信封损坏先重新封装。未修复的单项随其余结果一起 submit，仅失败任务按规则重派。--sent 为实际派发数，串行填 0。限流加 --limited。耗时自动从本批第一次 next 计至 submit，含等待及中转。宿主有实测值可传 --elapsed-ms 覆盖。有实际用量才传 --tokens。
+
+6. 每次提交后重新 next。仅对缺包、格式、可恢复引用错误和工具失败重派一次。跨仓或旧轮身份不符直接拒绝。重试失败、材料不足或依赖受阻时列明未覆盖项，禁止提前执行下游任务。关键争议使用中性 topic 及 yes/no。counter 只复核一轮，传问题和证据，不传投票或诱导性结论。输入变动时停止引用本轮结果，换新目录重新分析。tasks 为空才合并。
+
+    python -I -B "<S>/scripts/run.py" swarm merge "<D>" --root "<R>"
+    python -I -B "<S>/scripts/run.py" check "<D>"
+
+7. 主助手回读跨模块调用、异常和资源生命周期，核对双方原始证据。依据 swarm/merged.json 写一份中文交付物，保留证据、反证、适用条件、冲突和未知项。跨语言关系核对协议、目标、调用点和字段，无法证实就标断点。只要视图时只交付视图。完整设计动笔前先读 references/output.md，再执行 scripts/evidence.py outline 和成稿 check。报告、缓存、人工稿和业务文件均不覆盖。禁止执行重构。说明真实派发数、接收数、批次、重试、计时来源和限制，不把额度当实测并发。

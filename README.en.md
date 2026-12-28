@@ -6,7 +6,7 @@ Code Insight reads Java and Python source, configuration and local Git history. 
 
 ## Swarm reviews
 
-Since 2.1.0, the default strategy is `swarm`. A capable host dispatches independent read-only agents in batches of three, with a shared limit of one to five. The main assistant verifies their evidence and writes one report. Use `--strategy auto` for lightweight work or `--strategy serial` to disable delegation. Rankings alone need no agent. Without a native tool the main assistant reviews sequentially. Python by itself prepares a plan and never launches an agent. See the [host protocol](docs/swarm.md) and [recorded Codex trial](examples/swarm/dfx-review.md).
+Since 2.1.0, the default strategy is `swarm`. A capable host dispatches independent read-only agents in batches of up to five, capped by the host’s declared capacity. The main assistant verifies their evidence and writes one report. Use `--strategy auto` for lightweight work or `--strategy serial` to disable delegation. Use `--strategy static` for machine evidence only. As of 2.2.0, `swarm next --exchange` exports complete task files, `swarm preflight` identifies invalid fields without recording a result, and `swarm submit` can import host-captured JSON directly. Workers can cite an exact anchor by its `ref`. Recoverable reference errors get one retry. Batch time includes handoff unless the host supplies a measurement. Rankings alone need no agent. Without a native tool the main assistant reviews sequentially. Python by itself prepares a plan and never launches an agent. See the [host protocol](docs/swarm.md) and [recorded Codex trial](examples/swarm/dfx-review.md).
 
 ## Quick start
 

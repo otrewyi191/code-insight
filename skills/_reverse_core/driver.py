@@ -236,7 +236,8 @@ def execute(a,root,out,run_id):
              scenarios=[dict(id=k,**{key:sorted(set(v)) for key,v in items.items()}) for k,items in rows.items()]))
     run['auxiliary']={f.name:sha_file(f) for f in (out/'trace.json',out/'changes.json') if f.is_file()}
     run['index_hash']=ctx.get('index_hash')
-    run['review']=dict(strategy=a.strategy,concurrency=a.concurrency,host_slots=a.host_slots,explain=a.explain)
+    from swarm_plan import SCHEMA
+    run['review']=dict(schema=SCHEMA,strategy=a.strategy,concurrency=a.concurrency,host_slots=a.host_slots,explain=a.explain)
     run['collection_member']=len(a.root)>1
     dump(out/'run.json',run)
     index(out,run)

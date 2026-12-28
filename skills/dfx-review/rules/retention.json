@@ -1,7 +1,7 @@
 [
   {
     "id": "DFX-RET-001",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "name": "集中留存与本地老化边界",
     "description": "单独核实应用、主机、容器、审计数据与外部平台留存",
     "dimension": "retention",
@@ -14,14 +14,12 @@
       "other"
     ],
     "trigger": [
-      "log",
       "failure",
-      "early",
       "audit",
       "logconfig"
     ],
     "exclude": [],
-    "applies_to": "同一业务场景出现任一触发事实，按实际字段和协议核对。",
+    "applies_to": "只在日志配置、审计或异常处理场景核对。普通业务打印和提前返回由诊断规则复核。",
     "exclusions": "测试、纯格式、无关配置和明确不承载本职责的路径",
     "evidence": "复用本次日志老化证据，核实写入目标、滚动、删除执行者和集中平台规则",
     "method": "复用本次日志老化证据，核实写入目标、滚动、删除执行者和集中平台规则",

@@ -84,6 +84,9 @@ def validate(root,project,work,item,skill,mode,file):
             batch=json.loads(run(script,'swarm','next',path,'--root',project))
             assert batch['tasks'],(item,mode)
             for t in batch['tasks']:
+                if report["review"].get("schema") == "1.1":
+                    assert all(r["ref"] for r in t["evidence"])
+                    assert t["reply_template"]["task_id"] == t["task_id"]
                 for ref in t['read_once']:
                     assert Path(ref).is_file() and Path(ref).is_relative_to(installer if i else root),ref
     if item=='dfx-review':

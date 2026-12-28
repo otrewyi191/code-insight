@@ -19,7 +19,7 @@ SIGNS = {
  "address": ("地址与端口", r"\b(?:ip|ipv[46]|inet\w*|[a-z_]*(?:host|hostname|ipaddress|address|url|endpoint|listen|cidr)|port|domain|bind|dns|proxy)\b|\b(?:[a-f\d]{1,4}:){2,}|::[a-f\d]|(?:\d+\.){3}\d+"),
  "schedule": ("周期调度", r"@(?:Scheduled|periodic_task|scheduler\.\w+|repeat_every)|\b(?:cron|crontab|fixedDelay|fixedRate|add_job|scheduleAtFixedRate|CronJob|quartz|beat_schedule)\b"),
  "async": ("异步任务", r"@(?:Async|shared_task|task|celery\.task|app\.task)\b|async\s+def|CompletableFuture|\.submit\s*\(|\.delay\(|\b(?:create_task|run_async|send_task|apply_async)\s*\("),
- "message": ("消息消费或发布", r"@(?:KafkaListener|RabbitListener|JmsListener|EventListener|StreamListener|SqsListener)|\b(?:KafkaConsumer|consumer|basic_consume|subscribe|KafkaTemplate|RabbitTemplate|message)\b"),
+ "message": ("消息消费或发布", r"@(?:KafkaListener|RabbitListener|JmsListener|EventListener|StreamListener|SqsListener)|\b(?:KafkaConsumer|KafkaProducer|KafkaTemplate|RabbitTemplate|JmsTemplate)\b|\b(?:basic_consume|basic_publish|subscribe|publishEvent|convertAndSend)\s*\(|\b(?:producer\.send|consumer\.poll)\s*\("),
  "file": ("文件传输或落地", r"(?:download|upload|unzip|extractall|copyfile|read_csv|to_csv|tempfile|multipartfile|zipfile|tmpdir|importFile|exportFile|exportData|\bFiles\.|(?:sftp|ftp)\.(?:get|put)|open\s*\()"),
  "write": ("数据写入或状态转换", r"\b(?:insert\s+into|update\s+[\w.]+\s+set|delete\s+from|merge\s+into)|\.(?:save\w*|insert\w*|delete\w*|update\w*|setStatus|setState|commit|persist|flush|bulk_create|add_all)\s*\(|(?:session|repository|dao)\.add\s*\(|\.(?:state|status)\s*=[^=]"),
  "log": ("日志事件", r"\b(?:log|logger|logging|LOG\w*)\.(?:trace|debug|info|warn(?:ing)?|error|severe|exception|critical|fatal|log)\s*\("),
@@ -73,9 +73,23 @@ def clear_comments(text,lang):
     text=re.sub(r"<!--[\s\S]*?-->",lambda m:"\n"*m[0].count("\n"),text)
     return ["" if line.lstrip().startswith(("#","--","!","//")) else line for line in text.splitlines()]
 
+# HTTP/DTO status is not evidence of persistence. Keep other writes on the same line.
+RESPONSE_STATUS = re.compile(
+    r"\b(?:\w*(?:response|resp|rsp|result|reply)|res)(?:\s*\(\s*\))?\s*\.\s*"
+    r"(?:set(?:Status|State)\s*\(|(?:status|state)\s*=[^=])", re.I)
+
+
+def signal_text(text, fact):
+    if fact == "write":
+        return RESPONSE_STATUS.sub(" ", text)
+    if fact == "message":
+        return JAVA_CMT.sub(" ", text)
+    return text
+
+
 def labels(path,lang,lines):
     text="\n".join(lines)
-    facts={k for k,rx in PATTERNS if rx.search(text)}
+    facts={k for k,rx in PATTERNS if rx.search(signal_text(text,k))}
     p=path.lower()
     if lang=="config":
         if re.search(r"messages?|/i18n/|/locale/|/locales/|[_./-](?:zh|en)(?:\.|[-_])",p):
@@ -84,7 +98,7 @@ def labels(path,lang,lines):
             facts.add("config")
         if re.search("dockerfile|compose|deploy|/k8s/|values\\.ya?ml|/helm/",p) or re.search(r"(?:apiVersion|containers|replicas|resources|volumes)\s*:",text):
             facts.add("deploy")
-        if "log" in PurePosixPath(p).name: facts.add("logconfig")
+        if re.search(r"(?:^|[._-])log(?:back|4j2?|ging|rotate)?(?:[._-]|$)",PurePosixPath(p).name): facts.add("logconfig")
         facts -= {"early","api","audit","failure","account","message","third","write","query","async","log","file","external"}
         if re.search(r"(?:sftp|ssh|ftp|http|rpc)",text,re.I) and "address" in facts:
             facts.add("address")
@@ -123,11 +137,29 @@ class Unit:
     def first(self,rx,default=None):
         if isinstance(rx,str): rx=re.compile(rx,re.I)
         return next((i for i,line in zip(self.numbers,self.lines) if rx.search(line)),default)
-    def actual(self):
-        return self.first(r"\S", self.line)
+    def actual(self, changed=None):
+        fallback = None
+        for i,line in zip(self.numbers,self.lines):
+            if changed is not None and i not in changed:
+                continue
+            code = line.strip()
+            if not code or not code.strip("{};"):
+                continue
+            if fallback is None:
+                fallback = i
+            if self.lang in ("java","python") and (
+                    code.startswith(("@","package ","import ","from ","class ","def ","async def "))
+                    or (self.lang == "java" and code.endswith("{") and ";" not in code)):
+                continue
+            return i
+        return fallback if changed is not None else fallback or self.line
+
     def fact_line(self,fact):
         if fact in SIGNS:
-            return self.first(SIGNS[fact][1],self.actual())
+            rx = re.compile(SIGNS[fact][1],re.I)
+            for i,line in zip(self.numbers,self.lines):
+                if rx.search(signal_text(line,fact)):
+                    return i
         return self.actual()
 
 class Source:

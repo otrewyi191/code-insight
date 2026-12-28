@@ -6,13 +6,26 @@ from snapshot import digest
 from swarm_plan import SCHEMA
 
 
-class InvalidReference(ValueError):
-    """A foreign or forged reference is terminal, not a transient tool failure."""
+class ReplyError(ValueError):
+    """Only emit protocol field names and fixed codes, never untrusted reply values."""
+    def __init__(self, code, *fields):
+        self.code = code
+        self.fields = list(fields)
+        super().__init__(code + " " + ", ".join(fields))
 
 
-def bound(condition):
-    if not condition:
-        raise InvalidReference("任务身份、范围或证据不一致")
+def ref_key(ref):
+    return digest(ref)[:16]
+
+
+def reference_index(task, catalog):
+    index = {}
+    for eid in task["evidence_ids"]:
+        for ref in catalog[eid]:
+            key = ref_key(ref)
+            require(key not in index or index[key] == ref, "证据简码冲突")
+            index[key] = ref
+    return index
 
 
 def require(condition, message="回传格式错误"):
@@ -34,47 +47,110 @@ def safe_text(text):
 IDENTITY = ("repo", "run_id", "task_id", "scope_id", "attempt")
 
 
+# Diagnostics persisted in a batch contain only protocol locations, never source or answer text.
+FIELD = re.compile(
+    r"repo|run_id|task_id|scope_id|attempt|reply|status|reviewed_paths|findings|unknowns|coverage"
+    r"|json\[\d{1,8},\d{1,8}\]|(?:reviewed_paths|unknowns)\[\d{1,3}\]"
+    r"|findings\[\d{1,3}\](?:\.(?:claim|limits|topic|stance|evidence))?"
+    r"|(?:findings\[\d{1,3}\]\.evidence|coverage)\[\d{1,3}\]\.(?:ref|role|id|line|side|version|path|module|symbol)"
+)
+
+
 def validate_result(task, reply, catalog):
-    require(type(reply) is dict)
-    require(set(IDENTITY) <= reply.keys() and type(reply["attempt"]) is int)
-    bound(all(reply[k] == task[k] for k in IDENTITY))
-    require(set(reply) <= set(IDENTITY) | {"status", "reviewed_paths", "findings", "unknowns", "coverage"})
-    require(reply.get("status") in ("ok", "partial", "blocked"))
+    if type(reply) is not dict:
+        raise ReplyError("format", "reply")
+    wrong = [k for k in IDENTITY if k in reply and
+             (type(reply[k]) is not type(task[k]) or reply[k] != task[k])]
+    if wrong:
+        raise ReplyError("invalid_reference", *wrong)
+    missing = [k for k in IDENTITY if k not in reply]
+    if missing:
+        raise ReplyError("format", *missing)
+    if set(reply) - set(IDENTITY) - {"status", "reviewed_paths", "findings", "unknowns", "coverage"}:
+        raise ReplyError("format", "reply")
+    if reply.get("status") not in ("ok", "partial", "blocked"):
+        raise ReplyError("format", "status")
     for key in ("reviewed_paths", "findings", "unknowns"):
-        require(type(reply.get(key)) is list and len(reply[key]) <= 500)
-    require(type(reply.get("coverage", [])) is list)
-    allowed = {key: catalog[key] for key in task["evidence_ids"]}
-    paths = {r["path"] for rows in allowed.values() for r in rows}
-    for path in reply["reviewed_paths"]:
-        bound(type(path) is str and path in paths)
-    for note in reply["unknowns"]:
-        safe_text(note)
-    require(reply["status"] == "ok" or reply["unknowns"], "未完成须说明原因")
+        if type(reply.get(key)) is not list or len(reply[key]) > 500:
+            raise ReplyError("format", key)
+    index = reference_index(task, catalog)
+    paths = {r["path"] for r in index.values()}
+    faults = []
 
-    def evidence(rows):
-        require(type(rows) is list and 0 < len(rows) <= 500)
-        for row in rows:
-            require(type(row) is dict and row.get("role") in ("support", "counter"))
-            ref = {k: v for k, v in row.items() if k != "role"}
-            require(type(ref.get("id")) is str and ref.get("path") in reply["reviewed_paths"])
-            bound(any(digest(ref) == digest(x) for x in allowed.get(ref["id"], [])))
-        return distinct(rows)
+    def fault(field):
+        if len(faults) < 20:
+            faults.append(field)
 
-    result = dict(reply, reviewed_paths=sorted(set(reply["reviewed_paths"])),
-                  unknowns=sorted(set(reply["unknowns"])))
+    def text(value, field):
+        try:
+            safe_text(value)
+            value.encode("utf8")
+        except ValueError:
+            raise ReplyError("format", field) from None
+
+    for i, path in enumerate(reply["reviewed_paths"]):
+        if type(path) is not str or path not in paths:
+            fault(f"reviewed_paths[{i}]")
+    for i, note in enumerate(reply["unknowns"]):
+        text(note, f"unknowns[{i}]")
+    if reply["status"] != "ok" and not reply["unknowns"]:
+        raise ReplyError("format", "unknowns")
+
+    def evidence(rows, field):
+        if type(rows) is not list or not 0 < len(rows) <= 500:
+            raise ReplyError("format", field)
+        expanded = []
+        for i, row in enumerate(rows):
+            where = f"{field}[{i}]"
+            if type(row) is not dict or row.get("role") not in ("support", "counter"):
+                raise ReplyError("format", where + ".role")
+            if "ref" in row and (type(row["ref"]) is not str or row["ref"] not in index):
+                fault(where + ".ref")
+                continue
+            if set(row) == {"ref", "role"}:
+                ref = index[row["ref"]]
+            else:
+                ref = {k: v for k, v in row.items() if k not in ("role", "ref")}
+                eid = ref.get("id")
+                if type(eid) is not str or eid not in task["evidence_ids"]:
+                    fault(where + ".id")
+                    continue
+                # One history ID can have multiple anchors on either side. Never splice them.
+                candidates = [index[row["ref"]]] if "ref" in row else catalog[eid]
+                if not any(digest(ref) == digest(r) for r in candidates):
+                    def mismatches(r):
+                        return [k for k in r if k not in ref or digest(r[k]) != digest(ref[k])]
+                    fields = min((mismatches(r) for r in candidates), key=len)
+                    for name in fields or ["ref"]:
+                        fault(where + "." + name)
+                    continue
+            if ref["path"] not in reply["reviewed_paths"]:
+                fault(where + ".path")
+                continue
+            expanded.append(dict(ref, role=row["role"]))
+        return distinct(expanded)
+
+    result = dict(reply, unknowns=sorted(set(reply["unknowns"])))
     if "coverage" in reply:
-        result["coverage"] = evidence(reply["coverage"])
+        result["coverage"] = evidence(reply["coverage"], "coverage")
     findings = []
-    for item in reply["findings"]:
-        require(type(item) is dict and set(item) in ({"claim", "limits", "evidence"},
-                                                     {"claim", "limits", "evidence", "topic", "stance"}))
-        safe_text(item["claim"])
-        safe_text(item["limits"])
+    for i, item in enumerate(reply["findings"]):
+        field = f"findings[{i}]"
+        if type(item) is not dict or set(item) not in ({"claim", "limits", "evidence"},
+                                                      {"claim", "limits", "evidence", "topic", "stance"}):
+            raise ReplyError("format", field)
+        text(item["claim"], field + ".claim")
+        text(item["limits"], field + ".limits")
         if "topic" in item:
-            safe_text(item["topic"])
-            require(item["stance"] in ("yes", "no", "unknown"))
-        findings.append(dict(item, evidence=evidence(item["evidence"])))
-    require(findings or result.get("coverage") or reply["status"] == "blocked", "无发现时须提供覆盖证据")
+            text(item["topic"], field + ".topic")
+            if item["stance"] not in ("yes", "no", "unknown"):
+                raise ReplyError("format", field + ".stance")
+        findings.append(dict(item, evidence=evidence(item["evidence"], field + ".evidence")))
+    if faults:
+        raise ReplyError("reference", *faults)
+    result["reviewed_paths"] = sorted(set(reply["reviewed_paths"]))
+    if not (findings or result.get("coverage") or reply["status"] == "blocked"):
+        raise ReplyError("format", "coverage")
     result["findings"] = distinct(findings)
     return result
 
@@ -97,6 +173,8 @@ def disputes(tasks, results):
 class Review:
     def __init__(self, plan, catalogs):
         self.plan, self.catalogs = plan, catalogs
+        self.schema = plan.get("schema", SCHEMA)
+        self.diagnostics = {}
         self.tasks = {t["task_id"]: t for t in plan["tasks"]}
         self.width = plan["width"]
         self.results = {}
@@ -129,7 +207,18 @@ class Review:
         batch = self.ready()
         require(batch and event["batch"] == len(self.rounds)+1, "拒绝过期或重复批次")
         require(type(event["batch"]) is int and type(event["limited"]) is bool)
-        require(set(event) == {"batch", "limited", "sent", "elapsed_ms", "tokens", "results", "errors"})
+        fields = {"batch", "limited", "sent", "elapsed_ms", "tokens", "results", "errors"}
+        if self.schema == SCHEMA:
+            fields.update(("diagnostics", "elapsed_source"))
+            source = event["elapsed_source"]
+            require(source in ("host", "next_to_submit", "unknown"))
+            require((source == "unknown") == (event["elapsed_ms"] == "unknown"))
+            details = event["diagnostics"]
+            require(type(event["errors"]) is dict and type(details) is dict and details.keys() == event["errors"].keys())
+            for names in details.values():
+                require(type(names) is list and len(names) <= 20)
+                require(all(type(f) is str and FIELD.fullmatch(f) for f in names))
+        require(set(event) == fields)
         for field in ("elapsed_ms", "tokens"):
             n = event[field]
             require(n == "unknown" or (type(n) is int and n >= 0))
@@ -146,7 +235,9 @@ class Review:
             key = t["task_id"]
             self.attempts[key] += 1
             if key in errors:
-                require(errors[key] in ("missing", "format", "tool", "invalid_reference"))
+                require(errors[key] in ("missing", "format", "tool", "invalid_reference") or
+                        (self.schema == SCHEMA and errors[key] == "reference"))
+                self.diagnostics[key] = dict(error=errors[key], fields=event.get("diagnostics", {}).get(key, []))
                 if t["attempt"] == 2 or errors[key] == "invalid_reference":
                     self.failed[key] = errors[key]
             else:
@@ -157,27 +248,39 @@ class Review:
         if event["limited"]:
             self.width = max(1, self.width-1)
 
-    def receive(self, payload, **metadata):
+    def inspect(self, payload):
         batch = self.ready()
-        require(type(payload) is dict and payload.keys() <= {t["task_id"] for t in batch}, "过期或额外的回包")
-        event = dict(metadata, results={}, errors={})
+        require(batch and type(payload) is dict and payload.keys() <= {t["task_id"] for t in batch},
+                "无就绪任务、过期或额外的回包")
+        results, errors, diagnostics = {}, {}, {}
         for t in batch:
             key = t["task_id"]
-            if key not in payload:
-                event["errors"][key] = "missing"
-                continue
-            raw = payload[key]
-            if raw == {"error": "tool"}:
-                event["errors"][key] = "tool"
-                continue
+            raw = payload.get(key)
             try:
+                if key not in payload:
+                    raise ReplyError("missing")
+                if raw == {"error": "tool"}:
+                    raise ReplyError("tool")
                 reply = decode(raw) if isinstance(raw, str) else raw
-                event["results"][key] = validate_result(t, reply, self.catalogs[t["repo"]])
-            except InvalidReference:
-                event["errors"][key] = "invalid_reference"
-            except (ValueError, KeyError, TypeError):
-                # Never write unverified text, even into a diagnostic.
-                event["errors"][key] = "format"
+                results[key] = validate_result(t, reply, self.catalogs[t["repo"]])
+            except ReplyError as e:
+                errors[key] = ("invalid_reference" if self.schema == "1.0" and e.code == "reference" else e.code)
+                diagnostics[key] = e.fields
+            except json.JSONDecodeError as e:
+                errors[key] = "format"
+                diagnostics[key] = [f"json[{e.lineno},{e.colno}]"]
+            except (ValueError, KeyError, TypeError, RecursionError):
+                errors[key] = "format"
+                diagnostics[key] = ["reply"]
+        return dict(results=results, errors=errors, diagnostics=diagnostics)
+
+    def receive(self, payload, **metadata):
+        event = dict(metadata, **self.inspect(payload))
+        if self.schema == SCHEMA:
+            event.setdefault("elapsed_source", "unknown" if event["elapsed_ms"] == "unknown" else "host")
+        else:
+            event.pop("diagnostics")
+            event.pop("elapsed_source", None)
         self.apply(event)
         return event
 
@@ -204,12 +307,22 @@ class Review:
                        planned=len(self.plan["tasks"]), dispatched=sent, counter_reviews=len(self.conflicts),
                        ok=statuses["ok"], partial=statuses["partial"], blocked=statuses["blocked"],
                        retries=sum(n-1 for n in self.attempts.values()), measured_concurrency="unknown",
-                       batches=[{k: v for k, v in e.items() if k not in ("results", "errors")} for e in self.rounds])
+                       batches=[{k: v for k, v in e.items() if k not in ("results", "errors", "diagnostics")} for e in self.rounds])
         for key in ("tokens", "elapsed_ms"):
             values = [e[key] for e in self.rounds]
             summary[key] = sum(values) if values and "unknown" not in values else "unknown"
+        if self.schema == SCHEMA:
+            summary.update(accepted=len(self.results), failed=len(self.failed),
+                           dependency_blocked=sum(m["reason"] == "dependency" for m in missing),
+                           rejections=dict(Counter(code for e in self.rounds for code in e["errors"].values())))
+            for batch, event in zip(summary["batches"], self.rounds):
+                batch.update(accepted=len(event["results"]), rejected=len(event["errors"]))
+            for item in missing:
+                if item["reason"] == "dependency":
+                    item["blocked_by"] = [k for k in self.tasks[item["task_id"]]["depends"]
+                                          if self.results.get(k, {}).get("status", "blocked") == "blocked"]
         unknowns = {k: r["unknowns"] for k, r in self.results.items() if r["unknowns"]}
-        return dict(schema=SCHEMA, summary=summary, findings=findings, uncovered=missing, unknowns=unknowns,
+        return dict(schema=self.schema, summary=summary, findings=findings, uncovered=missing, unknowns=unknowns,
                     conflicts=self.conflicts, execution_allowed=False)
 
 

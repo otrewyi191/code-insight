@@ -10,8 +10,8 @@ KIT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KIT / "skills/_reverse_core"))
 sys.path.insert(0, str(KIT / "examples"))
 import site_demo
-from swarm_plan import batches, decide, read
-from swarm_protocol import IDENTITY, Review, decode, validate_result
+from swarm_plan import balanced_scenarios, batches, decide, read
+from swarm_protocol import IDENTITY, Review, decode, ref_key, validate_result
 
 REF = dict(id="E1", module="design", path="demo.py", line=1, symbol="f",
            version="WORKTREE@fake", side="target")
@@ -132,6 +132,109 @@ class Protocol(unittest.TestCase):
         with self.assertRaises(ValueError):
             valid(dict(answer(t), status="blocked"))
 
+    def test_23_task_recovery_with_valid_second_attempts(self):
+        # Protocol simulation only. No host, source code or model throughput is involved.
+        for schema, width, expected in (("1.0", 3, 17), ("1.1", 5, 23)):
+            plan = dict(tasks=tasks(23), schema=schema, width=width, selected="swarm",
+                        options={"strategy":"swarm"})
+            plan["tasks"][21]["depends"] = ["18"]
+            r = Review(plan, {"R1":{"E1":[REF]}})
+            while r.ready():
+                payload = {}
+                for t in r.ready():
+                    k = t["task_id"]
+                    obj = answer(t)
+                    if t["attempt"] == 1:
+                        if k in ("1","2"):
+                            obj["reviewed_paths"].append("out-of-scope.xml")
+                        elif k in ("3","11","18"):
+                            obj = answer(t,dict(REF,line=800))
+                        elif k == "8":
+                            obj = '{"unknowns":[“invalid”]}'
+                    elif schema == "1.1":
+                        obj["findings"][0]["evidence"] = [dict(ref=ref_key(REF),role="support")]
+                    payload[k] = obj
+                submit(r,payload)
+            result = r.merge()
+            summary = result["summary"]
+            self.assertEqual(summary["ok"], expected)
+            self.assertEqual(len(result["uncovered"]), 23-expected)
+            self.assertEqual(summary["tokens"], "unknown")
+            self.assertEqual(summary["elapsed_ms"], "unknown")
+            if schema == "1.1":
+                self.assertEqual(summary["rejections"],{"reference":5,"format":1})
+                self.assertEqual(summary["dependency_blocked"],0)
+                self.assertEqual(summary["retries"],6)
+
+    def test_reference_repair_unlocks_dependents(self):
+        r = state(3)
+        r.tasks["2"]["depends"] = ["0", "1"]
+        a, b = r.ready()
+        broken = answer(a, dict(REF, line=9))
+        broken["reviewed_paths"].append("outside.xml")
+        preview = r.inspect({"0": broken, "1": answer(b)})
+        self.assertEqual(preview["errors"], {"0": "reference"})
+        self.assertIn("reviewed_paths[1]", preview["diagnostics"]["0"])
+        self.assertIn("findings[0].evidence[0].line", preview["diagnostics"]["0"])
+        self.assertNotIn("outside.xml", json.dumps(preview))
+        self.assertEqual(r.ready(), [a,b])
+        submit(r, {"0": broken, "1": answer(b)})
+        retry, = r.ready()
+        self.assertEqual(retry["attempt"], 2)
+        fixed = answer(retry)
+        fixed["findings"][0]["evidence"] = [{"ref": ref_key(REF), "role": "counter"}]
+        submit(r, {"0": fixed})
+        self.assertEqual(r.results["0"]["findings"][0]["evidence"], [dict(REF, role="counter")])
+        child, = r.ready()
+        self.assertEqual(child["task_id"], "2")
+        submit(r, {"2": answer(child)})
+        summary = r.merge()["summary"]
+        self.assertEqual((summary["accepted"], summary["retries"], summary["dependency_blocked"]), (3, 1, 0))
+        self.assertEqual(summary["rejections"], {"reference": 1})
+
+    def test_reference_retry_limit_and_uncovered_chain(self):
+        r = state(2)
+        r.tasks["1"]["depends"] = ["0"]
+        for n in (1, 2):
+            t, = r.ready()
+            self.assertEqual(t["attempt"], n)
+            bad = answer(t, dict(REF,id="other"))
+            bad["findings"][0]["evidence"].append(dict(ref="untrusted",role="support"))
+            event = submit(r, {"0":bad})
+            self.assertIn("findings[0].evidence[0].id", event["diagnostics"]["0"])
+            self.assertIn("findings[0].evidence[2].ref", event["diagnostics"]["0"])
+        result = r.merge()
+        self.assertEqual(result["summary"]["failed"], 1)
+        self.assertEqual(result["summary"]["dependency_blocked"], 1)
+        self.assertEqual(result["uncovered"][1]["blocked_by"], ["0"])
+        self.assertEqual(result["findings"], [])
+
+    def test_ambiguous_sides_and_identity(self):
+        r = state(1)
+        t, = r.ready()
+        parent = dict(REF, side="base", version="before", line=8)
+        r.catalogs["R1"]["E1"].append(parent)
+        self.assertNotEqual(ref_key(parent),ref_key(REF))
+        forged = answer(t, dict(parent, ref=ref_key(REF)))
+        self.assertEqual(r.inspect({"0":forged})["errors"],{"0":"reference"})
+        bad = answer(t, dict(REF, line=8))
+        self.assertIn("findings[0].evidence[0].line",r.inspect({"0":bad})["diagnostics"]["0"])
+        bad["findings"][0]["evidence"] = [dict(ref=ref_key(REF), role="support", line=8)]
+        self.assertEqual(r.inspect({"0":bad})["errors"], {"0":"reference"})
+        valid = dict(answer(t), findings=[], coverage=[dict(ref=ref_key(parent),role="counter")])
+        missing = {k:v for k,v in valid.items() if k not in IDENTITY}
+        self.assertEqual(r.inspect({"0":missing})["diagnostics"]["0"], list(IDENTITY))
+        bad = dict(missing, repo="other")
+        self.assertEqual(r.inspect({"0":bad})["errors"], {"0":"invalid_reference"})
+        self.assertEqual(r.inspect({"0":valid})["results"]["0"]["coverage"],[dict(parent,role="counter")])
+
+    def test_balanced_groups_preserve_scenarios(self):
+        checks = [dict(scenario_id=str(i),n=n) for i in range(24) for n in range(9 if i<12 else 1)]
+        groups = balanced_scenarios(checks)
+        self.assertEqual(list(map(len,groups)), [10]*12)
+        self.assertEqual(sum(len({row["scenario_id"] for row in g}) for g in groups),24)
+        self.assertEqual(groups,balanced_scenarios(checks))
+
     def test_no_recursive_or_unplanned_round(self):
         r = state(2, 1)
         with self.assertRaises(ValueError):
@@ -162,6 +265,77 @@ class HostCLI(unittest.TestCase):
         out = self.work / name
         self.cli(*args, *self.roots, "--out", out)
         return out
+
+    def test_exchange_preflight_clock_and_repair(self):
+        d = self.scan("本轮评审", "dfx", "--commit", "HEAD", "--host-slots", 5,
+                      "--path", "service/SiteJob.java")
+        self.assertEqual(read(d/"swarm/plan.json")["options"]["concurrency"], 5)
+        scratch = self.work/"临时交接"
+        args = [d, *self.roots, "--exchange", scratch]
+        self.cli("swarm", "next", d, *self.roots, "--exchange", self.project/"bad", fail=True)
+        self.assertFalse((self.project/"bad").exists())
+        batch = self.cli("swarm", "next", *args, "--limit", 1)
+        self.assertEqual(len(batch["tasks"]),3)
+        self.cli("swarm", "next", *args, fail=True)
+        start = d/"swarm/start-000001.json"
+        stamp = start.read_bytes()
+        self.cli("swarm", "next", d, *self.roots)
+        self.assertEqual(start.read_bytes(),stamp)
+        for rec in batch["tasks"]:
+            task = read(Path(rec["packet"]))
+            self.assertIsNone(task["next_offset"])
+            self.assertTrue(all(ref["ref"] for ref in task["evidence"]))
+            good = dict(task["reply_template"], reviewed_paths=[task["evidence"][0]["path"]],
+                        coverage=[dict(ref=task["evidence"][0]["ref"], role="support")])
+            Path(rec["reply"]).write_text(json.dumps(good),encoding="utf-8-sig")
+        last = batch["tasks"][-1]
+        key = last["task_id"]
+        Path(last["reply"]).write_text('{"unknowns":[“bad”]}',encoding="utf8")
+        before = {p.name:p.read_bytes() for p in (d/"swarm").iterdir()}
+        args += ["--batch",1]
+        cmd = [sys.executable, "-I", "-B", KIT/"run.py", "swarm","preflight", *map(str,args)]
+        check = subprocess.run(cmd, capture_output=True, timeout=30)
+        self.assertEqual(check.returncode,1,check.stderr)
+        self.assertEqual(json.loads(check.stdout)["diagnostics"][key],["json[1,14]"])
+        self.assertEqual(before,{p.name:p.read_bytes() for p in (d/"swarm").iterdir()})
+        submitted = self.cli("swarm","submit",*args,"--sent",3,"--tokens",21)
+        self.assertIsInstance(submitted["elapsed_ms"],int)
+        self.assertEqual(submitted["elapsed_source"],"next_to_submit")
+        self.assertEqual(len(submitted["accepted"]),2)
+        retry, = self.cli("swarm","next",d,*self.roots)["tasks"]
+        self.assertEqual(retry["correction"],dict(error="format",fields=["json[1,14]"]))
+        f = self.work/"宿主 原始回包.json"
+        f.write_text(json.dumps(answer(retry,retry["evidence"][0])),encoding="utf8")
+        second = [d,*self.roots,"--reply-file",key,f,"--batch",2]
+        self.assertTrue(self.cli("swarm","preflight",*second)["valid"])
+        self.cli("swarm","preflight",*second,"--reply-file",key,f,fail=True)
+        self.cli("swarm","preflight",d,*self.roots,"--batch",2,"--reply-file",key,d/"run.json",fail=True)
+        self.cli("swarm","submit",*second,"--sent",1,"--elapsed-ms",79,"--tokens",10)
+        summary = self.cli("swarm","merge",d,*self.roots)["summary"]
+        self.assertEqual(summary["accepted"],3)
+        self.assertEqual(summary["elapsed_ms"],submitted["elapsed_ms"]+79)
+        self.assertEqual(summary["tokens"],31)
+        self.assertEqual(summary["batches"][1]["elapsed_source"],"host")
+        self.cli("check",d)
+        start.write_text("{}",encoding="utf8")
+        self.cli("check",d,fail=True)
+
+    def test_static_and_outline(self):
+        d = self.scan("设计提纲","full","--strategy","static","--host-slots",5)
+        self.assertEqual(read(d/"swarm/plan.json")["tasks"],[])
+        self.assertEqual(self.cli("swarm","next",d,*self.roots)["tasks"],[])
+        self.assertFalse((d/"swarm/start-000001.json").exists())
+        self.cli("check",d)
+        script = [sys.executable, "-I","-B", KIT/"skills/code-insight/scripts/evidence.py"]
+        draft = subprocess.check_output([*script,"outline",d],timeout=30).decode("utf8")
+        self.assertEqual(draft.count("\n## "),8)
+        self.assertEqual(draft.count("\n### "),5)
+        self.assertIn("erDiagram",draft)
+        self.assertFalse((d/"design.md").exists())
+        (d/"design.md").write_text(draft,encoding="utf8")
+        check = subprocess.run([*script,"check",d],capture_output=True,timeout=30)
+        self.assertEqual(check.returncode,1)
+        self.assertIn("请完成提纲中所有待填写项",json.loads(check.stdout)["errors"])
 
     def test_real_round_replay_and_tamper(self):
         d = self.scan("dfx", "--ask", "强制并行评审本次提交的 DFx，并发 5", "--host-slots", 3,

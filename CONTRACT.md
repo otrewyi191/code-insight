@@ -1,6 +1,6 @@
 # Code Insight 数据契约
 
-发布版本由 `skills/_reverse_core/VERSION` 决定。原始报告仍为 `2.0.0`，协作契约独立为 `1.0`。旧报告不需要协作文件。六个静态分析模块和各自的缓存摘要继续单独校验。
+发布版本由 `skills/_reverse_core/VERSION` 决定。原始报告仍为 `2.0.0`，新协作契约为 `1.1`，未带 `review.schema` 的旧协作记录仍按 `1.0` 重放。旧报告不需要协作文件。六个静态分析模块和各自的缓存摘要继续单独校验。
 
 ## 语义复核与证据绑定
 
@@ -9,14 +9,17 @@
 | 文件 | 含义 |
 | --- | --- |
 | [plan.json](examples/swarm/swarm/plan.json) | 按仓库记录运行编号、机器清单摘要。任务含问题、范围、证据索引、必要规则和依赖。批次是预计顺序，实际批次受回包和限流影响 |
+| `start-NNNNNN.json` | 新版每批首次 next 记录起始毫秒时间戳，关联计划摘要与批号。翻页不重置 |
 | [batch-000001.json](examples/swarm/swarm/batch-000001.json) | 每一批只写一次。按 task_id 记录已核验的 results 和未接收的错误代码。保留实际派发数、限流标记、可选耗时和 Token |
 | [merged.json](examples/swarm/swarm/merged.json) | 稳定排序、按仓库和证据去重的发现、未知项、分歧、未覆盖范围与执行统计。未观测的值为 unknown。结论仍须主助手复核 |
 
 主助手按 [协作说明](docs/swarm.md) 传入报告和授权根目录。`next` 按安装位置返回任务包，绝对路径只在本地交接时解析。worker 原样返回 `repo / run_id / task_id / scope_id / attempt`。声明 `status`、`reviewed_paths`、`findings`、`unknowns`。每项发现含非空 `claim / limits / evidence`。状态 `ok / partial / blocked` 仅指任务覆盖程度。无发现时须提供 `coverage` 证据或标为 blocked 并列出缺项。
 
-每条引用复制任务中的 `module / id / path / line / symbol / side / version`，增加 `role=support|counter`。历史按提交和父版本，静态按 target、base、release，工作区及暂存区按 WORKTREE 或 INDEX 与快照摘要识别。没有行号时保留 null。拒绝虚构证据、越界路径、外仓或旧轮回包。工作区和暂存区在交接及合并时重新核对，发生变化需换新目录取证。离线 `check` 核验归档本身，不能证明工程仍未变化。
+任务包 `reply_template` 带齐五个身份字段。每条 `evidence` 有一个由完整锚点摘要生成的 `ref` 简码。主助手只在本任务允许范围内展开 `{"ref":"简码","role":"support"}`，写入完整原始锚点。也可复制任务中的 `module / id / path / line / symbol / side / version`，增加 `role=support|counter`。历史按提交和父版本，静态按 target、base、release，工作区及暂存区按 WORKTREE 或 INDEX 与快照摘要识别。没有行号时保留 null。拒绝虚构证据、越界路径、外仓或旧轮回包。工作区和暂存区在交接及合并时重新核对，发生变化需换新目录取证。离线 `check` 核验归档本身，不能证明工程仍未变化。
 
-回包信封按任务编号映射。遗漏、坏格式、可恢复工具错误（值为 `{"error":"tool"}`）只重试一次。身份或引用不符记 invalid_reference，不采纳也不重派。业务证据不足保留未知。相同仓库相同 `topic` 出现相反 `stance=yes|no` 时，把有分歧的命题和双方证据合为一次中性反证复核。主助手需对齐表达不同但含义相同的命题。保留双方意见，不按票数决定事实。模型结论不进入静态缓存。
+回包信封按任务编号映射。遗漏、坏格式、可恢复工具错误（值为 `{"error":"tool"}`）和范围或证据不符（`reference`）共享一次重试机会。缺少身份字段为格式错误，已有身份字段与本次不符记 `invalid_reference`，不采纳也不重派。旧协议保持原有引用拒绝行为。业务证据不足保留未知。相同仓库相同 `topic` 出现相反 `stance=yes|no` 时，把有分歧的命题和双方证据合为一次中性反证复核。主助手需对齐表达不同但含义相同的命题。保留双方意见，不按票数决定事实。模型结论不进入静态缓存。
+
+`preflight` 与 `submit` 共用验证器，`diagnostics` 只记录协议字段和位置。前者不改变批次，后者持久化通过核验的结果。`summary.accepted` 包括 ok、partial 和 blocked，`failed` 是终态失败数，`dependency_blocked` 单列未派发的依赖任务。`uncovered[].blocked_by` 列出其直接阻塞项。`rejections` 按每次尝试累计。批次 `elapsed_source` 取 host、next_to_submit 或 unknown，若任何批次缺测则对应总计为 unknown。没有宿主数据时不估算 token 或实测并发。
 
 UTF-8 JSON 或 JSONL。以一次报告目录为最小交付单元。读取 `run.json` 的版本、仓库、模块状态及实际文件，再按模块取数据。没有运行的模块不给零分或通过结论。接入前运行 `python3 -I -B run.py check REPORT`。返回 0 表示已通过脚本覆盖的结构检查。此命令不执行模型、业务服务或部署验证。
 

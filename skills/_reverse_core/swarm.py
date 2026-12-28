@@ -7,12 +7,8 @@ import sys
 
 from snapshot import digest, sha, tree, worktree, git, allowed
 from swarm_plan import SCHEMA, GUIDE, WORKER, batches, decide, read, reference, tasks_for
-from swarm_protocol import Review, decode, require
-
-
-def write_new(path, data):
-    with path.open("x", encoding="utf8", newline="\n") as stream:
-        stream.write(json.dumps(data, ensure_ascii=False, sort_keys=True, indent=2) + "\n")
+from swarm_protocol import IDENTITY, Review, decode, ref_key, reference_index, require
+from swarm_io import clock_path, clock_read, clock_start, elapsed, export_batch, external, payload, write_new
 
 
 def reports(folder):
@@ -35,7 +31,9 @@ def build(folder):
         units, catalogs[repo] = tasks_for(d, run)
         tasks.extend(units)
     selected, width, reason = decide(options, tasks)
-    plan = dict(schema=SCHEMA, records=records, tasks=tasks, options=options, selected=selected,
+    schema = options.get("schema", "1.0")
+    require(schema in ("1.0", SCHEMA), "不支持的协作协议")
+    plan = dict(schema=schema, records=records, tasks=tasks, options=options, selected=selected,
                 reason=reason, width=width, batches=batches(tasks, width))
     return Review(plan, catalogs)
 
@@ -70,8 +68,17 @@ def verify(folder, required=False):
     for number, path in enumerate(sorted(area.glob("batch-*.json")), 1):
         require(path.name == f"batch-{number:06}.json", "批次不连续")
         event = decode(path.read_text(encoding="utf8"))
+        if state.schema == SCHEMA:
+            if clock_read(area, number, state.plan) is not None:
+                names.add(clock_path(area, number).name)
+            else:
+                require(event["elapsed_source"] != "next_to_submit", "缺少起始计时记录")
         state.apply(event)
         names.add(path.name)
+    current = len(state.rounds) + 1
+    if state.schema == SCHEMA and clock_read(area, current, state.plan) is not None:
+        require(state.ready(), "计时记录没有对应的任务")
+        names.add(clock_path(area, current).name)
     if (area / "merged.json").exists():
         merged = decode((area / "merged.json").read_text(encoding="utf8"))
         require(digest(merged) == digest(state.merge()), "合并结果与已验证回包不符")
@@ -110,7 +117,7 @@ def guard(folder, roots):
 
 def packet(task, state, inputs, offset=0, limit=60):
     d, root, run = inputs[task["repo"]]
-    refs = [r for key in task["evidence_ids"] for r in state.catalogs[task["repo"]][key]]
+    refs = list(reference_index(task, state.catalogs[task["repo"]]).values())
     for name in {ref["path"] for ref in refs}:
         require(allowed(name) and ":" not in name and Path(name).as_posix() == name, "任务路径越界")
         path = root / name
@@ -121,22 +128,30 @@ def packet(task, state, inputs, offset=0, limit=60):
     require(all(p.is_file() for p in guides), "缺少角色规范或专项参考")
     total = max(len(refs), len(task["rules"]), len(task["subjects"]))
     require(offset < total, "已超出任务范围")
+    if limit is None:
+        limit = total
     window = slice(offset, offset+limit)
+    template = {k: task[k] for k in IDENTITY}
+    template.update(status="ok", reviewed_paths=[], findings=[], unknowns=[])
     return dict(task, role="worker", mode=run["mode"], root=str(root), report=str(d),
                 versions={k: run[k] for k in ("source", "target", "base", "release", "snapshot")},
                 focus={k: run["parameters"][k] for k in ("paths", "symbol", "dimensions")},
-                read_once=[str(p.resolve()) for p in guides], evidence=refs[window],
+                read_once=[str(p.resolve()) for p in guides], reply_template=template,
+                evidence=[dict(r, ref=ref_key(r)) for r in refs[window]],
+                allowed_paths=sorted({r["path"] for r in refs[window]}),
                 evidence_ids=sorted({r["id"] for r in refs[window]}),
                 rules=task["rules"][window], subjects=task["subjects"][window],
                 next_offset=offset+limit if offset+limit < total else None,
                 dependencies={k: state.results[k] for k in task["depends"]},
-                correction="上次缺失、格式或工具错误，只返回本次任务完整 JSON" if task["attempt"] > 1 else "",
+                correction=state.diagnostics.get(task["task_id"]),
+                reply_rules="复制 reply_template 五项身份，JSON 只用英文双引号。reviewed_paths 限已读 allowed_paths。"
+                            "优先仅返回所选证据的 ref 和 role，完整引用禁止更改行号、拼接版本或跨任务引用。",
                 tools=["Read", "只读查看指定 Git 对象"], constraints="只读、无递归、禁止写入或执行目标，只返回角色规范规定的一个 JSON 对象")
 
 
 def cli(argv):
     parser = argparse.ArgumentParser(description="主助手的原生 Agent 交接工具。只做本地计划、核验与合并。")
-    parser.add_argument("action", choices=["guide", "next", "submit", "merge"])
+    parser.add_argument("action", choices=["guide", "next", "preflight", "submit", "merge"])
     parser.add_argument("report", type=Path, nargs="?")
     parser.add_argument("--root", action="append", type=Path, default=[])
     parser.add_argument("--role", choices=["main", "worker"], default="main")
@@ -148,7 +163,13 @@ def cli(argv):
     parser.add_argument("--elapsed-ms", type=int)
     parser.add_argument("--tokens", type=int)
     parser.add_argument("--limited", action="store_true")
+    transport = parser.add_mutually_exclusive_group()
+    transport.add_argument("--exchange", type=Path, help="新建本批任务目录，或按 task_id.json 读取回包")
+    transport.add_argument("--reply-file", nargs=2, action="append", metavar=("TASK_ID", "FILE"),
+                           help="直接读取宿主保存的单任务 JSON，可重复")
     args = parser.parse_args(argv)
+    require(not args.exchange or args.action in ("next", "preflight", "submit"), "此命令不使用交接目录")
+    require(not args.reply_file or args.action in ("preflight", "submit"), "此命令不接收回包文件")
     if args.action == "guide":
         print((WORKER if args.role == "worker" else GUIDE).read_text(encoding="utf8"))
         return
@@ -159,7 +180,8 @@ def cli(argv):
     from validate import check
     check(folder, review=False)
     state = verify(folder, True)
-    inputs = guard(folder, [r.resolve() for r in args.root])
+    roots = [r.resolve() for r in args.root]
+    inputs = guard(folder, roots)
     area = folder / "swarm"
     require(not (area / "merged.json").exists(), "报告已合并，不可覆盖")
     number = len(state.rounds) + 1
@@ -170,19 +192,39 @@ def cli(argv):
             batch = [t for t in batch if t["task_id"] == args.task]
             require(batch, "本批次没有该任务")
         require(not args.offset or args.task, "翻页请指定 --task")
-        data = dict(batch=number, dispatch="native" if state.width > 1 else "main",
-                    tasks=[packet(t, state, inputs, args.offset, args.limit) for t in batch])
-    elif args.action == "submit":
-        require(args.batch == number and args.sent is not None, "请核对 --batch 与实际 --sent")
+        if args.exchange:
+            require(not args.task and not args.offset, "导出完整批次时不能分页")
+            scratch = external(args.exchange, folder, roots)
+            packets = [packet(t, state, inputs, limit=None) for t in batch]
+            tasks = export_batch(scratch, packets) if packets else []
+        else:
+            tasks = [packet(t, state, inputs, args.offset, args.limit) for t in batch]
+        if batch and state.schema == SCHEMA:
+            clock_start(area, number, state.plan)
+        data = dict(batch=number, dispatch="native" if state.width > 1 else "main", tasks=tasks)
+    elif args.action in ("preflight", "submit"):
+        require(args.batch == number and batch, "请核对 --batch 与就绪任务")
         for t in batch:
             packet(t, state, inputs)
-        raw = sys.stdin.buffer.read(8*1024*1024 + 1)
-        require(len(raw) <= 8*1024*1024, "回包过大")
-        event = state.receive(decode(raw.decode("utf-8-sig")), batch=number, sent=args.sent,
-                              elapsed_ms=args.elapsed_ms if args.elapsed_ms is not None else "unknown",
-                              tokens=args.tokens if args.tokens is not None else "unknown", limited=args.limited)
-        write_new(area / f"batch-{number:06}.json", event)
-        data = dict(accepted=sorted(event["results"]), rejected=event["errors"], next_width=state.width)
+        replies = payload(args, batch, folder, roots)
+        if args.action == "preflight":
+            event = state.inspect(replies)
+        else:
+            require(args.sent is not None, "请提供实际 --sent")
+            duration, source = elapsed(args.elapsed_ms, clock_read(area, number, state.plan))
+            event = state.receive(replies, batch=number, sent=args.sent, elapsed_ms=duration,
+                                  elapsed_source=source, tokens=args.tokens if args.tokens is not None else "unknown",
+                                  limited=args.limited)
+            write_new(area / f"batch-{number:06}.json", event)
+        data = dict(accepted=sorted(event["results"]), rejected=event["errors"],
+                    diagnostics=event.get("diagnostics", {}), next_width=state.width, batch=number)
+        if args.action == "preflight":
+            data["valid"] = not event["errors"]
+            if not data["valid"]:
+                print(json.dumps(data, ensure_ascii=False))
+                raise SystemExit(1)
+        else:
+            data.update(elapsed_ms=event["elapsed_ms"], elapsed_source=source)
     else:
         data = state.merge()
         write_new(area / "merged.json", data)

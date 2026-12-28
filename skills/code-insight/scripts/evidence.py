@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Page through the local evidence list and check a design document."""
-import argparse, hashlib, json, re
+import argparse, hashlib, json, re, sys
 from pathlib import Path
 
 def records(out):
@@ -19,12 +19,34 @@ def find(a):
         if a.offset<count<=a.offset+a.limit: print(json.dumps(r,ensure_ascii=False))
     print(json.dumps({'matches':count,'end':min(count,a.offset+a.limit),'has_more':count>a.offset+a.limit}))
 
+def outline(a):
+    """Render the bundled delivery spec to stdout without touching the report."""
+    spec = Path(__file__).resolve().parents[1]/"references"/"output.md"
+    inventory = json.loads((a.out/"inventory.json").read_text(encoding="utf8"))
+    print("# 软件设计文档\n")
+    if inventory["total"]:
+        print("<!-- 待填写 逐项核实 evidence.jsonl 并引用真实 E 编号。 -->\n")
+    if inventory["counts"].get("table"):
+        print("<!-- 待填写 已发现表线索，提供 erDiagram 或说明 ER 图证据不足的原因。 -->\n")
+    for section in re.split(r"(?m)(?=^#{2,3} )",spec.read_text(encoding="utf8"))[1:]:
+        title, _, guidance = section.partition("\n")
+        print(title + "\n")
+        print("<!-- 待填写 " + guidance.strip() + " -->\n")
+        if "DFx" in title and (a.out/"log-retention.md").is_file():
+            print("[日志老化专项](log-retention.md)\n")
+        if "代码质量" in title:
+            for file,label in (("code-health.md","体检证据"),("refactor-plan.md","小步重构建议")):
+                if (a.out/file).is_file():
+                    print(f"[{label}]({file})\n")
+
+
 def check(a):
     p=a.out/('design-draft.md' if a.draft else 'design.md')
     if not p.exists(): raise SystemExit('缺少 '+p.name)
     doc=p.read_text(encoding='utf-8')
     m=json.loads((a.out/'inventory.json').read_text(encoding='utf-8'))
     errs=[]; notes=[]
+    if not a.draft and '<!-- 待填写' in doc:errs.append('请完成提纲中所有待填写项')
     for label in ('设计思路','接口','逻辑视图','开发视图','过程视图','物理视图','场景视图','异常','数据设计','DFx','验证'):
         if not re.search(r'(?im)^#{1,5} [^\n]*'+label,doc):errs.append('缺少标题 '+label)
     if not a.draft and ('逆向设计初稿' in doc or '尚需助手回读' in doc):
@@ -80,11 +102,13 @@ def check(a):
     if errs:raise SystemExit(1)
 
 if __name__=='__main__':
+    if hasattr(sys.stdout,'reconfigure'):sys.stdout.reconfigure(encoding='utf8')
     parser=argparse.ArgumentParser(description=__doc__)
     subs=parser.add_subparsers(dest='cmd',required=True)
     f=subs.add_parser('find',help='筛选候选，可组合使用多个条件')
     c=subs.add_parser('check',help='检查成稿，--draft 检查初稿')
-    for sub in (f,c): sub.add_argument('out',type=Path)
+    o=subs.add_parser('outline',help='按交付规范输出本次设计提纲，不覆盖文件')
+    for sub in (f,c,o): sub.add_argument('out',type=Path)
     f.add_argument('--kind',help='逗号分隔的条目类型')
     f.add_argument('--path',help='文件路径片段')
     f.add_argument('--match',help='关键词或证据编号')
@@ -94,4 +118,4 @@ if __name__=='__main__':
     c.add_argument('--draft',action='store_true')
     c.add_argument('--root',type=Path,help='可选复查已读文件的 SHA-256')
     args=parser.parse_args()
-    (check if args.cmd=='check' else find)(args)
+    {'check':check,'find':find,'outline':outline}[args.cmd](args)

@@ -184,6 +184,39 @@ class RuleTests(unittest.TestCase):
         d=self.analyze(synthetic({**WITH_JOB,"application.properties":"logging.level.root=INFO\nlogging.level.demo=DEBUG\n"},CORE),["diagnosis"])
         self.assertEqual(one(d,"LOG-001","Jobs.pull")["status"],dfx.UNKNOWN)
 
+    def test_precise_message_write_and_retention_signals(self):
+        from dfx_index import Source, labels
+        ordinary = """class Transfer {
+  void receive() {
+    String message = "consumer.subscribe()";
+    response.setStatus(200);
+    log.info("FTP started");
+  }
+}"""
+        facts = labels("Transfer.java","java",ordinary.splitlines())
+        self.assertTrue("log" in facts and not {"message","write"} & facts)
+        data = self.analyze(synthetic({"Transfer.java":ordinary}),["diagnosis","retention"])
+        self.assertNotIn("DFX-RET-001",{r["rule_id"] for r in data["checks"]})
+        for text in ("@KafkaListener", "consumer.subscribe(topic)", "kafkaTemplate.send(message)"):
+            self.assertIn("message",labels("Job.java","java",[text]))
+        text = """/* Copyright
+  Example */
+class Job {
+  @Scheduled
+  void work() {
+    response.setStatus(200);
+    entity.setStatus(OK);
+    repository.save(entity);
+  }
+}"""
+        method = Source("Job.java",text,"target").by_symbol["Job.work"]
+        self.assertEqual(method.actual(),6)
+        self.assertEqual(method.fact_line("schedule"),4)
+        self.assertEqual(method.fact_line("write"),7)
+        self.assertIn("write",labels("Job.java","java",["reply.setStatus(200); repository.save(row);"]))
+        self.assertIn("logconfig",labels("logback.xml","config",["<root level='INFO'/>"]))
+        self.assertNotIn("logconfig",labels("catalog.xml","config",["<name>Demo</name>"]))
+
     def test_T09_registry(self):
         src=load_rules()[0]
         item=copy.deepcopy(src["DFX-SEC-004"])
