@@ -6,7 +6,7 @@ import sys
 import time
 
 from snapshot import digest
-from swarm_protocol import decode, require
+from swarm_protocol import decode, decoder, require
 
 MAX_BYTES = 8 * 1024 * 1024
 
@@ -53,6 +53,11 @@ def external(path, folder, roots):
     return path
 
 
+def dispatch(packet, path):
+    return (f"只读复核。用 Read 读取 {path} 和其中 read_once 的规范，不写文件、不派发、不执行工程。"
+            + packet["reply_rules"])
+
+
 def export_batch(scratch, packets):
     """Export complete packets, without pagination, to a fresh host-private directory."""
     scratch.mkdir(mode=0o700)
@@ -62,12 +67,61 @@ def export_batch(scratch, packets):
         path = scratch / (key + ".task.json")
         write_new(path, packet)
         tasks.append(dict(task_id=key, attempt=packet["attempt"], packet=str(path),
+                          dispatch_prompt=dispatch(packet, path),
                           reply=str(scratch / (key + ".json"))))
     return tasks
 
 
+def read_external(path, folder, roots, remaining):
+    path = external(Path(path), folder, roots)
+    require(path.is_file() and path.stat().st_nlink == 1, "回包必须是独立普通文件")
+    with path.open("rb") as stream:
+        raw = stream.read(remaining + 1)
+    require(len(raw) <= remaining, "回包过大")
+    return raw
+
+
+def transcript(text, keys, data):
+    """Extract whole JSON replies. Reject ambiguous envelopes before touching the ledger."""
+    parser = decoder()
+    offset = 0
+    count = 0
+    while True:
+        start = text.find("{", offset)
+        if start < 0:
+            break
+        try:
+            obj, offset = parser.raw_decode(text, start)
+        except json.JSONDecodeError as e:
+            raise ValueError(f"原始回答第 {e.lineno} 行、第 {e.colno} 列 JSON 无效，未提交本批") from None
+        except (UnicodeError, RecursionError):
+            raise ValueError("原始回答编码或嵌套无效") from None
+        key = obj.get("task_id")
+        require(type(key) is str and key in keys, "原始回答包含无任务编号或非本批 JSON，未提交本批")
+        require(key not in data, "原始回答中同一任务重复，未提交本批")
+        data[key] = obj
+        count += 1
+    require(count, "原始回答没有完整 JSON 对象，未提交本批")
+
+
 def payload(args, batch, folder, roots):
     keys = {t["task_id"] for t in batch}
+    if args.transcript:
+        remaining, data = MAX_BYTES, {}
+        require(args.transcript.count("-") <= 1, "标准输入只能读取一次")
+        for path in args.transcript:
+            if path == "-":
+                raw = sys.stdin.buffer.read(remaining + 1)
+            else:
+                raw = read_external(path, folder, roots, remaining)
+            remaining -= len(raw)
+            require(remaining >= 0, "回包过大")
+            try:
+                text = raw.decode("utf-8-sig")
+            except UnicodeError:
+                raise ValueError("原始回答必须是有效 UTF-8") from None
+            transcript(text, keys, data)
+        return data
     if args.exchange:
         scratch = external(args.exchange, folder, roots)
         require(scratch.is_dir(), "交接目录不存在")
@@ -89,12 +143,8 @@ def payload(args, batch, folder, roots):
     remaining, data = MAX_BYTES, {}
     for key, path in files:
         require(key in keys and key not in data, "过期或重复的回包文件")
-        path = external(Path(path), folder, roots)
-        require(path.is_file() and path.stat().st_nlink == 1, "回包必须是独立普通文件")
-        with path.open("rb") as stream:
-            raw = stream.read(remaining + 1)
+        raw = read_external(path, folder, roots, remaining)
         remaining -= len(raw)
-        require(remaining >= 0, "回包过大")
         try:
             data[key] = raw.decode("utf-8-sig")
         except UnicodeError:

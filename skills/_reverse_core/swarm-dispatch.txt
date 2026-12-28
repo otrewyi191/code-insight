@@ -1,0 +1,1 @@
+只读核对本任务，禁止写文件、执行工程或派发。只回一个英文双引号 JSON 对象。复制 compact_template 的 repo、run_id、task_id、scope_id、attempt 五项，items 每项按 [判断,边界,[支持编号],[反证编号]] 填写，编号用字符串。只引用实际回读的本任务 evidence.ref，可用唯一的清单完整 id，历史多位置用对应行的 ref，禁止拼接或修改行号。无发现时用 items 空数组并给 coverage 编号数组。未覆盖写 partial 或 blocked 并填 unknowns。若使用 reply_template，reviewed_paths 只列实际读过的 allowed_paths。

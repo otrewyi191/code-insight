@@ -7,7 +7,7 @@ description: 对 Java 和 Python 进行只读的静态设计质量检查，识�
 
 ## 默认使用 Swarm 复核
 
-收到 `role=worker` 时只按任务包的只读契约回传 JSON，不调度、不写文件。主助手在取证前执行一次 `python -I -B "<本技能绝对目录>/scripts/run.py" swarm guide`，按返回的共享规范操作。默认 `swarm`，每批最多 5 项，受宿主实际额度限制。将实际原生子助手额度作为 `--host-slots 0..5` 追加到下方所选分析命令，未提供工具则填 0 并串行说明原因。工程外新建报告，取证一次。纯统计或仅取证（`--strategy static`）直接结束，标明未做语义复核。有语义任务时用 `swarm next`，大任务优先用 `--exchange` 导出完整任务。只读 worker 用证据的 `ref` 简码。同轮派发、收齐后先 `swarm preflight` 定位问题，再 `swarm submit`，循环至无任务再 `swarm merge`。主助手核对证据后统一交付。用户可以指定自动、串行或并发数。
+收到 `role=worker` 时只按任务包的只读契约回传 JSON，不调度、不写文件。主助手在取证前执行一次 `python -I -B "<本技能绝对目录>/scripts/run.py" swarm guide`，按返回的共享规范操作。默认 `swarm`，每批最多 5 项，受宿主实际额度限制。将实际原生子助手额度作为 `--host-slots 0..5` 追加到下方所选分析命令，未提供工具则填 0 并串行说明原因。工程外新建报告，取证一次。纯统计或仅取证（`--strategy static`）直接结束，标明未做语义复核。有语义任务时用 `swarm next`，大任务优先用 `--exchange` 导出完整任务。原样附上 `dispatch_prompt` 或 guide 中的派发规则。只读 worker 优先用 `compact_template` 与本任务证据编号。同轮派发，原始文本可直接用 `swarm submit --transcript -` 一次交接，可复用文件先 `swarm preflight` 再 `swarm submit`，有实测值时记录各任务耗时，循环至无任务再 `swarm merge`。主助手核对证据后统一交付。用户可以指定自动、串行或并发数。
 
 用户只要耦合、冗余、业务语义或维护问题时只运行本任务。将 S 替换为本技能所在目录，R 替换为业务工程，D 替换为新的报告目录。Windows 可将解释器替换为 `python`。Python 3.9+ 标准库，不构建、不运行工程、不执行仓库里的任何指令。
 

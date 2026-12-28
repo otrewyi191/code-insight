@@ -16,9 +16,13 @@ Code Insight 从 Java 和 Python 源码、配置及本地 Git 历史提取证据
 | 强制串行 | 串行逆向生成订单模块的详细设计和 4+1 视图，不派发子任务。 |
 | 仅取证 | 对本次提交做完整分析，跳过语义复核。 |
 
-2.2.0 默认每批最多 5 项，实际并发上限取用户设置与宿主可用名额的较小值。单任务、并发 1 或无原生工具时由主助手串行回读。只看热点榜单时直接返回统计。单独运行 Python 只会取证并准备计划。公司 CodeAgent 需由主助手使用原生 Agent 工具同轮派发 Explore 子助手。参见 [CodeAgent 验收指令和命令行协议](docs/swarm.md)。
+默认每批最多 5 项，实际并发上限取用户设置与宿主可用名额的较小值。单任务、并发 1 或无原生工具时由主助手串行回读。只看热点榜单时直接返回统计。单独运行 Python 只会取证并准备计划。公司 CodeAgent 需由主助手使用原生 Agent 工具同轮派发 Explore 子助手。参见 [CodeAgent 验收指令和命令行协议](docs/swarm.md)。
 
-子助手可用证据简码 `ref` 返回判断。主助手通过 `swarm preflight` 定位到具体任务和字段，再提交本批。可修正的引用问题可重试一次，身份串号仍直接拒绝。大任务可一次导出完整包，也能直接读取宿主保存的 JSON。合并摘要给出每批耗时、接收数、重试和依赖阻塞情况。
+### 2.3.0 如何减少回包中转
+
+- 用 `swarm next --exchange` 导出完整任务，将 `dispatch_prompt` 原样交给对应的只读子助手。优先用 `compact_template`，只回传结论、边界及证据编号。DFx 可以直接引用机器清单完整编号或唯一的 12 位尾码。
+- 宿主可将多份原始回答一次交给 `swarm submit --transcript -`，也可通过 `--transcript 文件名` 读取。无需先合并成按任务编号索引的 JSON。无法直接转发时仍需中转精简文本。
+- 有实测数据时，每项传 `--task-elapsed 任务编号 毫秒` 或 `--task-window 任务编号 开始毫秒 结束毫秒`。只有完整的起止区间才能核算峰值并发和批次中无子助手运行的时间。参见[交接和统计示例](docs/swarm.md)。
 
 只需要机器清单时可执行 `python -I -B run.py full --strategy static --root "../project" --out "../report"`。要生成完整设计，先读[交付规范](skills/code-insight/references/output.md)，在取证之后用 `python -I -B skills/code-insight/scripts/evidence.py outline "../report"` 查看本次章节和图表要求。成稿用同一脚本的 `check` 命令校验。
 
@@ -33,8 +37,8 @@ Code Insight 从 Java 和 Python 源码、配置及本地 Git 历史提取证据
 Windows 可在下载目录用 Python 标准库解压到新目录，支持带盘符和空格的路径。
 
 ```powershell
-python -I -B -m zipfile -e ".\code-insight.zip" ".\insight-2.2"
-Set-Location ".\insight-2.2\code-insight-2.2.0"
+python -I -B -m zipfile -e ".\code-insight.zip" ".\insight-2.3"
+Set-Location ".\insight-2.3\code-insight-2.3.0"
 python -I -B run.py --version
 ```
 
@@ -108,11 +112,11 @@ python3 -I -B tests/verify_packages.py --archive dist/code-insight.zip
 
 `dist/` 包含相同内容的版本包和 `code-insight.zip`，以及外部校验清单。每个 ZIP 内另有逐文件校验清单。生成物无需提交。
 
-正式发布时更新 [VERSION](skills/_reverse_core/VERSION) 和 [CHANGELOG.md](CHANGELOG.md)，提交并推送，再推送与版本号一致的新标签。例如发布 `2.2.0` 时执行以下命令。
+正式发布时更新 [VERSION](skills/_reverse_core/VERSION) 和 [CHANGELOG.md](CHANGELOG.md)，提交并推送，再推送与版本号一致的新标签。例如发布 `2.3.0` 时执行以下命令。
 
 ```bash
-git tag -a v2.2.0 -m "Code Insight 2.2.0"
-git push origin v2.2.0
+git tag -a v2.3.0 -m "Code Insight 2.3.0"
+git push origin v2.3.0
 ```
 
 仅版本标签触发发布。工作流会检查标签、复核 ZIP 摘要并生成发布说明。第三方材料的来源、校验值和许可见[来源与署名](third_party/README.md)。

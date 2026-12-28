@@ -86,6 +86,22 @@ def index(out,run):
     (out/'index.md').write_text('\n'.join(lines)+'\n',encoding='utf8')
 
 def execute(a,root,out,run_id):
+    # Several analyzers parse the same target. Avoid echoing its source via repeated AST warnings.
+    import warnings
+    notes=[]
+    with warnings.catch_warnings():
+        original=warnings.showwarning
+        def report(message,category,filename,lineno,file=None,line=None):
+            if (category is SyntaxWarning and str(message).startswith("invalid escape sequence")
+                    and (filename=="<unknown>" or not Path(filename).is_absolute())):
+                if not notes:
+                    notes.append("目标 Python 源码解析出现无效转义序列警告，相关字面量需人工核实。")
+            else:
+                original(message,category,filename,lineno,file,line)
+        warnings.showwarning=report
+        return _execute(a,root,out,run_id,notes)
+
+def _execute(a,root,out,run_id,note):
     repo='R-'+sha(str(root))[:10]
     plan=list(PLANS[a.mode])
     if a.no_history and 'hotspots' in plan and a.mode=='full':plan.remove('hotspots')
@@ -94,7 +110,7 @@ def execute(a,root,out,run_id):
     out.mkdir(parents=True,exist_ok=True)
     (out/'.code-to-design-output').touch(exist_ok=False)
     mod={m:state('skipped','显式关闭历史' if m=='hotspots' and a.no_history else '本任务无需运行') for m in TITLES}
-    note=[];summary=[]
+    summary=[]
     results={}
     params=dict(days=a.days,limit=a.limit,top=a.top,paths=a.path,symbol=a.symbol,scope=a.scope,max_mib=a.max_mib,
                 dimensions=a.dimensions,no_history=a.no_history)

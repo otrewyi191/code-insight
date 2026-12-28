@@ -167,8 +167,9 @@ def _extra(path,text,skipped):
                                   '核对退出顺序，优先将一个纯前置条件移为守卫分支。','核对嵌套层次、边界与清理动作。')
                         break
                     stack.extend((child,depth) for child in ast.iter_child_nodes(sub))
-        clean=' '.join(alias.name for r in ast.walk(tree) if isinstance(r,ast.Import) for alias in r.names)
-        clean+=' '+' '.join(r.module or '' for r in ast.walk(tree) if isinstance(r,ast.ImportFrom))
+        imports = [(node.lineno, node.module or "") for node in ast.walk(tree) if isinstance(node,ast.ImportFrom)]
+        imports += [(node.lineno, alias.name) for node in ast.walk(tree) if isinstance(node,ast.Import)
+                    for alias in node.names]
     else:
         clean=coupling.JAVA_MASK.sub(lambda m:'\n'*m[0].count('\n'),text)
         for m in re.finditer(r'\b([\w$]*(?:status|state|phase|stage))\s*(?:==|!=|[<>]=?)\s*[-+]?\d+\b',clean,re.I):
@@ -181,8 +182,16 @@ def _extra(path,text,skipped):
             if n>=30:
                 pos=re.search(r'\b(?:class|enum|record)\s+'+re.escape(c.rsplit('.',1)[-1])+r'\b',clean)
                 yield large(clean.count('\n',0,pos.start())+1 if pos else 1,c,n)
-    if coupling._role(path) in ('领域','业务服务') and re.search(r'\b(?:jdbc|DataSource|DriverManager|sqlite3|psycopg2|pymysql|socket|requests|urllib|HttpClient)\b',clean,re.I):
-        yield row('mixed',1,Path(path).stem,'业务层文件引用了数据库或网络设施名称。','核实调用语义，若业务规则受协议影响，先隔离一项外呼。','对比规则直接依赖的外部对象数量。')
+    if coupling._role(path) not in ('领域','业务服务'):
+        return
+    infra = re.compile(r'\b(?:jdbc|DataSource|DriverManager|sqlite3|psycopg2|pymysql|socket|requests|urllib|HttpClient)\b',re.I)
+    if path.endswith('.py'):
+        line = min((n for n, module in imports if infra.search(module)), default=None)
+    else:
+        match = infra.search(clean)
+        line = clean.count('\n',0,match.start())+1 if match else None
+    if line:
+        yield row('mixed',line,Path(path).stem,'业务层文件引用了数据库或网络设施名称。','核实调用语义，若业务规则受协议影响，先隔离一项外呼。','对比规则直接依赖的外部对象数量。')
 
 
 def static(ctx,out):

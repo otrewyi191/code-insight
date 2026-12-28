@@ -1,4 +1,23 @@
-# Code Insight 2.2.0 验收报告
+# Code Insight 2.3.0 验收报告
+
+2.3.0 增加 9 项测试。使用虚构的 Java 和 Python 文件、真实的本地 Git 对象和合成的只读回包，覆盖清单编号和简码的等价性、歧义拒绝、文本批量提取、紧凑输入、计时与重试、模型声明定位及无效转义告警。可通过下方命令复现。另用 2.2.0 安装包生成一次三任务归档，以 2.3.0 执行 `check` 校验通过。测试不测量宿主的实际响应时间。
+
+Linux Python 3.12 的 74 项测试全部通过。Windows Python 3.13 通过 72 项，另 2 项需要创建符号链接，由 Linux 补验。完整包及六个独立包均通过解压调用和安装后调用，两平台构建的 ZIP 摘要一致。
+
+使用 `examples/swarm` 的三份任务各构造 10 条判断。每条保留相同的判断、边界、一条支持和一条反证，两种回包均用 UTF-8 紧凑 JSON，且逐项校验展开后的标准记录相同。完整格式合计 7,302 字节，精简格式合计 4,410 字节，减少 39.6%。文字长度与证据密度会影响结果，体积差异不代表真实运行提速。
+
+在 Git 克隆根目录复现本版测试和打包。
+
+```powershell
+python -B -m unittest discover -s tests -v
+python -I -B tools/build.py
+python -I -B tests/verify_packages.py
+python -I -B tests/verify_packages.py --archive dist/code-insight-2.3.0.zip
+python -I -B run.py check examples/submit examples/regression examples/benefit examples/site-review examples/swarm
+python -I -B skills/code-insight/scripts/evidence.py check examples/result --root examples/order-demo
+```
+
+## 历史协议对照 · 2.2.0
 
 2.2.0 在 Linux Python 3.12 上运行 65 项测试，Windows Python 3.13 跳过其中 2 项需要创建符号链接的测试，由 Linux 补验。完整包和六个独立包均检查解压调用与安装后调用。
 
@@ -11,17 +30,6 @@
 - 协议测试使用离线 JSON，覆盖 0、1、3、5、8 个任务，5+3 分批、依赖、降额、无工具回退、单次重试、缺损与重复回包、证据篡改、版本侧、跨仓隔离、串并行一致性和一轮反证复核。
 - 端到端测试复用虚构样例。旧版范围、缓存、只读及脱敏断言继续运行。新增工作区和暂存区变动失效、中文空格路径、回包重放、已安装技能模板寻址与独立 ZIP 验证。
 - 2.1.0 的 [Codex 原生试验](examples/swarm/dfx-review.md) 实际派发三个独立子助手，观察到三个执行区间重叠。三份结果通过核验，其中两项受运行证据限制。公司 CodeAgent 未实测，见[单条验收指令](docs/swarm.md)。离线协议测试不用于证明真实并发。
-
-在 Git 克隆根目录复现本版测试和打包。
-
-```powershell
-python -B -m unittest discover -s tests -v
-python -I -B tools/build.py
-python -I -B tests/verify_packages.py
-python -I -B tests/verify_packages.py --archive dist/code-insight-2.2.0.zip
-python -I -B run.py check examples/submit examples/regression examples/benefit examples/site-review examples/swarm
-python -I -B skills/code-insight/scripts/evidence.py check examples/result --root examples/order-demo
-```
 
 ## 历史验收记录 · 2.0.0
 

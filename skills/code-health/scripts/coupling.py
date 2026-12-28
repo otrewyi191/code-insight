@@ -103,7 +103,11 @@ def _python(path, text, rows):
         stack.extend((n,enclosing,scope) for n in reversed(children))
     for record in functions:
         _complexity(rows,path,*record)
-    return '.'.join(mod),refs
+    definitions = (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)
+    anchor = next((node.lineno for node in tree.body if isinstance(node, definitions)), None)
+    if anchor is None:
+        anchor = next((node.lineno for node in tree.body if not isinstance(node, ast.Expr)), 1)
+    return '.'.join(mod),refs,anchor
 
 
 def _java(path,text,rows):
@@ -169,7 +173,13 @@ def _java(path,text,rows):
                 a,opening=fn
                 _complexity(rows,path,words[a],lineno(positions[a]),lineno(positions[i]),score[i]-score[opening])
     name=(package+'.' if package else '')+PurePosixPath(path).stem
-    return name, [(key,val,False) for key,val in refs.items()]
+    # File-level issues and peer links should point at the named type, not its license or annotation.
+    declarations = list(re.finditer(r"(?<!\.)\b(?:class|interface|enum|record)\s+([\w$]+)",clean))
+    target = next((m for m in declarations if m[1] == PurePosixPath(path).stem), None)
+    if target is None:
+        target = declarations[0] if declarations else re.search(r"\S", clean)
+    anchor = lineno(target.start()) if target else 1
+    return name, [(key,val,False) for key,val in refs.items()],anchor
 
 
 def _components(edges, incoming):
@@ -229,7 +239,7 @@ def _cycle(comp, edges):
 
 
 def analyze(sources):
-    rows, refs, names, lookup = [], {}, {}, {}
+    rows, refs, names, lookup, anchors = [], {}, {}, {}, {}
     for path, text in sources:
         lang=PurePosixPath(path).suffix.lower()
         if lang not in ('.java','.py'):
@@ -237,7 +247,7 @@ def analyze(sources):
         result=(_python if lang=='.py' else _java)(path,text,rows)
         if result is None:
             continue
-        name, links=result
+        name, links, anchors[path]=result
         names[path]=name or PurePosixPath(path).stem
         refs[path]=(lang,links)
         # Python projects often have src/<package> or multiple application roots.
@@ -272,15 +282,15 @@ def analyze(sources):
                 rows.append(_issue('layer',path,line,label(path),
                     f'按文件与目录命名推断，{roles[path]}直接引用{roles[target]}的 {label(target)}。需先核对项目分层约定和类型用途。',
                     '确认是否跨越既有业务边界。若属实，将一处调用移交应用服务，或让双方仅依赖窄接口。',
-                    '复扫这条跨层引用，核对调用方接口、鉴权、事务及错误码是否保持一致。',[peer(target,1)]))
+                    '复扫这条跨层引用，核对调用方接口、鉴权、事务及错误码是否保持一致。',[peer(target,anchors[target])]))
         if len(out)>=MAX_OUT:
             rows.append(_issue('fanout',path,min(out.values()),label(path),
                 f'扇出 {len(out)} 个不同的工程内文件，提示线为 {MAX_OUT}。扇入 {len(inc)}，不统计外部库。',
                 '按业务场景分组直接依赖，优先将仅服务于一条路径的协作逻辑移到独立组件。',
                 '比较拆分前后入口的直接依赖数，检查是否引入新的循环，并回放对应业务场景。',
-                [peer(v,1) for v in sorted(out)[:12]]))
+                [peer(v,anchors[v]) for v in sorted(out)[:12]]))
         if len(inc)>=MAX_IN:
-            rows.append(_issue('coupling',path,1,label(path),
+            rows.append(_issue('coupling',path,anchors[path],label(path),
                 f'扇入 {len(inc)} 个不同的工程内文件，提示线为 {MAX_IN}。公共契约和通用类型可能合理。',
                 '先核对调用方是否因不同需求共同修改该文件。仅在职责确实分叉时，将一组变化频繁的行为移到独立接口。',
                 '对照使用方清单与后续共同变更记录，检查同类改动波及的调用者是否减少。',

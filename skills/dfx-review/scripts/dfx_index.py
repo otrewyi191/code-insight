@@ -138,6 +138,13 @@ class Unit:
         if isinstance(rx,str): rx=re.compile(rx,re.I)
         return next((i for i,line in zip(self.numbers,self.lines) if rx.search(line)),default)
     def actual(self, changed=None):
+        if self.lang == "java" and self.symbol == "<file>":
+            # For whole-file evidence, prefer the model declaration even with multiline annotations.
+            name = re.escape(PurePosixPath(self.path).stem)
+            pattern = re.compile(r"\b(?:class|record|enum|interface)\s+" + name + r"(?![\w$])")
+            for i, raw in zip(self.numbers, self.lines):
+                if (changed is None or i in changed) and pattern.search(JAVA_CMT.sub(" ",raw)):
+                    return i
         fallback = None
         for i,line in zip(self.numbers,self.lines):
             if changed is not None and i not in changed:
