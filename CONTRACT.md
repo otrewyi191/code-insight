@@ -1,6 +1,6 @@
 # Code Insight 数据契约
 
-发布版本由 `skills/_reverse_core/VERSION` 决定。原始报告仍为 `2.0.0`，新协作契约为 `1.3`，保留 `1.1` 和 `1.2` 归档校验，未带 `review.schema` 的旧协作记录仍按 `1.0` 重放。旧报告不需要协作文件。六个静态分析模块和各自的缓存摘要继续单独校验。
+发布版本由 `skills/_reverse_core/VERSION` 决定。原始报告仍为 `2.0.0`，新协作契约为 `1.4`，保留 `1.1`、`1.2` 和 `1.3` 归档校验，未带 `review.schema` 的旧协作记录仍按 `1.0` 重放。旧报告不需要协作文件。六个静态分析模块和各自的缓存摘要继续单独校验。
 
 ## 语义复核与证据绑定
 
@@ -17,9 +17,17 @@
 
 任务包 `reply_template` 带齐五个身份字段。每条 `evidence` 有一个 `ref`。优先采用清单的原始编号，DFx 的 `-E-` 和 `-EX-` 编号在本仓证据目录中尾码唯一时可用末 12 位。完整编号必须在本任务内唯一定位一条锚点。相同编号含多个位置时，按对应行的 16 位摘要区分。旧摘要继续有效。禁止近似匹配。主助手只在本任务允许范围内展开 `{"ref":"简码","role":"support"}`，写入完整原始锚点。也可复制任务中的 `module / id / path / line / symbol / side / version`，增加 `role=support|counter`。历史按提交和父版本，静态按 target、base、release，工作区及暂存区按 WORKTREE 或 INDEX 与快照摘要识别。没有行号时保留 null。拒绝虚构证据、越界路径、外仓或旧轮回包。工作区和暂存区在交接及合并时重新核对，发生变化需换新目录取证。离线 `check` 核验归档本身，不能证明工程仍未变化。
 
-回包信封按任务编号映射。遗漏、坏格式、可恢复工具错误（值为 `{"error":"tool"}`）和范围或证据不符（`reference`）共享一次重试机会。缺少身份字段为格式错误，已有身份字段与本次不符记 `invalid_reference`，不采纳也不重派。1.0 归档保持原有引用拒绝行为。业务证据不足保留未知。相同仓库相同 `topic` 出现相反 `stance=yes|no` 时，把有分歧的命题和双方证据合为一次中性反证复核。主助手需对齐表达不同但含义相同的命题。保留双方意见，不按票数决定事实。模型结论不进入静态缓存。
+回包信封按任务编号映射。遗漏、坏格式、可恢复工具错误（值为 `{"error":"tool"}`）和范围或证据不符（`reference`）通常共享一次重试机会，1.4 对汇总任务的上游格式失败有一项例外。缺少身份字段为格式错误，已有身份字段与本次不符记 `invalid_reference`，不采纳也不重派。1.0 归档保持原有引用拒绝行为。业务证据不足保留未知。相同仓库相同 `topic` 出现相反 `stance=yes|no` 时，把有分歧的命题和双方证据合为一次中性反证复核。主助手需对齐表达不同但含义相同的命题。保留双方意见，不按票数决定事实。模型结论不进入静态缓存。
 
 `preflight` 与 `submit` 共用验证器，`diagnostics` 只记录协议字段和位置。前者不改变批次，后者持久化通过核验的结果。`summary.accepted` 包括 ok、partial 和 blocked，`failed` 是终态失败数，`dependency_blocked` 单列未派发的依赖任务。`uncovered[].blocked_by` 列出其直接阻塞项。`rejections` 按每次尝试累计。批次 `elapsed_source` 取 host、next_to_submit 或 unknown，若任何批次缺测则对应总计为 unknown。没有宿主数据时不估算 token 或实测并发。
+
+### 1.4 自动分组、汇总依赖和宿主交接
+
+- `compact_template` 和 `topics` 的字段保持不变。顶层 `items` 全部由连续的两段字符串和两个数组组成时，按四个元素一组还原，最多 500 组。对单行文本还支持完整条目相邻但外层方括号缺失的情况。只处理顶层条目边界，保持角色、顺序和下标。混合结构、缺少值、其他语法错误或身份与证据不符仍按原规则处理。
+- `preflight` 和 `submit` 的 `repairs` 按任务说明已修正且通过核验的回答。批次只归档固定代码 `items_brackets` 和规范化结果。`summary.repaired` 按回包计数，覆盖率仍以实际状态为准。旧计划保持原校验与调度语义。
+- `advise` 等待依赖进入终态。`dependencies` 只含可用的 ok 和 partial 记录。`incomplete_dependencies` 按任务列出不完整原因，可能是 partial、blocked 或失败代码。若有缺口且至少有一项可用，允许汇总，状态上限为 partial。合并保留上游自身的缺口，并在汇总的 `uncovered` 记录列明原因。`summary.dependency_partial` 只计带此类缺口的 partial 汇总。
+- 若汇总没有可用输入，未被已派发任务消费的上游连续两次 format 失败，可进入 `attempt=3`。该次仅接受完整 `reply_template`，`compact_template` 为 null。`summary.full_format_retries` 记录实际进入第三次的任务数。该次仍失败则保留未覆盖项。身份不符、证据不符和缺包均不会获得第三次机会。
+- `--host-results` 接收宿主明确导出的本批最终回答。宿主计时只从外层记录读取，不能由回包自报。内层回答仍须核对原始身份。格式损坏和空回答也可关联宿主提供的任务编号与计时。预检与提交分别返回 `timed_tasks` 和 `untimed_rejections` 两个列表。各批 `timed_rejections` 列出有观测的被拒任务。`summary.rejected_duration_ms` 的 count、missing 和 total 分别是实际派发且未接收的尝试中有实测的次数、缺测次数及实测毫秒总和。无样本时总和为 unknown。未派发的任务不计入耗时。
 
 ### 1.3 回包、隔离与计时
 

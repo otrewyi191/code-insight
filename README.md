@@ -18,11 +18,12 @@ Code Insight 从 Java 和 Python 源码、配置及本地 Git 历史提取证据
 
 默认每批最多 5 项，实际并发上限取用户设置与宿主可用名额的较小值。单任务、并发 1 或无原生工具时由主助手串行回读。只看热点榜单时直接返回统计。单独运行 Python 只会取证并准备计划。公司 CodeAgent 需由主助手使用原生 Agent 工具同轮派发 Explore 子助手。参见 [CodeAgent 验收指令和命令行协议](docs/swarm.md)。
 
-### 2.4.0 如何交接回包
+### 2.5.0 如何交接回包
 
-1. 用 `swarm next --exchange` 导出全新批次目录。命令输出和每个任务文件都带 `dispatch_prompt`，原样派发。精简格式每条固定四项，命题和立场另写在顶层 `topics`。重试指令包含具体错误和位置。
-2. 只读 Explore 优先使用宿主完成回调，调用 `swarm capture` 接收单份原始回答。没有回调时可用 `--transcript` 逐行交接。语法损坏的回包独立报错，合法任务照常提交。支持严格隔离单文件权限的宿主还可显式启用 `--worker-output`。
-3. 即使回包损坏或缺失，也可提交真实的 `--task-window` 或 `--task-elapsed`。缺测时只将实测并发与工时比标为下限。详见[交接示例和指标解释](docs/swarm.md)。
+1. 用 `swarm next --exchange` 导出全新批次目录。命令输出和每个任务文件都带 `dispatch_prompt`，原样派发。精简格式仍是四项一组，派发示例给出两个完整条目。工具能识别无歧义的平铺条目，按原顺序分组后核验证据。查看 `repairs` 确认自动修正记录。
+2. 只读 Explore 优先使用宿主完成回调，调用 `swarm capture` 接收单份原始回答。没有回调时用 `--host-results` 读取宿主导出的本批最终回答，或用 `--transcript` 逐行交接。只有会话文字且无法转发时，主助手仍须中转。语法损坏的回包独立报错，合法任务照常提交。支持严格隔离单文件权限的宿主还可显式启用 `--worker-output`。
+3. 即使回包损坏或缺失，也可提交真实的 `--task-window` 或 `--task-elapsed`。预检时看 `untimed_rejections`，提交时一并传入时间窗，合并后看 `summary.rejected_duration_ms`。
+4. 汇总复核等待上游重试结束。仍有可用输入时按部分覆盖交付，同时列出上游缺口。若没有可用上游，连续两次格式失败的前置任务可用完整模板再试一次。详见[交接示例和指标解释](docs/swarm.md)。
 
 只需要机器清单时可执行 `python -I -B run.py full --strategy static --root "../project" --out "../report"`。要生成完整设计，先读[交付规范](skills/code-insight/references/output.md)，在取证之后用 `python -I -B skills/code-insight/scripts/evidence.py outline "../report"` 查看本次章节和图表要求。成稿用同一脚本的 `check` 命令校验。
 
@@ -37,8 +38,8 @@ Code Insight 从 Java 和 Python 源码、配置及本地 Git 历史提取证据
 Windows 可在下载目录用 Python 标准库解压到新目录，支持带盘符和空格的路径。
 
 ```powershell
-python -I -B -m zipfile -e ".\code-insight.zip" ".\insight-2.4"
-Set-Location ".\insight-2.4\code-insight-2.4.0"
+python -I -B -m zipfile -e ".\code-insight.zip" ".\insight-2.5"
+Set-Location ".\insight-2.5\code-insight-2.5.0"
 python -I -B run.py --version
 ```
 
@@ -112,11 +113,11 @@ python3 -I -B tests/verify_packages.py --archive dist/code-insight.zip
 
 `dist/` 包含相同内容的版本包和 `code-insight.zip`，以及外部校验清单。每个 ZIP 内另有逐文件校验清单。生成物无需提交。
 
-正式发布时更新 [VERSION](skills/_reverse_core/VERSION) 和 [CHANGELOG.md](CHANGELOG.md)，提交并推送，再推送与版本号一致的新标签。例如发布 `2.4.0` 时执行以下命令。
+正式发布时更新 [VERSION](skills/_reverse_core/VERSION) 和 [CHANGELOG.md](CHANGELOG.md)，提交并推送，再推送与版本号一致的新标签。例如发布 `2.5.0` 时执行以下命令。
 
 ```bash
-git tag -a v2.4.0 -m "Code Insight 2.4.0"
-git push origin v2.4.0
+git tag -a v2.5.0 -m "Code Insight 2.5.0"
+git push origin v2.5.0
 ```
 
 仅版本标签触发发布。工作流会检查标签、复核 ZIP 摘要并生成发布说明。第三方材料的来源、校验值和许可见[来源与署名](third_party/README.md)。

@@ -5,7 +5,7 @@ from pathlib import Path
 
 from snapshot import digest
 
-SCHEMA = "1.3"
+SCHEMA = "1.4"
 CORE = Path(__file__).resolve().parent
 GUIDE = CORE / "swarm-guide.md"
 WORKER = CORE / "swarm-worker.md"
@@ -182,7 +182,7 @@ def tasks_for(root, run):
             for q in (FLOW, ACTION, FAILURE):
                 parts.append((q, [c for c in checks if questions.get(c["dimension"], ACTION) == q]))
         else:
-            partitions = (balanced_scenarios(checks) if options.get("schema") in ("1.1", "1.2", SCHEMA) else
+            partitions = (balanced_scenarios(checks) if options.get("schema") in ("1.1", "1.2", "1.3", SCHEMA) else
                           groups(checks, lambda c: c["scenario_id"]))
             parts = [("按场景复核适用性、正反证和变更归因，区分静态条件与业务结论。", part)
                      for part in partitions]

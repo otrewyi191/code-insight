@@ -7,7 +7,7 @@ description: 只读逆向 Java 和 Python 日志老化、轮转、归档容量�
 
 ## 默认使用 Swarm 复核
 
-收到 `role=worker` 时禁止调度，工程与报告只读。默认回传 JSON，只有 `single_file` 模式且宿主已隔离单文件权限时才可一次新建 `reply_path`。主助手在取证前执行一次 `python -I -B "<本技能绝对目录>/scripts/run.py" swarm guide`，按返回的共享规范操作。默认 `swarm`，每批最多 5 项，受宿主实际额度限制。将实际原生子助手额度作为 `--host-slots 0..5` 追加到下方所选分析命令，未提供工具则填 0 并串行说明原因。工程外新建报告，取证一次。纯统计或仅取证（`--strategy static`）直接结束，标明未做语义复核。有语义任务时用 `swarm next`，大任务优先用 `--exchange` 导出完整任务。原样附上 `dispatch_prompt` 或 guide 中的派发规则。优先用 `compact_template`，每项固定四个元素，争议命题另放 `topics`。只读 Explore 有宿主回调时用 `swarm capture` 接收原始回答并记录耗时。同轮派发，原始文本可直接用 `swarm submit --transcript -` 一次交接，可复用文件先 `swarm preflight` 再 `swarm submit`，有实测值时记录各任务耗时，循环至无任务再 `swarm merge`。主助手核对证据后统一交付。用户可以指定自动、串行或并发数。
+收到 `role=worker` 时禁止调度，工程与报告只读。默认回传 JSON，只有 `single_file` 模式且宿主已隔离单文件权限时才可一次新建 `reply_path`。主助手在取证前执行一次 `python -I -B "<本技能绝对目录>/scripts/run.py" swarm guide`，按返回的共享规范操作。默认 `swarm`，每批最多 5 项，受宿主实际额度限制。将实际原生子助手额度作为 `--host-slots 0..5` 追加到下方所选分析命令，未提供工具则填 0 并串行说明原因。工程外新建报告，取证一次。纯统计或仅取证（`--strategy static`）直接结束，标明未做语义复核。有语义任务时用 `swarm next`，大任务优先用 `--exchange` 导出完整任务。原样附上 `dispatch_prompt` 或 guide 中的派发规则。优先用 `compact_template`，每条判断独立用方括号包住四个元素，争议命题另放 `topics`。若 `attempt=3`，只用完整 `reply_template`。只读 Explore 有宿主回调时用 `swarm capture` 接收原始回答并记录耗时。无回调时用 `--host-results` 读取宿主导出的本批最终回答。同轮派发，原始文本可直接用 `swarm submit --transcript -` 一次交接，可复用文件先 `swarm preflight` 再 `swarm submit`，记录每次尝试的实测耗时，包含损坏或缺失的回答，循环至无任务再 `swarm merge`。主助手核对证据后统一交付。用户可以指定自动、串行或并发数。
 
 ## 输入与示例
 

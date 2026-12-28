@@ -7,6 +7,7 @@ import time
 
 from snapshot import digest
 from swarm_protocol import IDENTITY, ReplyError, decode, require
+from swarm_host import import_results
 from swarm_transcript import transcript
 from swarm_metrics import validate_timings
 
@@ -161,10 +162,11 @@ def load_timings(scratch, batch, folder, roots, timings):
 
 def payload(args, batch, folder, roots, issues, timings):
     keys = {t["task_id"] for t in batch}
-    if args.transcript:
-        remaining, data = MAX_BYTES, {}
-        require(args.transcript.count("-") <= 1, "标准输入只能读取一次")
-        for number, path in enumerate(args.transcript, 1):
+    sources = args.transcript or args.host_results
+    if sources:
+        remaining, data, offset = MAX_BYTES, {}, 0
+        require(sources.count("-") <= 1, "标准输入只能读取一次")
+        for number, path in enumerate(sources, 1):
             if path == "-":
                 raw = sys.stdin.buffer.read(remaining + 1)
             else:
@@ -175,7 +177,10 @@ def payload(args, batch, folder, roots, issues, timings):
                 text = raw.decode("utf-8-sig")
             except UnicodeError:
                 raise ValueError("原始回答必须是有效 UTF-8") from None
-            transcript(text, keys, data, issues, number)
+            if args.host_results:
+                offset = import_results(text, batch, data, issues, timings, offset)
+            else:
+                transcript(text, keys, data, issues, number)
         unassigned = [f"json[{p['line']},{p['column']}]" for p in issues if "task_id" not in p]
         if unassigned:
             for key in keys - data.keys():

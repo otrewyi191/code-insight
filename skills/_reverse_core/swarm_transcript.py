@@ -1,7 +1,8 @@
-"""Read whole replies, never try to repair JSON or turn an embedded finding into a reply."""
+"""Read whole replies, never turn an embedded finding into a reply."""
 import json
 import re
 
+from swarm_compact import reply_at
 from swarm_protocol import ReplyError, decoder, require
 
 
@@ -43,7 +44,7 @@ def transcript(text, keys, data, issues=None, source=1):
         if start < 0:
             break
         try:
-            obj, offset = parser.raw_decode(text, start)
+            obj, offset = reply_at(text, start, parser)
         except json.JSONDecodeError as e:
             if issues is None:
                 raise ValueError(f"原始回答第 {e.lineno} 行、第 {e.colno} 列 JSON 无效") from None

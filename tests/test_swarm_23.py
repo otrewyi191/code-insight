@@ -130,7 +130,7 @@ class Host23(unittest.TestCase):
 
     def test_raw_batch_compact_and_clock_replay(self):
         d = self.scan("dispatch","dfx","--commit","HEAD","--host-slots",5,"--path","service/SiteJob.java")
-        self.assertEqual(read(d/"swarm/plan.json")["schema"],"1.3")
+        self.assertEqual(read(d/"swarm/plan.json")["schema"],"1.4")
         batch = self.cli("swarm","next",d,*self.roots,"--exchange",self.work/"交换")
         guide = subprocess.check_output([sys.executable,"-I","-B",base.KIT/"run.py","swarm","guide"]).decode("utf8")
         self.assertEqual(len(batch["tasks"]),3)

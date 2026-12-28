@@ -1,8 +1,11 @@
-# Code Insight 2.4.0 验收报告
+# Code Insight 2.5.0 验收报告
 
-新增 11 项离线测试，覆盖固定四项和独立命题、精简格式诊断、损坏行隔离、重试指令、派发文件一致性、只读宿主回调、受限单文件交接、空回包计时和部分时间窗。Windows Python 3.13 共运行 85 项，其中 83 项通过，2 项需要符号链接权限。Linux 环境补验链接相关测试。
+本版新增 14 项离线测试。Windows Python 3.13 共运行 99 项，97 项通过，2 项因符号链接权限跳过。Linux Python 3.12 补验全套测试。完整 ZIP 和六个独立 Skill 均校验解压调用及安装后调用。
 
-用虚构任务模拟同批 5 份回答损坏 3 份的情况。工具列出 3 处行号，接收其余 2 份，仅让 3 份失败任务进入重试。另用 2.2.0 和 2.3.0 安装包分别生成三任务归档，2.4.0 的 `check` 均通过。以上测试未连接目标宿主或实际业务工程，不能据此推算实际耗时或重试率。
+- 23 份合成回答中，6 份为平铺条目，6 份缺少外层方括号，11 份格式正确。工具记录 12 次自动修正，23 份均通过核验，未重试。另测混合嵌套、缺项、非法引用、敏感文本、错误身份和 500 项边界。
+- 模拟上游失败后有可用输入的汇总，验证缺口和 partial 状态不能移除。使用虚构 Java 示例的 `full` 计划，令唯一上游连续两次格式失败，第三次使用完整回包后汇总成功解锁。
+- 通过 JSONL 导入一份有效回答、一份语法损坏回答和一次超时。两次未接收尝试的实测参数合计 82 毫秒，连同两次重试共五个时间样本，缺测为零。另用 `--transcript` 检查预检缺测提示与提交计时。
+- 用 2.2.0、2.3.0、2.4.0 安装包分别生成三任务归档，2.5.0 的 `check` 均通过。未接入实际业务仓或目标宿主，以上样本不代表生产接收率、实测并发或运行时间。
 
 在 Git 克隆根目录复现本版测试和打包。
 
@@ -10,10 +13,16 @@
 python -B -m unittest discover -s tests -v
 python -I -B tools/build.py
 python -I -B tests/verify_packages.py
-python -I -B tests/verify_packages.py --archive dist/code-insight-2.4.0.zip
+python -I -B tests/verify_packages.py --archive dist/code-insight-2.5.0.zip
 python -I -B run.py check examples/submit examples/regression examples/benefit examples/site-review examples/swarm
 python -I -B skills/code-insight/scripts/evidence.py check examples/result --root examples/order-demo
 ```
+
+## 历史协议对照 · 2.4.0
+
+新增 11 项离线测试，覆盖固定四项和独立命题、精简格式诊断、损坏行隔离、重试指令、派发文件一致性、只读宿主回调、受限单文件交接、空回包计时和部分时间窗。Windows Python 3.13 共运行 85 项，其中 83 项通过，2 项需要符号链接权限。Linux 环境补验链接相关测试。
+
+用虚构任务模拟同批 5 份回答损坏 3 份的情况。工具列出 3 处行号，接收其余 2 份，仅让 3 份失败任务进入重试。另用 2.2.0 和 2.3.0 安装包分别生成三任务归档，2.4.0 的 `check` 均通过。以上测试未连接目标宿主或实际业务工程，不能据此推算实际耗时或重试率。
 
 ## 历史协议对照 · 2.3.0
 

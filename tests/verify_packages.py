@@ -84,7 +84,7 @@ def validate(root,project,work,item,skill,mode,file):
             batch=json.loads(run(script,'swarm','next',path,'--root',project))
             assert batch['tasks'],(item,mode)
             for t in batch['tasks']:
-                if report["review"].get("schema") in ("1.1", "1.2", "1.3"):
+                if report["review"].get("schema") in ("1.1", "1.2", "1.3", "1.4"):
                     assert all(r["ref"] for r in t["evidence"])
                     assert t["reply_template"]["task_id"] == t["task_id"]
                 for ref in t['read_once']:
